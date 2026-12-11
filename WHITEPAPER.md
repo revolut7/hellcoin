@@ -1,4 +1,3 @@
-WHITEPAPER.md
 # HELLCOIN (HLC)
 ### Независима криптовалута - Born in Bulgaria
 
