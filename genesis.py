@@ -11,7 +11,7 @@ def double_sha256(x):
     return hashlib.sha256(hashlib.sha256(x).digest()).digest()
 
 def create_coinbase_tx(msg):
-    # опростена 【entity-coinbase¦canonical_name=coinbase】 транзакция с Genesis съобщението
+    # опростена coinbase транзакция с Genesis съобщението
     tx = b"\x01\x00\x00\x00"  # version
     tx += b"\x01"  # 1 input
     tx += b"\x00" * 32  # prev tx = 0
@@ -26,8 +26,8 @@ def create_coinbase_tx(msg):
     tx += b"\x00\x00\x00\x00"  # locktime
     return tx
 
-【entity-coinbase¦canonical_name=coinbase】 = create_coinbase_tx(MESSAGE)
-merkle_root = double_sha256(【entity-coinbase¦canonical_name=coinbase】)
+coinbase = create_coinbase_tx(MESSAGE)
+merkle_root = double_sha256(coinbase)
 
 print("HELLCOIN Genesis търсене...")
 print("Съобщение:", MESSAGE)
