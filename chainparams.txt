@@ -1,0 +1,28 @@
+HELLCOIN (HLC) - ТЕХНИЧЕСКИ ПАРАМЕТРИ ЗА ФОРК НА Bitcoin Core v25.0
+
+Име на монетата: HELLCOIN
+Символ: HLC
+Тип: Собствена блокова мрежа, форк на Bitcoin Core
+
+Максимално количество: 21 000 000 HLC
+Време на блок: 2 минути (120 секунди)
+Награда за блок: 50 HLC
+Halving: на всеки 210 000 блока
+Алгоритъм: SHA-256
+Премайн: 0%
+Адреси започват с: H
+
+P2P порт: 19333
+RPC порт: 19332
+
+Genesis съобщение:
+HELLCOIN 12 Dec 2026 - Born in Bulgaria
+
+Промени в chainparams.cpp:
+- pszTimestamp = "HELLCOIN 12 Dec 2026 - Born in Bulgaria"
+- nDefaultPort = 19333
+- base58Prefixes[PUBKEY_ADDRESS] = {72} // буква H
+- consensus.nSubsidyHalvingInterval = 210000
+- consensus.powLimit = [STRIPPED 65 bytes] genesis.nTime = 1797072000 // 12 Dec 2026
+- genesis.nNonce = 0 // ще се изчисли
+- genesis.nBits = 0x1d00ffff
