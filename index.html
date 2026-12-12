@@ -422,5 +422,35 @@ document.addEventListener('input', function(ev){
   }, true);
 })();
   </script>
+  <script>
+// === ПОПРАВКА - КОПАЕНЕ + БЛОКОВЕ + ДЕПОЗИТ ===
+(function(){
+  function toast(m){
+    var t=document.getElementById('hlc-toast');
+    if(!t){ t=document.createElement('div'); t.id='hlc-toast'; t.style.cssText='position:fixed;left:16px;right:16px;bottom:20px;background:#1a0f2e;color:#fff;border:1px solid #a855f7;border-radius:14px;padding:14px;z-index:999999;text-align:center;font-size:14px'; document.body.appendChild(t); }
+    t.textContent=m; t.style.display='block';
+    clearTimeout(t._h); t._h=setTimeout(function(){ t.style.display='none'; },3000);
+  }
+
+  // 1. Оправяме ВСИЧКИ падащи менюта със счупен текст
+  var sels=document.querySelectorAll('select');
+  for(var s=0;s<sels.length;s++){
+    var txt=sels[s].textContent||'';
+    if(txt.indexOf('Банкова')!==-1 || txt.indexOf('entity')!==-1){
+      sels[s].innerHTML='<option>Банкова карта</option><option>Банков превод</option><option>Крипто превод</option>';
+    }
+  }
+
+  // 2. КОПАЕНЕ
+  var mining=false, mined=0, blockNum=12840, secs=10, timer=null;
+  function findEl(part){
+    var els=document.querySelectorAll('*');
+    for(var i=0;i<els.length;i++){ if(els[i].children.length===0 && (els[i].textContent||'').indexOf(part)!==-1) return els[i]; }
+    return null;
+  }
+  function updateMine(){
+    var el=findEl('Твоето копаене');
+    if(el) el.textContent='Твоето копаене: '+mined.toFixed(4)+' HLC в този блок';
+    var b
   </body>
 </html>
