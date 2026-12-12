@@ -143,28 +143,64 @@ footer{text-align:center;padding:30px;color:#888;font-size:13px}
 <button class="btn btn-ghost" style="width:100%" onclick="alert('Депозитът с реални пари изисква лицензиран доставчик на плащания и KYC верификация. Свържи се с поддръжка за активиране.')">Депозит / Теглене →</button>
 </div>
 
-<!-- КОПАНЕ + БЛОКОВЕ -->
-<div class="card" id="mine">
-<h2>⛏️ Копаене - Как варира HELLCOIN</h2>
-<p>Всеки блок се копае за ~10 секунди. Когато блок е готов, получаваш награда. Цената се променя с всеки нов блок.</p>
-<div class="stat"><span>🧱 Текущ блок:</span><b>#<span id="blockNum">12840</span></b></div>
-<div class="stat"><span>⚡ Скорост:</span><b><span id="hashRate">124</span> H/s</b></div>
-<div class="stat"><span>🎁 Награда за блок:</span><b style="color:#facc15">0.50 HLC</b></div>
-<div class="stat"><span>⏱️ До следващ блок:</span><b><span id="countdown">10</span> сек</b></div>
-<div class="mine-bar"><div class="mine-fill" id="mineFill"></div></div>
-<p>Твоето копаене: <b style="color:#4ade80"><span id="myMining">0.0000</span> HLC в този блок</b></p>
-<div style="display:flex;gap:10px;margin-top:10px">
-<button class="btn btn-gold" style="flex:1" id="mineBtn" onclick="toggleMine()">▶ СТАРТ Копаене</button>
-<button class="btn btn-ghost" style="flex:1" onclick="claim()">Вземи наградата</button>
-</div>
-<p id="mineMsg" style="margin-top:10px;color:#4ade80"></p>
+<!-- КОПАЧКА - РАБОТЕЩА -->
+<div id="miningBox" style="background:#1a1033;color:white;padding:20px;border-radius:15px;margin:15px 0">
+  <h2>⛏️ Копачка HLC</h2>
+  <p>Блок: <b id="blockNum">0</b></p>
+  <p>Hash: <b id="blockHash">---</b></p>
+  <p>Опити: <b id="tries">0</b></p>
+  <p>Баланс: <b id="myBalance">0 HLC</b></p>
+  <button id="startBtn" onclick="startMining()" style="background:#FFD700;color:black;padding:12px 25px;border:none;border-radius:10px;font-weight:bold;font-size:16px">▶️ СТАРТ</button>
+  <button id="stopBtn" onclick="stopMining()" style="background:#ff4444;color:white;padding:12px 25px;border:none;border-radius:10px;font-weight:bold;font-size:16px;margin-left:10px">⏹️ СТОП</button>
+  <p id="mineStatus" style="margin-top:10px">Готов за копаене...</p>
 </div>
 
-<div class="card" id="blocks">
-<h2>🧱 Последни блокове - Блокчейн на живо</h2>
-<p style="font-size:13px">Всеки нов блок се добавя тук в реално време. Така виждаш как варира валутата.</p>
-<div id="blockList"></div>
-</div>
+<script>
+let mining = false;
+let blockNum = 0;
+let myBalance = 0;
+let tries = 0;
+
+async function sha256(text){
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+
+async function startMining(){
+  if(mining) return;
+  mining = true;
+  document.getElementById('mineStatus').innerText = 'Копае... ⛏️';
+  document.getElementById('startBtn').innerText = 'Копае...';
+  while(mining){
+    let nonce = 0;
+    let found = false;
+    while(mining && !found){
+      tries++;
+      document.getElementById('tries').innerText = tries;
+      let hash = await sha256(blockNum + "-" + nonce + "-" + Date.now());
+      if(hash.startsWith("0000")){
+        blockNum++;
+        myBalance += 50;
+        document.getElementById('blockNum').innerText = blockNum;
+        document.getElementById('blockHash').innerText = hash;
+        document.getElementById('myBalance').innerText = myBalance + " HLC";
+        document.getElementById('mineStatus').innerText = 'Намерен блок #' + blockNum + ' 🎉';
+        found = true;
+        await new Promise(r=>setTimeout(r,500));
+      }
+      nonce++;
+      if(nonce % 50 == 0) await new Promise(r=>setTimeout(r,0));
+    }
+  }
+}
+
+function stopMining(){
+  mining = false;
+  document.getElementById('mineStatus').innerText = 'Спряно. Изкопани: ' + blockNum + ' блока';
+  document.getElementById('startBtn').innerText = '▶️ СТАРТ';
+}
+</script>
+
 
 <div class="card">
 <h2>📰 Новини</h2>
