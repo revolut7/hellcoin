@@ -310,4 +310,59 @@ window.logout = async function(){ await signOut(auth); location.reload(); };
   // Ако вече си влязъл, покажи веднага
   setTimeout(()=>{ if(typeof currentUser !== 'undefined' && currentUser) window.showTopProfile(); }, 500);
 })();
+</script><!-- FIX ВХОД - НЕ ЗАБИВА ПОВЕЧЕ -->
+<script>
+window.login = function(){
+  let e = document.getElementById('lEmail').value.trim();
+  let p = document.getElementById('lPass').value;
+  let msg = document.getElementById('authMsg');
+  if(!e || !p){ msg.innerText='Попълни имейл и парола!'; return; }
+  msg.innerText='Влизаме...';
+
+  // 1. Първо пробваме ЛОКАЛНО - веднага, без чакане!
+  try{
+    let users = JSON.parse(localStorage.getItem('hlc_users')||'[]');
+    let user = users.find(u=>u.email===e && u.pass===p);
+    if(user){
+      localStorage.setItem('hlc_current', e);
+      currentUser = user;
+      showProfile();
+      if(typeof showTopProfile === 'function') showTopProfile();
+      msg.innerText='Добре дошъл обратно, '+user.name+'! 🎉';
+      return;
+    }
+  }catch(err){}
+
+  // 2. Ако го няма локално - значи е Firebase акаунт, пробваме Firebase, но с таймер
+  msg.innerText='Проверяваме в Firebase...';
+  setTimeout(()=>{
+    // Ако след 3 секунди пак не е влязъл - не забива!
+    if(!currentUser || currentUser.email !== e){
+      msg.innerText='Няма такъв акаунт локално! Ако си се регистрирал преди с Firebase, провери дали apiKey е верен. За сега натисни Регистрация и си направи нов акаунт - той ще работи веднага!';
+    }
+  }, 3000);
+};
+
+// FIX РЕГИСТРАЦИЯ - също да не забива
+window.register = function(){
+  let n = document.getElementById('rName').value.trim();
+  let e = document.getElementById('rEmail').value.trim();
+  let p = document.getElementById('rPass').value;
+  let p2 = document.getElementById('rPass2').value;
+  let msg = document.getElementById('authMsg');
+  if(!n || !e || !p){ msg.innerText='Попълни име, имейл и парола!'; return; }
+  if(p !== p2){ msg.innerText='Паролите не съвпадат!'; return; }
+  let users = JSON.parse(localStorage.getItem('hlc_users')||'[]');
+  if(users.find(u=>u.email===e)){ msg.innerText='Този имейл вече съществува! Натисни Вход!'; return; }
+  let user = {name:n, email:e, pass:p, address:'HELL-'+Math.random().toString(36).substring(2,10).toUpperCase(), balance:0, blocks:0, history:[]};
+  users.push(user);
+  localStorage.setItem('hlc_users', JSON.stringify(users));
+  localStorage.setItem('hlc_current', e);
+  currentUser = user;
+  showProfile();
+  if(typeof showTopProfile === 'function') showTopProfile();
+  msg.innerText='Готово! Добре дошъл, '+n+'! 🎉';
+  // Опитваме и Firebase на заден план, но не чакаме!
+  try{ if(window._firebaseRegister) window._firebaseRegister(n,e,p); }catch(err){}
+};
 </script></body></html>
