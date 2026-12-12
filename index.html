@@ -772,6 +772,61 @@ function stopMining(){
   document.getElementById('mineStatus').innerText = 'Спряно.';
 }
 </script>
+  <script>
+// ФИКС ЗА РЕГИСТРАЦИЯ - работи със СТАРАТА форма!
+function fixRegister(){
+  // Намираме всички полета в прозореца за регистрация
+  let modal = document.body.innerHTML;
+  let inputs = document.querySelectorAll('input');
+  console.log('Намерени полета:', inputs.length);
+
+  // Намираме бутона "Създай акаунт"
+  let buttons = document.querySelectorAll('button');
+  buttons.forEach(btn => {
+    if(btn.textContent.includes('Създай акаунт')){
+      // Махаме стария клик и слагаме нов
+      btn.onclick = function(e){
+        e.preventDefault();
+        // Взимаме полетата по ред: 0=име, 1=имейл, 2=парола, 3=потвърждение/име
+        let allInputs = document.querySelectorAll('input');
+        let name = allInputs[0] ? allInputs[0].value.trim() : '';
+        let email = allInputs[1] ? allInputs[1].value.trim() : '';
+        let pass = allInputs[2] ? allInputs[2].value : '';
+        let pass2 = allInputs[3] ? allInputs[3].value : '';
+
+        if(!name || !email || !pass){
+          alert('Попълни име, имейл и парола!');
+          return;
+        }
+        if(pass2 && pass2 !== pass && pass2 !== name){
+          // Ако 4-то поле е парола и не съвпада - грешка
+          // Ако 4-то поле е пак име, го игнорираме
+          if(pass2.length >= 4 && pass2 !== name){
+            alert('Паролите не съвпадат!');
+            return;
+          }
+        }
+
+        let users = JSON.parse(localStorage.getItem('hlc_users') || '[]');
+        if(users.find(u=>u.email===email)){
+          alert('Този имейл вече съществува! Натисни Вход!');
+          return;
+        }
+        let address = 'HLC-' + Math.random().toString(36).substring(2,10).toUpperCase();
+        let user = {name:name, email:email, pass:pass, address:address, balance:0, blocks:0};
+        users.push(user);
+        localStorage.setItem('hlc_users', JSON.stringify(users));
+        localStorage.setItem('hlc_current', email);
+        alert('Готово! Добре дошъл, ' + name + '! Акаунтът е създаден! Сега презареди страницата!');
+        location.reload();
+      };
+    }
+  });
+}
+// Пускаме фикса след 1 секунда, като се зареди страницата
+setTimeout(fixRegister, 1000);
+setTimeout(fixRegister, 3000);
+  </script>
 </body>
 </html>
   
