@@ -209,5 +209,162 @@ document.getElementById('res').innerText=a+' HLC = $'+(a*price).toFixed(2)+' = '
 calc();
 </script>
 <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+  <!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HELLCOIN (HLC) - Построен да издържи. Създаден да расте.</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0b0618;color:#fff;font-family:Arial,sans-serif}
+a{color:#facc15;text-decoration:none}
+.top{max-width:1150px;margin:0 auto;padding:14px;display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;gap:10px;align-items:center}
+.logo b{font-size:21px;letter-spacing:2px}
+.logo small{display:block;color:#aaa;font-size:11px;letter-spacing:1px}
+.logo-icon{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#a855f7,#facc15);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#000}
+.lang-box{display:flex;align-items:center;gap:8px}
+.lang-box select{background:#1a1230;color:#fff;border:1px solid #a855f7;padding:8px;border-radius:10px}
+.btn{padding:11px 22px;border-radius:99px;font-weight:800;border:none;cursor:pointer}
+.btn-gold{background:linear-gradient(90deg,#facc15,#f59e0b);color:#000}
+.btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid #444}
+.hero{max-width:1150px;margin:0 auto;padding:50px 14px;text-align:center}
+.badge{display:inline-block;background:rgba(168,85,247,.2);border:1px solid #a855f7;padding:7px 16px;border-radius:99px;font-size:13px}
+.hero h1{font-size:52px;line-height:1.05;margin:20px 0}
+.hero h1 span{color:#a855f7}
+.hero p{color:#bbb;max-width:700px;margin:0 auto 25px;font-size:17px;line-height:1.6}
+.price-box{max-width:900px;margin:20px auto;background:#140b2e;border:1px solid #3b1d6e;border-radius:20px;padding:20px}
+.price-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px}
+.price-big{font-size:36px;font-weight:900}
+.price-big small{font-size:14px;color:#4ade80}
+.grid{max-width:1150px;margin:0 auto;padding:20px 14px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.hero h1{font-size:36px}}
+.card{background:#140b2e;border:1px solid #3b1d6e;border-radius:20px;padding:20px}
+.card h2{margin-bottom:12px;font-size:20px}
+.card p{color:#bbb;line-height:1.6;font-size:14px}
+canvas{width:100%;height:180px;background:#0b0618;border-radius:12px}
+input,select{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #444;background:#0b0618;color:#fff}
+.news-item{padding:12px 0;border-bottom:1px solid #2a1a4a}
+.news-item b{color:#facc15}
+.news-item p{margin-top:4px}
+.wallet-bal{font-size:32px;font-weight:900;color:#facc15}
+footer{text-align:center;padding:30px;color:#888;font-size:13px}
+</style>
+</head>
+<body>
+<div class="top">
+<div class="logo"><div class="logo-icon">H</div><div><b>HELLCOIN</b><small>HLC • OFFICIAL</small></div></div>
+<div class="lang-box"><span>🌐</span><select id="lang" onchange="setLang(this.value)"><option value="bg">Български</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="tr">Türkçe</option><option value="ro">Română</option><option value="ru">Русский</option></select></div>
+</div>
+
+<div class="hero">
+<div class="badge">🔥 HELLCOIN • HLC • LIVE</div>
+<h1>Построен да издържи.<br><span>Създаден да расте.</span></h1>
+<p id="heroText">HELLCOIN е модерна криптовалута за бързи плащания, търговия и дългосрочно държане. Прозрачна, сигурна и създадена за хората.</p>
+<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+<button class="btn btn-gold" onclick="document.getElementById('trade').scrollIntoView({behavior:'smooth'})">Започни търговия →</button>
+<button class="btn btn-ghost" onclick="document.getElementById('wallet').scrollIntoView({behavior:'smooth'})">Моят портфейл</button>
+</div>
+<div class="price-box">
+<div class="price-row">
+<div><div style="color:#aaa;font-size:13px">HLC / USD</div><div class="price-big">$<span id="price">1.24</span> <small id="change">▲ 2.4%</small></div></div>
+<div><div style="color:#aaa;font-size:13px">24ч обем</div><div style="font-weight:800;font-size:18px">$1,284,500</div></div>
+<div><div style="color:#aaa;font-size:13px">Пазарна кап.</div><div style="font-weight:800;font-size:18px">$12,400,000</div></div>
+<div><div style="color:#aaa;font-size:13px">Общо предлагане</div><div style="font-weight:800;font-size:18px">10,000,000 HLC</div></div>
+</div>
+<canvas id="chart" width="800" height="180"></canvas>
+</div>
+</div>
+
+<div class="grid">
+<div class="card" id="trade">
+<h2>📈 Търговия - HLC / USD</h2>
+<p>Цена на живо: <b style="color:#facc15">$<span id="price2">1.24</span></b></p>
+<label>Сума в USD</label>
+<input type="number" id="usd" value="100" placeholder="100">
+<label>Ще получиш HLC</label>
+<input type="number" id="hlcOut" readonly>
+<div style="display:flex;gap:10px">
+<button class="btn btn-gold" style="flex:1" onclick="buy()">КУПИ HLC</button>
+<button class="btn btn-ghost" style="flex:1" onclick="sell()">ПРОДАЙ</button>
+</div>
+<p id="tradeMsg" style="margin-top:10px;color:#4ade80"></p>
+<p style="font-size:12px;margin-top:10px">За реална търговия с истински пари се изисква верифициран акаунт и лицензиран доставчик на плащания. Тази страница не съхранява реални средства без верификация.</p>
+</div>
+
+<div class="card" id="wallet">
+<h2>👛 Моят портфейл</h2>
+<div style="color:#aaa;font-size:13px">Общ баланс</div>
+<div class="wallet-bal">$0.00</div>
+<p style="margin-top:10px">HLC баланс: <b>0.00 HLC</b></p>
+<p>Адрес на портфейл:</p>
+<input type="text" id="walletAddr" readonly value="Създай портфейл, за да видиш адрес">
+<div style="display:flex;gap:10px">
+<button class="btn btn-gold" style="flex:1" onclick="createWallet()">Създай портфейл</button>
+<button class="btn btn-ghost" style="flex:1" onclick="copyAddr()">Копирай адрес</button>
+</div>
+<hr style="border:1px solid #2a1a4a;margin:15px 0">
+<label>Депозит / Теглене</label>
+<select id="payMethod"><option>Банкова карта - 【entity-Visa¦canonical_name=Visa】</option><option>Банкова карта - 【entity-Mastercard¦canonical_name=Mastercard】</option><option>Банков превод - SEPA</option><option>Крипто - USDT</option><option>Крипто - BTC</option></select>
+<input type="number" placeholder="Сума USD">
+<button class="btn btn-ghost" style="width:100%" onclick="alert('Депозитът с реални пари изисква лицензиран доставчик на плащания и KYC верификация. Свържи се с поддръжка за активиране.')">Депозит / Теглене →</button>
+</div>
+
+<div class="card">
+<h2>📰 Новини</h2>
+<div class="news-item"><b>HELLCOIN стартира официално</b><p>HELLCOIN официално стартира своята платформа за търговия и портфейл за всички потребители.</p></div>
+<div class="news-item"><b>Нов лилав дизайн</b><p>Платформата вече е с нов премиум лилав + златен дизайн, създаден за по-добро изживяване.</p></div>
+<div class="news-item"><b>Повече езици</b><p>HELLCOIN вече поддържа 8 езика и работи във всички държави.</p></div>
+<div class="news-item"><b>Сигурност на първо място</b><p>Никога не споделяй частния си ключ с никого. HELLCOIN никога няма да ти го поиска.</p></div>
+</div>
+
+<div class="card">
+<h2>⭐ Защо HELLCOIN?</h2>
+<p>✔ <b>Бързи транзакции</b> - за секунди, с ниски такси</p><br>
+<p>✔ <b>Прозрачност</b> - публично предлагане и ясни правила</p><br>
+<p>✔ <b>Сигурност</b> - ти държиш ключовете си</p><br>
+<p>✔ <b>За всички държави</b> - работи навсякъде</p><br>
+<p>✔ <b>Лесен за ползване</b> - портфейл, търговия и новини на едно място</p>
+</div>
+</div>
+
+<div class="grid">
+<div class="card" style="grid-column:1/-1">
+<h2>❓ Често задавани въпроси</h2>
+<p><b>Как да купя HLC?</b><br>Създай портфейл, избери метод на плащане и след верификация можеш да депозираш и търгуваш.</p><br>
+<p><b>Къде е моят баланс?</b><br>Балансът ти е $0.00, докато не направиш първи депозит. Ние не показваме фалшиви пари.</p><br>
+<p><b>Безопасно ли е?</b><br>Пази частния си ключ само на твоя телефон и никога не го споделяй.</p>
+</div>
+</div>
+
+<footer>
+<b style="color:#fff">HELLCOIN (HLC)</b><br><br>
+Created by Christian<br><br>
+© 2026 HELLCOIN. Всички права запазени. Криптовалутите са рискови. Инвестирай отговорно.
+</footer>
+
+<script>
+let price = 1.24;
+function drawChart(){
+let c=document.getElementById('chart');let x=c.getContext('2d');x.clearRect(0,0,800,180);x.beginPath();x.strokeStyle='#a855f7';x.lineWidth=3;
+let y=90;for(let i=0;i<=80;i++){y+= (Math.random()-0.48)*12;if(i==0)x.moveTo(i*10,y);else x.lineTo(i*10,y);}x.stroke();
+x.beginPath();x.strokeStyle='#facc15';x.setLineDash([5,5]);x.moveTo(0,90);x.lineTo(800,90);x.stroke();
+}
+drawChart();
+setInterval(()=>{price = Math.max(0.5, price + (Math.random()-0.5)*0.02);document.getElementById('price').innerText=price.toFixed(2);document.getElementById('price2').innerText=price.toFixed(2);calc();},3000);
+function calc(){let usd=parseFloat(document.getElementById('usd').value||0);document.getElementById('hlcOut').value=(usd/price).toFixed(4);}
+document.getElementById('usd').addEventListener('input',calc);calc();
+function buy(){document.getElementById('tradeMsg').innerText='✅ Поръчка за покупка: '+document.getElementById('hlcOut').value+' HLC. За изпълнение с реални пари е нужна верификация.';}
+function sell(){document.getElementById('tradeMsg').innerText='✅ Поръчка за продажба създадена. За изпълнение с реални пари е нужна верификация.';}
+function createWallet(){let a='H'+Math.random().toString(36).substring(2,12).toUpperCase()+'...'+Math.random().toString(36).substring(2,6).toUpperCase();document.getElementById('walletAddr').value=a;alert('Портфейл създаден! Запиши си адреса и НИКОГА не споделяй частния си ключ!');}
+function copyAddr(){let v=document.getElementById('walletAddr');v.select();document.execCommand('copy');alert('Адресът е копиран!');}
+function setLang(l){
+let t={en:"HELLCOIN is a modern cryptocurrency for fast payments, trading and long-term holding. Transparent, secure and built for people.",de:"HELLCOIN ist eine moderne Kryptowährung für schnelle Zahlungen, Handel und langfristiges Halten.",fr:"HELLCOIN est une cryptomonnaie moderne pour paiements rapides, trading et détention long terme.",es:"HELLCOIN es una criptomoneda moderna para pagos rápidos, trading y holding a largo plazo.",tr:"HELLCOIN hızlı ödemeler, ticaret ve uzun vadeli tutma için modern bir kripto paradır.",ro:"HELLCOIN este o criptomonedă modernă pentru plăți rapide, tranzacționare și deținere pe termen lung.",ru:"HELLCOIN — современная криптовалюта для быстрых платежей, торговли и долгосрочного хранения.",bg:"HELLCOIN е модерна криптовалута за бързи плащания, търговия и дългосрочно държане. Прозрачна, сигурна и създадена за хората."};
+if(t[l]) document.getElementById('heroText').innerText=t[l];
+}
+</script>
+</body>
+</html>
 </body>
 </html>
