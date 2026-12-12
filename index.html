@@ -289,5 +289,61 @@ document.addEventListener('click', function(ev){
   if(txt.includes('Вземи наградата')){ ev.preventDefault(); if(mined<=0){alert('Първо стартирай копаене!');} else {alert('🎁 Взе награда: '+mined.toFixed(4)+' HLC! (пробна, в телефона)'); mined=0;} }
 });
   </script>
+  <script>
+// === ПОПРАВКА 2 - ТЕЗИ БУТОНИ ОТ СНИМКАТА ===
+function hlcShow(id){
+  var m = document.getElementById(id);
+  if(m){ m.style.display='flex'; m.style.alignItems='center'; m.style.justifyContent='center'; return true; }
+  return false;
+}
+function hlcMakeReg(){
+  var d=document.createElement('div');
+  d.id='hlc-reg2';
+  d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px';
+  d.innerHTML='<div style="background:#1a0f2e;color:white;width:100%;max-width:380px;border-radius:18px;padding:22px;border:2px solid #a855f7"><h2>Регистрация</h2><p style="color:#ccc;font-size:13px">Пробен акаунт само в телефона. Не е банка, не е истински пари.</p><input id="h2n" placeholder="Име" style="width:100%;padding:12px;border-radius:10px;margin:8px 0;background:#0f0a1e;color:white;border:1px solid #444"><input id="h2e" placeholder="Имейл" style="width:100%;padding:12px;border-radius:10px;margin:8px 0;background:#0f0a1e;color:white;border:1px solid #444"><input id="h2p" type="password" placeholder="Парола" style="width:100%;padding:12px;border-radius:10px;margin:8px 0;background:#0f0a1e;color:white;border:1px solid #444"><button onclick="hlcDo2()" style="width:100%;padding:13px;border:none;border-radius:12px;background:linear-gradient(90deg,#facc15,#f97316);font-weight:bold">Създай акаунт</button><button onclick="document.getElementById(\'hlc-reg2\').remove()" style="width:100%;padding:10px;margin-top:8px;background:transparent;color:#ccc;border:none">Затвори</button></div>';
+  document.body.appendChild(d);
+}
+function hlcDo2(){
+  var n=document.getElementById('h2n').value, e=document.getElementById('h2e').value, p=document.getElementById('h2p').value;
+  if(!n||!e||!p){ alert('Попълни име, имейл и парола!'); return; }
+  localStorage.setItem('hlc_user', JSON.stringify({name:n,email:e,pass:p}));
+  alert('Готово, '+n+'! Акаунт създаден! Баланс: $0.00');
+  var d=document.getElementById('hlc-reg2'); if(d) d.remove();
+}
+function hlcMakeLogin(){
+  var d=document.createElement('div');
+  d.id='hlc-log2';
+  d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px';
+  d.innerHTML='<div style="background:#1a0f2e;color:white;width:100%;max-width:380px;border-radius:18px;padding:22px;border:2px solid #a855f7"><h2>🔐 Вход</h2><input id="h2le" placeholder="Имейл" style="width:100%;padding:12px;border-radius:10px;margin:8px 0;background:#0f0a1e;color:white;border:1px solid #444"><input id="h2lp" type="password" placeholder="Парола" style="width:100%;padding:12px;border-radius:10px;margin:8px 0;background:#0f0a1e;color:white;border:1px solid #444"><button onclick="hlcLogin2()" style="width:100%;padding:13px;border:none;border-radius:12px;background:linear-gradient(90deg,#facc15,#f97316);font-weight:bold">Влез</button><button onclick="document.getElementById(\'hlc-log2\').remove()" style="width:100%;padding:10px;margin-top:8px;background:transparent;color:#ccc;border:none">Затвори</button></div>';
+  document.body.appendChild(d);
+}
+function hlcLogin2(){
+  var e=document.getElementById('h2le').value, p=document.getElementById('h2lp').value;
+  var u=JSON.parse(localStorage.getItem('hlc_user')||'null');
+  if(u && u.email===e && u.pass===p){ alert('Добре дошъл, '+u.name+'!'); document.getElementById('hlc-log2').remove(); }
+  else { alert('Грешен имейл или парола. Първо се регистрирай!'); }
+}
+document.addEventListener('click', function(ev){
+  var t=ev.target.closest('button,a');
+  if(!t) return;
+  var txt=(t.textContent||'').trim();
+  // ГОРНИТЕ 2 БУТОНА ОТ СНИМКАТА
+  if(txt.indexOf('Регистрация')!==-1){ ev.preventDefault(); ev.stopPropagation(); if(!hlcShow('regModal')) hlcMakeReg(); }
+  if(txt.indexOf('Вече имам акаунт')!==-1){ ev.preventDefault(); ev.stopPropagation(); if(!hlcShow('loginModal')) hlcMakeLogin(); }
+  // ТЪРГОВИЯ ОТ СНИМКАТА
+  if(txt==='КУПИ HLC'){ ev.preventDefault(); alert('✅ Пробна покупка! Това е само демонстрация, без истински пари. За истинска търговия трябва фирма + лицензиран доставчик.'); }
+  if(txt==='ПРОДАЙ'){ ev.preventDefault(); alert('✅ Пробна продажба! Само демонстрация, без истински пари.'); }
+}, true);
+// Калкулатор: като пишеш 100 в Сума в USD -> показва колко HLC ще получиш
+document.addEventListener('input', function(ev){
+  var ins=document.querySelectorAll('input');
+  if(ins.length>=2 && ev.target===ins[0] || ev.target.placeholder==='100'){
+    var usd=parseFloat(ev.target.value||'0');
+    var hlc=(usd/1.24).toFixed(2);
+    var all=document.querySelectorAll('input');
+    for(var i=0;i<all.length;i++){ if(all[i]!==ev.target && all[i].value==='' ){ all[i].value=hlc; } }
+  }
+});
+    </script>
   </body>
 </html>
