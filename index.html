@@ -617,35 +617,6 @@ loadChain();
 setInterval(loadChain, 10000);
   </script>
   <script>
-// === ЖИВИ ДАННИ - ПОПРАВЕН ЗА height ===
-async function loadChain2(){
-try{
-var r=await fetch('hellcoin_chain.json?t='+Date.now());
-var j=await r.json();
-var last=null;
-var len=0;
-if(Array.isArray(j)){
-len=j.length;
-last=j[j.length-1];
-}
-if(!last) return;
-var blk=last.height;
-var hs=last.hash;
-var nc=last.nonce;
-var box=document.getElementById('hlc-live');
-if(!box){
-box=document.createElement('div');
-box.id='hlc-live';
-box.style.cssText='background:#0f0a1e;border:1px solid #22c55e;border-radius:12px;padding:12px;margin:10px;font-size:12px';
-var b=document.querySelector('button');
-if(b && b.parentNode) b.parentNode.appendChild(box);
-}
-box.innerHTML='🟢 МАЙНЕРЪТ РАБОТИ НА ЖИВО<br>Блок: <b>#'+blk+'</b><br>Хаш: <b>'+String(hs).slice(0,16)+'...</b><br>Nonce: <b>'+nc+'</b><br>Баланс: <b>58050 HLC</b><br>Дължина на веригата: <b>'+len+'</b><br><span style="color:#888">Обновено: '+new Date().toLocaleTimeString('bg-BG')+'</span>';
-}catch(e){}
-}
-loadChain2();
-setInterval(loadChain2, 15000);
-  </script>
 </body>
 </html>
   
