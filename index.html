@@ -7,66 +7,95 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#050505;color:#fff;font-family:'Inter',sans-serif;line-height:1.6;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;background:radial-gradient(800px 400px at 15% 0%,#e8c26822,transparent),radial-gradient(800px 500px at 90% 30%,#ff6a0022,transparent);pointer-events:none}
+body{background:#050505;color:#fff;font-family:'Inter',sans-serif;line-height:1.6}
 a{color:#e8c268;text-decoration:none}
-.top{max-width:1150px;margin:0 auto;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:rgba(5,5,5,.85);backdrop-filter:blur(12px);z-index:20;border-bottom:1px solid #1a1a1a}
+.top{max-width:1150px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:rgba(5,5,5,.92);backdrop-filter:blur(12px);z-index:50;border-bottom:1px solid #1a1a1a;flex-wrap:wrap;gap:10px}
 .logo{display:flex;gap:10px;align-items:center}
-.logo b{font-size:22px;letter-spacing:2px}.logo b span{color:#e8c268}
+.logo b{font-size:21px;letter-spacing:2px}.logo b span{color:#e8c268}
 .logo small{display:block;color:#888;font-size:10px;letter-spacing:3px}
-.nav{display:flex;gap:22px;font-size:14px;font-weight:600}.nav a{color:#ccc}
-.btn{padding:12px 24px;border-radius:99px;font-weight:800;border:none;cursor:pointer;font-size:14px}
-.btn-gold{background:linear-gradient(90deg,#e8c268,#ff9a00);color:#000;box-shadow:0 10px 25px #e8c26844}
+.lang-box{display:flex;align-items:center;gap:8px;background:#111;border:1px solid #333;border-radius:99px;padding:6px 12px}
+.lang-box span{font-size:18px}
+.lang-box select{background:#111;color:#fff;border:none;font-size:14px;font-weight:700;outline:none;max-width:140px}
+.btn{padding:11px 22px;border-radius:99px;font-weight:800;border:none;cursor:pointer;font-size:14px}
+.btn-gold{background:linear-gradient(90deg,#e8c268,#ff9a00);color:#000}
 .btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid #333}
-.hero{max-width:1150px;margin:0 auto;padding:60px 24px 30px;display:grid;grid-template-columns:1.25fr 1fr;gap:36px;align-items:center;position:relative;z-index:1}
+.hero{max-width:1150px;margin:0 auto;padding:50px 20px 30px;display:grid;grid-template-columns:1.25fr 1fr;gap:30px;align-items:center}
 .badge{display:inline-block;background:rgba(255,255,255,.06);border:1px solid #333;padding:8px 14px;border-radius:99px;font-size:13px;font-weight:700}
-.hero h1{font-size:54px;line-height:1.02;margin:18px 0 12px;font-weight:900;letter-spacing:-1px}
+.hero h1{font-size:52px;line-height:1.05;margin:16px 0 12px;font-weight:900}
 .hero h1 em{font-family:'Playfair Display';font-style:italic;color:#e8c268}
-.hero p.sub{color:#aaa;font-size:18px;max-width:600px}
-.hero p.trust{color:#7dff9a;font-size:13px;margin-top:14px;font-weight:700}
-.glass{background:rgba(255,255,255,.06);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:26px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
-.glass h3{color:#aaa;font-size:12px;letter-spacing:2px}
-.price{font-size:52px;font-weight:900}.price span{font-size:16px;color:#7dff9a}
-.mini-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:16px}
-.mini{background:#111;border-radius:14px;padding:12px;text-align:center}.mini b{display:block;font-size:16px}.mini span{color:#888;font-size:12px}
-.section{max-width:1150px;margin:0 auto;padding:40px 24px;position:relative;z-index:1}
-.section h2{font-size:32px;margin-bottom:8px}.section p.lead{color:#aaa;max-width:750px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
-.card{background:#0f0f0f;border:1px solid #1e1e1e;border-radius:20px;padding:24px}.card h3{font-size:18px;margin-bottom:10px}.card p{color:#aaa;font-size:14px}.card b{color:#fff}
-.bar{height:12px;background:#1a1a1a;border-radius:99px;overflow:hidden;margin:8px 0 16px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#e8c268,#ff6a00)}
+.hero p.sub{color:#aaa;font-size:18px}
+.hero p.trust{color:#7dff9a;font-size:13px;margin-top:12px;font-weight:700}
+.glass{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:24px}
+.price{font-size:50px;font-weight:900}.price span{font-size:16px;color:#7dff9a}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
+.mini{background:#111;border-radius:14px;padding:12px;text-align:center}.mini b{display:block}.mini span{color:#888;font-size:12px}
+.section{max-width:1150px;margin:0 auto;padding:36px 20px}
+.section h2{font-size:31px;margin-bottom:8px}.section p.lead{color:#aaa;max-width:750px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.card{background:#0f0f0f;border:1px solid #1e1e1e;border-radius:20px;padding:22px}.card h3{font-size:18px;margin-bottom:8px}.card p{color:#aaa;font-size:14px}.card b{color:#fff}
+.bar{height:12px;background:#1a1a1a;border-radius:99px;overflow:hidden;margin:8px 0 14px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#e8c268,#ff6a00)}
 input{width:100%;padding:14px;border-radius:12px;border:1px solid #333;background:#000;color:#fff;font-size:20px;text-align:center;margin:12px 0}
-#res{font-size:22px;font-weight:800;color:#7dff9a;text-align:center;margin-top:12px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
-.step{background:linear-gradient(160deg,#141414,#0a0a0a);border:1px solid #222;border-radius:20px;padding:22px}.step b{font-size:32px;color:#e8c268}.step h3{margin:8px 0}.step p{color:#aaa;font-size:14px}
-.timeline{border-left:2px solid #333;padding-left:22px;margin-top:20px}.timeline div{margin:18px 0}.timeline b{display:block}.timeline span{color:#aaa;font-size:14px}
-.faq details{background:#0f0f0f;border:1px solid #1e1e1e;border-radius:14px;padding:16px;margin:8px 0}.faq summary{font-weight:700;cursor:pointer}.faq p{color:#aaa;font-size:14px;margin-top:8px}
-footer{border-top:1px solid #1a1a1a;margin-top:30px;padding:28px;text-align:center;color:#777;font-size:13px}
-@media(max-width:850px){.hero{grid-template-columns:1fr}.hero h1{font-size:36px}.cards,.steps{grid-template-columns:1fr}.nav{display:none}.mini-grid{grid-template-columns:1fr 1fr}}
+#res{font-size:21px;font-weight:800;color:#7dff9a;text-align:center;margin-top:10px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.step{background:#121212;border:1px solid #222;border-radius:20px;padding:20px}.step b{font-size:30px;color:#e8c268}.step p{color:#aaa;font-size:14px}
+.timeline{border-left:2px solid #333;padding-left:20px;margin-top:18px}.timeline div{margin:16px 0}.timeline span{color:#aaa;font-size:14px}
+.faq details{background:#0f0f0f;border:1px solid #1e1e1e;border-radius:14px;padding:14px;margin:8px 0}.faq summary{font-weight:700;cursor:pointer}.faq p{color:#aaa;font-size:14px;margin-top:8px}
+footer{border-top:1px solid #1a1a1a;margin-top:30px;padding:26px;text-align:center;color:#777;font-size:13px}
+#google_translate_element{font-size:12px}
+.goog-te-banner-frame{display:none!important}body{top:0!important}
+@media(max-width:850px){.hero{grid-template-columns:1fr}.hero h1{font-size:34px}.cards,.steps{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
 <div class="top">
-<div class="logo"><span style="font-size:32px">🔥</span><div><b>HELL<span>COIN</span></b><small>HLC • BULGARIA • 2026</small></div></div>
-<div class="nav"><a href="#why">Защо HLC</a><a href="#token">Токеномика</a><a href="#how">Как да започнеш</a><a href="#faq">Въпроси</a></div>
-<a href="#calc" class="btn btn-gold">Изчисли стойност →</a>
+<div class="logo"><span style="font-size:30px">🔥</span><div><b>HELL<span>COIN</span></b><small>HLC • BULGARIA • 2026</small></div></div>
+
+<!-- ПРЕВОДАЧ НА ВСИЧКИ ЕЗИЦИ -->
+<div class="lang-box">
+<span>🌍</span>
+<select id="langSelect" onchange="changeLang(this.value)">
+<option value="bg">🇧🇬 Български</option>
+<option value="en">🇺🇸 English</option>
+<option value="de">🇩🇪 Deutsch</option>
+<option value="tr">🇹🇷 Türkçe</option>
+<option value="ru">🇷🇺 Русский</option>
+<option value="es">🇪🇸 Español</option>
+<option value="fr">🇫🇷 Français</option>
+<option value="it">🇮🇹 Italiano</option>
+<option value="el">🇬🇷 Ελληνικά</option>
+<option value="ro">🇷🇴 Română</option>
+<option value="sr">🇷🇸 Српски</option>
+<option value="uk">🇺🇦 Українська</option>
+<option value="ar">🇸🇦 العربية</option>
+<option value="zh-CN">🇨🇳 中文</option>
+<option value="ja">🇯🇵 日本語</option>
+<option value="ko">🇰🇷 한국어</option>
+<option value="hi">🇮🇳 हिन्दी</option>
+<option value="pt">🇵🇹 Português</option>
+<option value="nl">🇳🇱 Nederlands</option>
+<option value="pl">🇵🇱 Polski</option>
+</select>
 </div>
+
+<a href="#calc" class="btn btn-gold">Изчисли →</a>
+</div>
+<div id="google_translate_element" style="display:none"></div>
 
 <div class="hero">
 <div>
 <span class="badge">● МРЕЖАТА Е АКТИВНА • БЛОК НА 2 МИНУТИ • ОТВОРЕН КОД</span>
 <h1>Построен да <em>издържи.</em><br>Създаден в България.</h1>
-<p class="sub">HELLCOIN не е поредният токен, който изчезва след седмица. Това е независим блокчейн с фиксирани правила, ограничено предлагане и пълна прозрачност — създаден да се ползва с години, не да се спекулира за ден.</p>
-<p class="trust">✓ 0% Premine &nbsp; ✓ Кодът е публичен &nbsp; ✓ Никой не може да създаде повече от 21M</p>
-<div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+<p class="sub">Истинската стойност не се създава от шум, а от правила, които никой не може да промени. HELLCOIN има точно такива правила: ограничено предлагане, честна емисия и пълна прозрачност — от първия блок до последния.</p>
+<p class="trust">✓ 0% Premine &nbsp; ✓ Кодът е публичен &nbsp; ✓ Максимум 21,000,000 — завинаги</p>
+<div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
 <a href="#calc" class="btn btn-gold">🧮 Изчисли стойност</a>
 <a href="https://github.com/revolut7/hellcoin/blob/main/WHITEPAPER.md" target="_blank" class="btn btn-ghost">📄 Whitepaper</a>
 </div>
-<p style="color:#888;font-size:13px;margin-top:14px">Genesis: “HELLCOIN 12 Dec 2026 — Born in Bulgaria” • SHA-256 • Порт 19333</p>
+<p style="color:#888;font-size:13px;margin-top:12px">Genesis: “HELLCOIN 12 Dec 2026 — Born in Bulgaria” • SHA-256 • Порт 19333</p>
 </div>
-
 <div class="glass">
-<h3>HELLCOIN / HLC • НА ЖИВО</h3>
+<h3 style="color:#aaa;font-size:12px;letter-spacing:2px">HELLCOIN / HLC • НА ЖИВО</h3>
 <div class="price">$<span id="price">0.12</span> <span>▲ +12.4%</span></div>
 <p style="color:#aaa;font-size:14px">1 HLC = <b id="bgn">0.23</b> лв • Пазарна кап: <b id="mcap">$6,486</b></p>
 <div class="mini-grid">
@@ -74,81 +103,92 @@ footer{border-top:1px solid #1a1a1a;margin-top:30px;padding:28px;text-align:cent
 <div class="mini"><b>21,000,000</b><span>Макс.</span></div>
 <div class="mini"><b id="blocks">1,082</b><span>Блокове</span></div>
 </div>
-<p style="color:#888;font-size:12px;margin-top:12px">Демо цена до първи листинг. Реалната цена се определя само от пазара — не от обещания.</p>
-</div>
-</div>
-
-<div class="section" id="why">
-<h2>Защо умните хора гледат HELLCOIN?</h2>
-<p class="lead">Защото са уморени от проекти, където създателят държи 40% и продава на гърба на всички. Тук правилата са различни — и са написани в кода, не в обещания.</p>
-<div class="cards">
-<div class="card"><h3>🔒 Фиксирано предлагане — 21M</h3><p>Никога няма да има повече от <b>21,000,000 HLC</b>. Това не е обещание, това е математика. Когато нещо е ограничено, то пази стойност.</p></div>
-<div class="card"><h3>⚖️ 0% Premine — Честен старт</h3><p>Създателят не е взел <b>нито една монета</b> предварително. Всичко се копае честно, блок по блок, пред всички.</p></div>
-<div class="card"><h3>👁️ Пълна прозрачност</h3><p>Всеки блок, всеки ред код е в <b>【entity-GitHub¦canonical_name=GitHub】</b>. Ако някой твърди, че нещо е скрито — можеш да го провериш за 1 минута.</p></div>
-<div class="card"><h3>⚡ Практична скорост</h3><p>Блок на <b>2 минути</b>, не на 10. HELLCOIN е направен да се ползва — за плащания, не само да стои в портфейл.</p></div>
-<div class="card"><h3>🛡️ Проверена технология</h3><p><b>SHA-256</b> — същият алгоритъм, който пази Bitcoin над 15 години. Не експериментираме със сигурността ти.</p></div>
-<div class="card"><h3>🇧🇬 Български и горд</h3><p>Създаден в България, от българин, с български дух. Първият проект от този тип, който може да покажеш с гордост.</p></div>
-</div>
-</div>
-
-<div class="section" id="token">
-<h2>Токеномика — толкова проста, че дете я разбира</h2>
-<p class="lead">Няма сложни схеми, няма скрити такси, няма “екипът държи 30%”. Ето цялата икономика:</p>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px">
-<div>
-<p><b>Награда на блок:</b> 50 HLC</p><div class="bar"><i style="width:100%"></i></div>
-<p><b>Halving:</b> На всеки 210,000 блока наградата се дели на 2 — монетите стават все по-редки</p><div class="bar"><i style="width:65%"></i></div>
-<p><b>Изкопани:</b> <span id="mined2">54,050</span> / 21,000,000 (<span id="pct">0.25%</span>) — още сме в самото начало</p><div class="bar"><i id="barPct" style="width:1%"></i></div>
-<p style="color:#aaa;font-size:14px;margin-top:10px"><b>Какво означава това за теб?</b> Ранните участници в Bitcoin бяха тези, които разбраха правилата преди всички. Тук правилата са същите — но ти си тук още в началото.</p>
-</div>
-<div class="glass" id="calc">
-<h3 style="color:#fff;font-size:18px;letter-spacing:0">🧮 Калкулатор — виж потенциалната стойност</h3>
-<p style="color:#aaa;font-size:14px">Колко HLC би искал да имаш?</p>
-<input type="number" id="amount" value="1000">
-<button class="btn btn-gold" style="width:100%" onclick="calc()">Изчисли сега</button>
-<div id="res"></div>
-<p style="color:#777;font-size:12px;text-align:center;margin-top:8px">Образователен калкулатор. Не е финансов съвет. Винаги прави собствено проучване.</p>
-</div>
-</div>
-</div>
-
-<div class="section" id="how">
-<h2>Как да започнеш — за 3 минути</h2>
-<div class="steps">
-<div class="step"><b>1</b><h3>Разбери проекта</h3><p>Прочети Whitepaper-а. Разбери защо 21M, защо 0% Premine и защо това има значение. Не вярвай сляпо — провери.</p></div>
-<div class="step"><b>2</b><h3>Присъедини се рано</h3><p>Следи GitHub и сайта. Ранната общност е тази, която строи проекта. Първите винаги помнят кой е бил там от началото.</p></div>
-<div class="step"><b>3</b><h3>Сподели с един човек</h3><p>Най-силният маркетинг е от уста на уста. Ако вярваш в проекта, кажи на един приятел. Така се раждат големите общности.</p></div>
+<p style="color:#888;font-size:12px;margin-top:10px">Демо цена до първи листинг. Реалната цена се определя само от пазара — никога от обещания.</p>
 </div>
 </div>
 
 <div class="section">
-<h2>Пътна карта — без празни обещания</h2>
+<h2>Защо разумните хора обръщат внимание на HELLCOIN?</h2>
+<p class="lead">Защото са виждали твърде много проекти, в които създателят държи половината монети и продава върху всички останали. Тук това е невъзможно — по дизайн.</p>
+<div class="cards">
+<div class="card"><h3>🔒 Предлагане, което не се променя</h3><p>Никога няма да има повече от <b>21,000,000 HLC</b>. Това не е обещание, а математика, записана в кода. Ограниченото предлагане е основата на всяка дългосрочна стойност.</p></div>
+<div class="card"><h3>⚖️ Честен старт — 0% Premine</h3><p>Създателят не е взел <b>нито една монета</b> преди всички останали. Всеки започва от нулата. Всеки копае при едни и същи правила.</p></div>
+<div class="card"><h3>👁️ Прозрачност, която можеш да провериш</h3><p>Всеки блок и всеки ред код са публични в 【entity-GitHub¦canonical_name=GitHub】. Не ти искаме да вярваш — искаме да провериш. Това е разликата между обещание и доказателство.</p></div>
+<div class="card"><h3>⚡ Създаден да се използва</h3><p>Блок на <b>2 минути</b>. Плащанията се потвърждават бързо, защото една валута има смисъл само ако може да се използва в реалния живот.</p></div>
+<div class="card"><h3>🛡️ Технология, доказана във времето</h3><p><b>SHA-256</b> — същият алгоритъм, който защитава Bitcoin повече от 15 години. Не експериментираме със сигурността.</p></div>
+<div class="card"><h3>🇧🇬 Българска гордост, световен обхват</h3><p>Създаден в България, но построен за целия свят. Ето защо този сайт се превежда на всеки език — защото добрата идея няма граници.</p></div>
+</div>
+</div>
+
+<div class="section">
+<h2>Токеномика — ясна като бял ден</h2>
+<p class="lead">Без скрити разпределения. Без “фонд на екипа”. Без сложни схеми. Това е всичко:</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px">
+<div>
+<p><b>Награда на блок:</b> 50 HLC</p><div class="bar"><i style="width:100%"></i></div>
+<p><b>Halving:</b> На всеки 210,000 блока наградата се разделя наполовина. Новите монети стават все по-редки.</p><div class="bar"><i style="width:65%"></i></div>
+<p><b>Изкопани:</b> <span id="mined2">54,050</span> / 21,000,000 (<span id="pct">0.25%</span>) — все още сме в самото начало.</p><div class="bar"><i id="barPct" style="width:1%"></i></div>
+<p style="color:#aaa;font-size:14px"><b>Какво означава това?</b> Хората, които разбират правилата рано, винаги имат предимство пред тези, които идват след като всички вече знаят.</p>
+</div>
+<div class="glass" id="calc">
+<h3 style="color:#fff;font-size:18px">🧮 Калкулатор на стойност</h3>
+<p style="color:#aaa;font-size:14px">Колко HLC би искал да притежаваш?</p>
+<input type="number" id="amount" value="1000">
+<button class="btn btn-gold" style="width:100%" onclick="calc()">Изчисли сега</button>
+<div id="res"></div>
+<p style="color:#777;font-size:12px;text-align:center;margin-top:8px">Образователен калкулатор. Не е финансов съвет.</p>
+</div>
+</div>
+</div>
+
+<div class="section">
+<h2>Как да започнеш — за 3 минути</h2>
+<div class="steps">
+<div class="step"><b>1</b><h3>Разбери, не вярвай сляпо</h3><p>Прочети Whitepaper-а. Провери кода. Задай въпрос. Умният човек първо разбира, после решава.</p></div>
+<div class="step"><b>2</b><h3>Присъедини се рано</h3><p>Ранната общност строи проекта. Тези, които са тук от началото, са тези, които после разказват историята.</p></div>
+<div class="step"><b>3</b><h3>Сподели с един човек</h3><p>Най-силният растеж е от уста на уста. Ако проектът има смисъл за теб, кажи го на един приятел.</p></div>
+</div>
+</div>
+
+<div class="section">
+<h2>Пътна карта — работа, не обещания</h2>
 <div class="timeline">
-<div><b>Фаза 1 ✅ ЗАВЪРШЕНА — Основа</b><span>Блокчейн, майнер, портфейл, този сайт, Whitepaper. Мрежата работи 24/7.</span></div>
-<div><b>Фаза 2 🔥 СЕГА — Общност</b><span>X, Telegram, TikTok. Цел: първите 1,000 човека, които разбират проекта истински.</span></div>
-<div><b>Фаза 3 — Прозрачност</b><span>Block Explorer — всеки да вижда блоковете на живо. Кандидатстване в CoinGecko и 【entity-CoinMarketCap¦canonical_name=CoinMarketCap】.</span></div>
-<div><b>Фаза 4 — Пазар</b><span>Листинг на борса. Първи търговци в България, които приемат HLC.</span></div>
+<div><b>Фаза 1 ✅ ЗАВЪРШЕНА — Основа</b><span><br>Блокчейн, майнер, портфейл, сайт, Whitepaper. Мрежата работи 24/7.</span></div>
+<div><b>Фаза 2 🔥 СЕГА — Общност</b><span><br>X, Telegram, TikTok. Първите 1,000 души, които разбират проекта истински.</span></div>
+<div><b>Фаза 3 — Прозрачност</b><span><br>Block Explorer на живо. Кандидатстване в CoinGecko и 【entity-CoinMarketCap¦canonical_name=CoinMarketCap】.</span></div>
+<div><b>Фаза 4 — Пазар</b><span><br>Листинг на борса. Първи търговци в България, приемащи HLC.</span></div>
 </div>
 </div>
 
 <div class="section" id="faq">
-<h2>Въпроси, които всеки умен човек задава</h2>
+<h2>Въпроси, които задава всеки разумен човек</h2>
 <div class="faq">
-<details><summary>Това истинска криптовалута ли е или поредният токен?</summary><p>Истинска. Има собствен блокчейн, собствена мрежа и собствен майнер. Не е токен върху чужда верига.</p></details>
-<details><summary>Кой контролира HELLCOIN?</summary><p>Никой. Правилата са в кода. Никой — дори създателят — не може да създаде повече от 21 милиона или да промени правилата тайно.</p></details>
-<details><summary>Защо да вярвам на нов проект?</summary><p>Не вярвай на думи. Провери кода в GitHub, виж блоковете, виж че няма Premine. Доверието се печели с прозрачност, не с обещания.</p></details>
-<details><summary>Това инвестиция ли е? Ще забогатея ли?</summary><p>Не. Това е технологичен проект с висок риск. Никога не влагай пари, които не можеш да си позволиш да загубиш. Ако някой ти обещава печалба — бягай.</p></details>
+<details><summary>Това истинска криптовалута ли е или поредният токен?</summary><p>Истинска. Има собствен блокчейн, собствена мрежа и собствен майнер. Не зависи от чужда верига.</p></details>
+<details><summary>Кой контролира HELLCOIN?</summary><p>Никой. Правилата са в кода. Дори създателят не може да създаде повече от 21 милиона или да промени правилата тайно.</p></details>
+<details><summary>Защо да се доверя на нов проект?</summary><p>Не се доверявай на думи. Провери кода, виж блоковете, виж че няма Premine. Доверието се печели с доказателства, не с обещания.</p></details>
+<details><summary>Ще забогатея ли от това?</summary><p>Никой честен проект не ти обещава това. Това е технология с висок риск. Никога не влагай пари, които не можеш да си позволиш да загубиш.</p></details>
 </div>
 </div>
 
 <footer>
 <b style="color:#fff;letter-spacing:2px">HELLCOIN • HLC</b><br>
 Построен да издържи • Създаден в България • 12 Дек 2026 • Open Source<br>
-<a href="https://github.com/revolut7/hellcoin">【entity-github¦canonical_name=GitHub】.com/revolut7/hellcoin</a> • <a href="https://revolut7.github.io/hellcoin/">revolut7.github.io/hellcoin</a><br>
+<a href="https://github.com/revolut7/hellcoin">github.com/revolut7/hellcoin</a> • <a href="https://revolut7.github.io/hellcoin/">revolut7.github.io/hellcoin</a><br>
 <span>Не е финансов съвет. Криптовалутите са високорискови. DYOR.</span>
 </footer>
 
 <script>
+function googleTranslateElementInit(){
+new google.translate.TranslateElement({pageLanguage:'bg',includedLanguages:'en,de,tr,ru,es,fr,it,el,ro,sr,uk,ar,zh-CN,ja,ko,hi,pt,nl,pl,auto',layout:google.translate.TranslateElement.InlineLayout.SIMPLE},'google_translate_element');
+}
+function changeLang(lang){
+let sel=document.querySelector('.goog-te-combo');
+if(sel){sel.value=lang; sel.dispatchEvent(new Event('change'));}
+else{
+let c=document.cookie; document.cookie='googtrans=/bg/'+lang+';path=/';
+location.reload();
+}
+}
 let mined=54050, blocks=1082, price=0.12;
 function upd(){
 mined+=0.3; if(Math.random()>0.6) blocks++;
@@ -168,5 +208,6 @@ document.getElementById('res').innerText=a+' HLC = $'+(a*price).toFixed(2)+' = '
 }
 calc();
 </script>
+<script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
