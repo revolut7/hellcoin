@@ -345,5 +345,82 @@ document.addEventListener('input', function(ev){
   }
 });
     </script>
+  <script>
+// === ПОПРАВКА - ПОРТФЕЙЛ + ДЕПОЗИТ ===
+(function(){
+  function toast(m){
+    var t=document.getElementById('hlc-toast');
+    if(!t){ t=document.createElement('div'); t.id='hlc-toast'; t.style.cssText='position:fixed;left:16px;right:16px;bottom:20px;background:#1a0f2e;color:#fff;border:1px solid #a855f7;border-radius:14px;padding:14px;z-index:999999;text-align:center;font-size:14px'; document.body.appendChild(t); }
+    t.textContent=m; t.style.display='block';
+    clearTimeout(t._h); t._h=setTimeout(function(){ t.style.display='none'; },3000);
+  }
+  // 1. Оправяме счупеното падащо меню Банкова карта
+  var sel = document.querySelector('select');
+  if(sel){
+    sel.innerHTML = '<option>Банкова карта - Visa</option><option>Банкова карта - Mastercard</option><option>Банков превод</option><option>Крипто превод</option>';
+  }
+  // Намираме полето за адрес - това с текст "Създай портфейл, за да видиш адрес"
+  function getAddrInput(){
+    var inputs = document.querySelectorAll('input');
+    for(var i=0;i<inputs.length;i++){
+      var v = inputs[i].value || inputs[i].placeholder || '';
+      if(v.indexOf('Създай портфейл')!==-1 || v.indexOf('HLC-')!==-1) return inputs[i];
+    }
+    return null;
+  }
+  function showAddr(){
+    var a = localStorage.getItem('hlc_addr');
+    if(!a) return;
+    var inp = getAddrInput();
+    if(inp){ inp.value = a; inp.readOnly = true; }
+    // Показваме адреса и под бутоните
+    var el = document.getElementById('hlc-addr-show');
+    if(!el){
+      el = document.createElement('div'); el.id='hlc-addr-show';
+      el.style.cssText='background:#0f0a1e;border:1px solid #a855f7;border-radius:12px;padding:12px;margin-top:10px;word-break:break-all;font-size:13px';
+      var btn = Array.from(document.querySelectorAll('button')).find(b=>b.textContent.trim()==='Създай портфейл');
+      if(btn && btn.parentNode) btn.parentNode.appendChild(el);
+    }
+    el.textContent = 'Твоят адрес: ' + a;
+  }
+  // Ако вече има адрес, покажи го веднага
+  showAddr();
+
+  document.addEventListener('click', function(ev){
+    var t = ev.target.closest('button');
+    if(!t) return;
+    var txt = (t.textContent||'').trim();
+
+    if(txt === 'Създай портфейл'){
+      ev.preventDefault(); ev.stopPropagation();
+      var a = localStorage.getItem('hlc_addr');
+      if(!a){
+        a = 'HLC-' + Math.random().toString(36).slice(2,10).toUpperCase() + Math.random().toString(36).slice(2,10).toUpperCase();
+        localStorage.setItem('hlc_addr', a);
+      }
+      showAddr();
+      toast('Портфейл създаден! Адрес: ' + a);
+    }
+
+    if(txt === 'Копирай адрес'){
+      ev.preventDefault(); ev.stopPropagation();
+      var a2 = localStorage.getItem('hlc_addr');
+      if(!a2){ toast('Първо натисни Създай портфейл!'); return; }
+      if(navigator.clipboard) navigator.clipboard.writeText(a2);
+      toast('Копирано: ' + a2);
+    }
+
+    if(txt.indexOf('Депозит / Теглене')!==-1){
+      ev.preventDefault(); ev.stopPropagation();
+      // Търсим полето Сума USD в тази секция
+      var inputs = document.querySelectorAll('input');
+      var sum = '';
+      for(var i=0;i<inputs.length;i++){ if((inputs[i].placeholder||'').indexOf('Сума USD')!==-1) sum = inputs[i].value; }
+      if(!sum){ toast('Въведи сума в USD първо!'); return; }
+      toast('Заявка за ' + sum + ' USD записана като пробна. Истински депозит с карта става само след фирма + Stripe / myPOS. Балансът остава $0.00 до тогава.');
+    }
+  }, true);
+})();
+  </script>
   </body>
 </html>
