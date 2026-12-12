@@ -452,5 +452,114 @@ document.addEventListener('input', function(ev){
     var el=findEl('Твоето копаене');
     if(el) el.textContent='Твоето копаене: '+mined.toFixed(4)+' HLC в този блок';
     var b
+    <script>
+// === HELLCOIN - КОПАЕНЕ С ОБЩА КАСА ===
+(function(){
+  // --- НАСТРОЙКИ - ТИ МОЖЕШ ДА ГИ СМЕНИШ ---
+  var TOTAL_SUPPLY = 21000000; // Общо HLC завинаги
+  var BLOCK_REWARD = 0.50;     // Награда за 1 блок
+  var BLOCK_TIME = 10;         // Секунди за 1 блок
+  // ----------------------------------------
+  // Касата за награди - пази се в телефона за проба
+  // За истинска каса трябва умен договор - виж Код 2
+  var pool = parseFloat(localStorage.getItem('hlc_pool') || '1000000');
+  if(!localStorage.getItem('hlc_pool')) localStorage.setItem('hlc_pool', pool);
+
+  function toast(m){
+    var t=document.getElementById('hlc-toast');
+    if(!t){ t=document.createElement('div'); t.id='hlc-toast'; t.style.cssText='position:fixed;left:16px;right:16px;bottom:20px;background:#1a0f2e;color:#fff;border:1px solid #a855f7;border-radius:14px;padding:14px;z-index:999999;text-align:center;font-size:14px'; document.body.appendChild(t); }
+    t.textContent=m; t.style.display='block';
+    clearTimeout(t._h); t._h=setTimeout(function(){ t.style.display='none'; },3000);
+  }
+
+  // Показваме касата на екрана - под Копаене
+  function showPool(){
+    var el=document.getElementById('hlc-pool-show');
+    if(!el){
+      el=document.createElement('div'); el.id='hlc-pool-show';
+      el.style.cssText='background:#0f0a1e;border:1px solid #a855f7;border-radius:12px;padding:12px;margin:10px 0;font-size:13px';
+      var btn=Array.from(document.querySelectorAll('button')).find(function(b){ return b.textContent.indexOf('СТАРТ Копаене')!==-1; });
+      if(btn && btn.parentNode) btn.parentNode.insertBefore(el, btn);
+    }
+    el.innerHTML='🏦 Каса за награди: <b>'+pool.toFixed(2)+' HLC</b><br>Общо монети: <b>'+TOTAL_SUPPLY.toLocaleString('bg-BG')+' HLC</b><br>Награда за блок: <b>'+BLOCK_REWARD+' HLC</b><br><span style="color:#bbb">Когато касата свърши, копаенето спира докато не се зареди нова каса. Това е пробна каса в телефона. Истинска каса = умен договор.</span>';
+  }
+  showPool();
+
+  var mining=false, mined=0, secs=BLOCK_TIME, blockNum=12840, timer=null;
+  document.addEventListener('click', function(ev){
+    var t=ev.target.closest('button');
+    if(!t) return;
+    var txt=(t.textContent||'').trim();
+    if(txt.indexOf('СТАРТ Копаене')!==-1){
+      ev.preventDefault(); ev.stopPropagation();
+      if(mining){ toast('Копаенето вече работи!'); return; }
+      if(pool < BLOCK_REWARD){ toast('Касата е празна! Няма награди!'); return; }
+      mining=true; secs=BLOCK_TIME;
+      toast('Копаенето стартира! Всеки '+BLOCK_TIME+' сек - нов блок!');
+      if(timer) clearInterval(timer);
+      timer=setInterval(function(){
+        secs--;
+        if(secs<=0){
+          secs=BLOCK_TIME; blockNum++; mined+=BLOCK_REWARD; pool-=BLOCK_REWARD;
+          localStorage.setItem('hlc_pool', pool);
+          showPool();
+          var els=document.querySelectorAll('*');
+          for(var i=0;i<els.length;i++){ if(els[i].children.length===0 && els[i].textContent.indexOf('Твоето копаене')!==-1){ els[i].textContent='Твоето копаене: '+mined.toFixed(4)+' HLC в този блок'; } }
+          toast('Нов блок #'+blockNum+'! +'+BLOCK_REWARD+' HLC в касата за теб!');
+        }
+      },1000);
+    }
+    if(txt.indexOf('Вземи наградата')!==-1){
+      ev.preventDefault(); ev.stopPropagation();
+      if(mined<=0){ toast('Няма награда още - изчакай блока!'); return; }
+      var old=parseFloat(localStorage.getItem('hlc_h')||'0');
+      var nw=old+mined;
+      localStorage.setItem('hlc_h', nw);
+      toast('Взе награда: '+mined.toFixed(4)+' HLC! Общо: '+nw.toFixed(4)+' HLC');
+      mined=0;
+    }
+  }, true);
+})();
+</script>
+  <script>
+// === HELLCOIN - ПОРТФЕЙЛ + МОНЕТА ===
+(function(){
+  function toast(m){
+    var t=document.getElementById('hlc-toast');
+    if(!t){ t=document.createElement('div'); t.id='hlc-toast'; t.style.cssText='position:fixed;left:16px;right:16px;bottom:20px;background:#1a0f2e;color:#fff;border:1px solid #a855f7;border-radius:14px;padding:14px;z-index:999999;text-align:center;font-size:14px'; document.body.appendChild(t); }
+    t.textContent=m; t.style.display='block';
+    clearTimeout(t._h); t._h=setTimeout(function(){ t.style.display='none'; },3000);
+  }
+  // --- СМЕНИ ТОВА С ТВОЯ ИСТИНСКИ АДРЕС, КОГАТО СИ СЪЗДАДЕШ МОНЕТАТА ---
+  var CONTRACT_ADDRESS = '0x0000000000000000000000000000000000000000'; // Сложи тук адреса от BscScan
+  var TOKEN_NAME = 'HELLCOIN';
+  var TOKEN_SYMBOL = 'HLC';
+  // [STRIPPED 70 bytes]
+
+  // Добавяме секция за монетата - след Копаене
+  var info=document.createElement('div');
+  info.style.cssText='background:#1a0f2e;border:1px solid #3b2a66;border-radius:18px;padding:16px;margin:12px';
+  info.innerHTML='<h2>🪙 '+TOKEN_NAME+' - '+TOKEN_SYMBOL+'</h2>'
+  +'<p style="color:#bbb;font-size:13px">Общо: 21,000,000 HLC. Награда за блок: 0.50 HLC. Пробна версия - наградите са пробни, докато монетата не е на истинска мрежа с ликвидност.</p>'
+  +'<p style="font-size:12px;word-break:break-all">Договор: '+CONTRACT_ADDRESS+'</p>'
+  +'<button id="hlc-connect" style="width:100%;padding:13px;border:none;border-radius:12px;background:linear-gradient(90deg,#facc15,#f97316);font-weight:bold">Свържи портфейл</button>'
+  +'<p id="hlc-wallet-addr" style="font-size:12px;word-break:break-all;color:#ccc"></p>';
+  // Слагаме я преди Новини, ако има, иначе накрая
+  var news=Array.from(document.querySelectorAll('*')).find(function(e){ return (e.textContent||'').trim()==='Новини'; });
+  if(news && news.parentNode && news.parentNode.parentNode) news.parentNode.parentNode.parentNode.insertBefore(info, news.parentNode.parentNode);
+  else document.body.appendChild(info);
+
+  document.getElementById('hlc-connect').addEventListener('click', async function(){
+    if(!window.ethereum){ toast('Нямаш портфейл! Свали си портфейл от магазина първо!'); return; }
+    try{
+      var accs=await window.ethereum.request({method:'eth_requestAccounts'});
+      var a=accs[0];
+      document.getElementById('hlc-wallet-addr').textContent='Свързан: '+a;
+      localStorage.setItem('hlc_wallet', a);
+      toast('Портфейл свързан!');
+    }catch(e){ toast('Отказа свързване!'); }
+  });
+})();
+  </script>
   </body>
 </html>
