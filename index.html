@@ -1,1 +1,127 @@
 
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HELLCOIN - by christian</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a0614;color:#f7f2ff;font-family:Manrope,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}button{cursor:pointer;font-family:inherit}
+header{position:sticky;top:0;z-index:30;background:rgba(10,6,20,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.1)}
+.wrap{max-width:1150px;margin:auto;padding:14px 16px}
+.head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-family:Cinzel,serif;font-weight:800;font-size:22px;letter-spacing:.15em}
+.coin{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#fff2b0,#f5c451 45%,#8a4d00);color:#3a1500;font-size:22px;font-weight:900;box-shadow:0 0 28px rgba(245,196,81,.5)}
+.gold{color:#f5c451}.gold2{color:#ffdf8a}.muted{color:#b9a9d8}
+.live{border:1px solid rgba(110,231,183,.3);background:rgba(52,211,153,.1);color:#6ee7b7;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:800;letter-spacing:.15em}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+nav button,.pill{background:transparent;border:0;color:#fff;padding:8px 12px;border-radius:999px;font-weight:700}
+nav button.active{background:#f5c451;color:#000}
+.lang{position:relative}
+.langBtn{background:#1c1036;border:1px solid rgba(255,255,255,.2);color:#fff;padding:8px 12px;border-radius:999px;font-weight:700}
+.langBox{display:none;position:absolute;right:0;top:42px;width:300px;max-height:380px;overflow:auto;background:#140b28;border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:10px;z-index:99}
+.langBox.open{display:block}
+.langBox input{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:#0a0614;color:#fff;margin-bottom:8px}
+.langOpt{width:100%;text-align:left;background:transparent;border:0;color:#fff;padding:8px 10px;border-radius:10px}
+.langOpt:hover{background:rgba(245,196,81,.15)}
+.btn{background:#f5c451;color:#000;border:0;padding:12px 20px;border-radius:999px;font-weight:800}
+.btn2{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.2);padding:12px 20px;border-radius:999px;font-weight:700}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;padding:36px 0}
+@media(max-width:900px){.hero{grid-template-columns:1fr}}
+h1{font-family:Cinzel,serif;font-size:clamp(34px,6vw,64px);line-height:.98;margin:14px 0}
+.badge{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(252,211,77,.3);background:rgba(251,191,36,.1);color:#fde68a;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700}
+.glass{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:20px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:rgba(255,255,255,.05);border-radius:14px;padding:12px}
+.stat b{color:#ffdf8a;font-family:Cinzel,serif}
+section{padding:28px 0}h2{font-family:Cinzel,serif;font-size:32px;margin:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+@media(max-width:800px){.grid2{grid-template-columns:1fr}}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+@media(max-width:800px){.grid3{grid-template-columns:1fr}}
+input,select{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:#0a0614;color:#fff;margin-top:6px;outline:none}
+input:focus,select:focus{border-color:#f5c451;box-shadow:0 0 0 3px rgba(245,196,81,.15)}
+label{display:block;font-size:14px;margin-top:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.row button{flex:1}
+.green{background:#10b981;color:#000}.red{background:#f43f5e;color:#fff}.goldBtn{background:#f5c451;color:#000}.white{background:#fff;color:#000}
+.card{background:rgba(255,255,255,.05);border-radius:14px;padding:12px;font-size:14px}
+.mono{font-family:monospace;word-break:break-all;font-size:12px;color:#ffdf8a}
+.warn{background:rgba(251,191,36,.1);color:#fef3c7;padding:12px;border-radius:12px;font-size:14px;margin-top:12px}
+.err{background:rgba(251,113,133,.1);color:#fecdd3;padding:12px;border-radius:12px;font-size:14px;margin-top:12px}
+.ok{background:rgba(245,196,81,.15);color:#ffdf8a;padding:12px;border-radius:12px;font-size:14px;margin-top:12px}
+footer{border-top:1px solid rgba(253,224,71,.2);background:#070310;padding:32px 0;text-align:center;color:#b9a9d8;font-size:12px;line-height:1.6}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:100;background:#1c1036;border:1px solid #f5c451;color:#ffdf8a;padding:12px 16px;border-radius:16px;font-weight:700;display:none;max-width:90%;text-align:center}
+canvas{width:100%;height:150px;background:#080414;border-radius:14px}
+.tabs{display:flex;gap:8px}
+.tabs button{padding:10px 16px;border-radius:999px;border:0;font-weight:700}
+.tabs button.on{background:#f5c451;color:#000}.tabs button.off{background:rgba(255,255,255,.07);color:#fff}
+</style>
+</head>
+<body>
+<header><div class="wrap head">
+<div class="logo"><span class="coin">H</span><span>HELL<span class="gold">COIN</span><div style="font-size:10px;letter-spacing:.28em;color:#b9a9d8;font-family:Manrope">BY CHRISTIAN</div></span></div>
+<span class="live">● <span data-t="live">LIVE</span></span>
+<nav>
+<button class="active" onclick="go('#home',this)" data-t="nav_home">Начало</button>
+<button onclick="go('#mining',this)" data-t="nav_mining">Майнинг</button>
+<button onclick="go('#wallet',this)" data-t="nav_wallet">Портфейл</button>
+<button onclick="go('#account',this)" data-t="nav_account">Акаунт</button>
+</nav>
+<div class="lang"><button class="langBtn" onclick="toggleLang()">🌍 <span id="langName">Български</span> ▾</button>
+<div class="langBox" id="langBox"><input id="langSearch" placeholder="Търси език / Search language..." oninput="renderLangs()"><div id="langList"></div><button class="langOpt" onclick="detectLang()">📍 <span data-t="detect">Засечи моя език</span></button></div></div>
+<button class="btn" id="topBtn" onclick="go('#account')" data-t="login">Вход</button>
+</div></header>
+
+<main class="wrap">
+<section id="home"><div class="hero"><div>
+<span class="badge">🛡 <span data-t="sim">Симулация — не са реални пари</span></span>
+<h1 data-t="hero_title">Парите на бъдещето. Създадени за хората.</h1>
+<p class="muted" style="font-size:18px" data-t="hero_sub">Регистрирай се, копаи HLC, следи баланса си и управлявай депозити и тегления — всичко на едно място, в симулация.</p>
+<div class="row"><button class="btn" onclick="go('#account')" data-t="create_account">Създай акаунт →</button><button class="btn2" onclick="go('#mining')" data-t="start_mining">⛏ Започни майнинг</button></div>
+<div class="stats">
+<div class="stat"><b>50 HLC</b><div class="muted" style="font-size:12px" data-t="reward">Награда за блок</div></div>
+<div class="stat"><b>~10 сек</b><div class="muted" style="font-size:12px" data-t="block_time">Блок</div></div>
+<div class="stat"><b>21M</b><div class="muted" style="font-size:12px" data-t="supply">Макс. предлагане</div></div>
+<div class="stat"><b id="priceTop">$4.26</b><div class="muted" style="font-size:12px">HLC / USD</div></div>
+</div><div id="msg"></div></div>
+<div class="glass"><div style="display:flex;justify-content:space-between"><div><div class="muted" style="font-size:12px;letter-spacing:.2em">HLC / USD</div><div style="font-family:Cinzel;font-size:36px;font-weight:800" id="priceBig">$4.26</div></div><span style="background:rgba(52,211,153,.15);color:#6ee7b7;padding:6px 12px;border-radius:999px;height:fit-content">▲ +3.84%</span></div>
+<canvas id="chart" width="600" height="150"></canvas><p class="muted" style="text-align:center;font-size:12px" data-t="chart_note">Жива графика — обновява се на всеки няколко секунди</p>
+<div class="grid3"><div class="card"><b id="blockNum">#1,847,392</b><div class="muted" data-t="block">Блок</div></div><div class="card"><b id="myBlocks">0</b><div class="muted" data-t="my_blocks">Мои блокове</div></div><div class="card"><b><span id="hashrate">0.00</span> TH/s</b><div class="muted" data-t="hashrate">Хешрейт</div></div></div>
+<div class="card" style="margin-top:12px"><span data-t="balance">Баланс:</span> <b class="gold2"><span id="balTop">0.00</span> HLC</b> • USD: <b>$0.00</b></div>
+</div></div></section>
+
+<section id="mining"><h2 data-t="mining">Майнинг</h2><p class="muted" data-t="mining_sub">Симулация — всеки блок добавя 50 HLC към баланса на влезлия акаунт.</p>
+<div class="grid2"><div class="glass"><div class="grid3"><div class="card"><span data-t="current_block">Текущ блок</span><b style="display:block" id="blockNum2">#1,847,392</b></div><div class="card"><span data-t="hashrate">Хешрейт</span><b style="display:block"><span class="hash2">0.00</span> TH/s</b></div><div class="card"><span>Nonce</span><b style="display:block" id="nonce">482,913</b></div><div class="card"><span data-t="time">Време</span><b style="display:block" id="timeNow">—</b></div></div>
+<div class="card" style="margin-top:12px"><span class="muted">Текущ хеш</span><div class="mono" id="hash">0000a1b2c3d4e5f6...</div></div>
+<button class="btn green" style="width:100%;margin-top:14px" id="mineToggle" onclick="toggleMining()">▶ <span data-t="start_mining">Започни майнинг</span></button>
+<button class="btn2" style="width:100%;margin-top:8px" onclick="mineOne()" data-t="mine_one">Изкопай един блок сега (+50 HLC)</button><div id="mineMsg"></div></div>
+<div class="glass"><h3 data-t="last_blocks">Последни 10 блока</h3><div id="blocksList"><p class="muted" data-t="no_blocks">Все още няма изкопани блокове.</p></div></div></div></section>
+
+<section id="wallet"><h2 data-t="wallet">Портфейл</h2><div class="grid2">
+<div class="glass"><div class="muted" data-t="available">Наличен баланс</div><div style="font-family:Cinzel;font-size:36px;font-weight:800"><span id="balWallet">0.00</span> <span class="muted" style="font-size:18px">HLC</span></div><div class="gold2">$0.00 USD</div>
+<label data-t="hlc_address">HLC адрес</label><input id="addrInput" readonly value="Създай акаунт, за да получиш адрес">
+<div class="row"><button class="btn goldBtn" onclick="copyAddr()">📋 <span data-t="copy">Копирай адрес</span></button><button class="btn white" onclick="refresh()">↻ <span data-t="refresh">Обнови</span></button></div>
+<button class="btn2" style="width:100%;margin-top:10px" onclick="go('#deposit')" data-t="to_deposit">↓ Към депозит</button></div>
+<div class="glass"><h3 data-t="how_wallet">Как работи портфейлът</h3><ul class="muted"><li data-t="w1">Адресът се създава автоматично при регистрация.</li><li data-t="w2">Майнингът добавя 50 HLC за всеки изкопан блок.</li><li data-t="w3">Тегленето намалява баланса веднага след заявката.</li><li data-t="w4">USD балансът в тази симулация е $0.00.</li></ul><div class="warn">⚠ <span data-t="sim_warn">Симулация — не са реални пари и не се изплащат реални средства.</span></div></div></div></section>
+
+<section id="deposit"><h2 data-t="deposit">Депозит</h2><div class="grid2"><div class="glass">
+<label data-t="method">Метод</label><select id="depMethod"><option>Крипто (HLC адрес)</option><option>Карта (симулация)</option></select>
+<label data-t="amount">Сума</label><input id="depAmount" value="100" inputmode="decimal">
+<button class="btn green" style="width:100%;margin-top:14px" onclick="doDeposit()" data-t="make_deposit">Направи депозит</button><div id="depMsg"></div><div class="warn">⚠ <span data-t="no_real_money">Това е симулация — не изпращай реални пари.</span></div></div>
+<div class="glass"><h3 data-t="dep_requests">Заявки за депозит</h3><div id="depList"><p class="muted" data-t="no_dep">Все още няма депозити.</p></div></div></div></section>
+
+<section id="withdraw"><h2 data-t="withdraw">Теглене</h2><div class="grid2"><div class="glass">
+<div class="card"><span data-t="available">Наличен баланс:</span> <b class="gold2"><span class="balAll">0.00</span> HLC</b></div>
+<label data-t="amount_hlc">Сума (HLC)</label><input id="withAmount" value="50">
+<label data-t="wallet_addr">Адрес на портфейл</label><input id="withAddr" placeholder="HLC-...">
+<label data-t="method">Метод</label><select id="withMethod"><option>Крипто (HLC адрес)</option><option>Карта (симулация)</option></select>
+<button class="btn red" style="width:100%;margin-top:14px" onclick="doWithdraw()" data-t="request_withdraw">Заяви теглене</button><div id="withMsg"></div><div class="warn">⚠ <span data-t="sim_no_pay">Симулация — не се изплащат реални пари.</span></div></div>
+<div class="glass"><h3 data-t="with_requests">Заявки за теглене</h3><div id="withList"><p class="muted" data-t="no_with">Все още няма тегления.</p></div></div></div></section>
+
+<section id="account"><h2 data-t="account">Акаунт</h2><p class="muted" data-t="account_sub">Симулация — не са реални пари. Не въвеждай реални данни за карта или реални пароли.</p>
+<div id="accountArea" class="grid2" style="margin-top:16px">
+<div class="glass"><div class="tabs"><button class="on" id="tabReg" onclick="setTab('register')">👤 <span data-t="register">Ре
