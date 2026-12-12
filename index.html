@@ -8,7 +8,7 @@
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#0b0618;color:#fff;font-family:Arial,sans-serif}
 a{color:#facc15;text-decoration:none}
-.top{max-width:1150px;margin:0 auto;padding:14px;display:flex;justify-content:space-between;align-items:center}
+.top{max-width:1150px;margin:0 auto;padding:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
 .logo{display:flex;gap:10px;align-items:center}
 .logo b{font-size:21px;letter-spacing:2px}
 .logo small{display:block;color:#aaa;font-size:11px;letter-spacing:1px}
@@ -18,7 +18,8 @@ a{color:#facc15;text-decoration:none}
 .btn{padding:11px 22px;border-radius:99px;font-weight:800;border:none;cursor:pointer}
 .btn-gold{background:linear-gradient(90deg,#facc15,#f59e0b);color:#000}
 .btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid #444}
-.hero{max-width:1150px;margin:0 auto;padding:50px 14px;text-align:center}
+.btn-purple{background:linear-gradient(90deg,#a855f7,#7c3aed);color:#fff}
+.hero{max-width:1150px;margin:0 auto;padding:40px 14px;text-align:center}
 .badge{display:inline-block;background:rgba(168,85,247,.2);border:1px solid #a855f7;padding:7px 16px;border-radius:99px;font-size:13px}
 .hero h1{font-size:52px;line-height:1.05;margin:20px 0}
 .hero h1 span{color:#a855f7}
@@ -39,12 +40,26 @@ input,select{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px 
 .news-item p{margin-top:4px}
 .wallet-bal{font-size:32px;font-weight:900;color:#facc15}
 footer{text-align:center;padding:30px;color:#888;font-size:13px}
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.85);z-index:99;align-items:center;justify-content:center;padding:15px}
+.modal.open{display:flex}
+.modal-box{background:#140b2e;border:1px solid #a855f7;border-radius:20px;padding:22px;width:100%;max-width:430px;max-height:90vh;overflow:auto}
+.close{float:right;cursor:pointer;font-size:22px}
+.block{padding:10px;border:1px solid #2a1a4a;border-radius:12px;margin:8px 0;background:#0b0618;font-size:13px;line-height:1.5}
+.block b{color:#4ade80}
+.mine-bar{height:14px;background:#0b0618;border-radius:99px;overflow:hidden;border:1px solid #444;margin:10px 0}
+.mine-fill{height:100%;width:0%;background:linear-gradient(90deg,#a855f7,#facc15);transition:width .3s}
+.stat{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #2a1a4a;font-size:14px}
+.stat b{color:#fff}
 </style>
 </head>
 <body>
 <div class="top">
 <div class="logo"><div class="logo-icon">H</div><div><b>HELLCOIN</b><small>HLC • OFFICIAL</small></div></div>
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
 <div class="lang-box"><span>🌐</span><select id="lang" onchange="setLang(this.value)"><option value="bg">Български</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="tr">Türkçe</option><option value="ro">Română</option><option value="ru">Русский</option></select></div>
+<button class="btn btn-ghost" onclick="openModal('loginModal')">Вход</button>
+<button class="btn btn-gold" onclick="openModal('regModal')">Регистрация</button>
+</div>
 </div>
 
 <div class="hero">
@@ -53,6 +68,7 @@ footer{text-align:center;padding:30px;color:#888;font-size:13px}
 <p id="heroText">HELLCOIN е модерна криптовалута за бързи плащания, търговия и дългосрочно държане. Прозрачна, сигурна и създадена за хората.</p>
 <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
 <button class="btn btn-gold" onclick="document.getElementById('trade').scrollIntoView({behavior:'smooth'})">Започни търговия →</button>
+<button class="btn btn-purple" onclick="openModal('regModal')">Създай акаунт</button>
 <button class="btn btn-ghost" onclick="document.getElementById('wallet').scrollIntoView({behavior:'smooth'})">Моят портфейл</button>
 </div>
 <div class="price-box">
@@ -63,6 +79,32 @@ footer{text-align:center;padding:30px;color:#888;font-size:13px}
 <div><div style="color:#aaa;font-size:13px">Общо предлагане</div><div style="font-weight:800;font-size:18px">10,000,000 HLC</div></div>
 </div>
 <canvas id="chart" width="800" height="180"></canvas>
+</div>
+</div>
+
+<!-- ЛИЧЕН АКАУНТ -->
+<div class="grid">
+<div class="card" style="grid-column:1/-1;border:2px solid #a855f7" id="account">
+<h2>👤 Моят личен акаунт</h2>
+<div id="noUser">
+<p>Все още нямаш акаунт. Регистрирай се, за да виждаш твоя баланс, твоите блокове и твоето копаене.</p>
+<button class="btn btn-gold" onclick="openModal('regModal')" style="margin-top:10px">Регистрация →</button>
+<button class="btn btn-ghost" onclick="openModal('loginModal')" style="margin-top:10px">Вече имам акаунт - Вход</button>
+</div>
+<div id="userBox" style="display:none">
+<div class="stat"><span>👤 Име:</span><b id="uName">-</b></div>
+<div class="stat"><span>📧 Имейл:</span><b id="uEmail">-</b></div>
+<div class="stat"><span>🆔 ID на акаунт:</span><b id="uId">-</b></div>
+<div class="stat"><span>👛 Адрес на портфейл:</span><b id="uWallet" style="font-size:12px">-</b></div>
+<div class="stat"><span>💰 Баланс USD:</span><b style="color:#facc15">$<span id="uUsd">0.00</span></b></div>
+<div class="stat"><span>🪙 Баланс HLC:</span><b style="color:#a855f7"><span id="uHlc">0.0000</span> HLC</b></div>
+<div class="stat"><span>⛏️ Изкопано общо:</span><b><span id="uMined">0.0000</span> HLC</b></div>
+<div class="stat"><span>🧱 Мои блокове:</span><b><span id="uBlocks">0</span></b></div>
+<div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
+<button class="btn btn-gold" style="flex:1" onclick="document.getElementById('mine').scrollIntoView({behavior:'smooth'})">Копай ⛏️</button>
+<button class="btn btn-ghost" style="flex:1" onclick="logout()">Изход</button>
+</div>
+</div>
 </div>
 </div>
 
@@ -100,6 +142,29 @@ footer{text-align:center;padding:30px;color:#888;font-size:13px}
 <button class="btn btn-ghost" style="width:100%" onclick="alert('Депозитът с реални пари изисква лицензиран доставчик на плащания и KYC верификация. Свържи се с поддръжка за активиране.')">Депозит / Теглене →</button>
 </div>
 
+<!-- КОПАНЕ + БЛОКОВЕ -->
+<div class="card" id="mine">
+<h2>⛏️ Копаене - Как варира HELLCOIN</h2>
+<p>Всеки блок се копае за ~10 секунди. Когато блок е готов, получаваш награда. Цената се променя с всеки нов блок.</p>
+<div class="stat"><span>🧱 Текущ блок:</span><b>#<span id="blockNum">12840</span></b></div>
+<div class="stat"><span>⚡ Скорост:</span><b><span id="hashRate">124</span> H/s</b></div>
+<div class="stat"><span>🎁 Награда за блок:</span><b style="color:#facc15">0.50 HLC</b></div>
+<div class="stat"><span>⏱️ До следващ блок:</span><b><span id="countdown">10</span> сек</b></div>
+<div class="mine-bar"><div class="mine-fill" id="mineFill"></div></div>
+<p>Твоето копаене: <b style="color:#4ade80"><span id="myMining">0.0000</span> HLC в този блок</b></p>
+<div style="display:flex;gap:10px;margin-top:10px">
+<button class="btn btn-gold" style="flex:1" id="mineBtn" onclick="toggleMine()">▶ СТАРТ Копаене</button>
+<button class="btn btn-ghost" style="flex:1" onclick="claim()">Вземи наградата</button>
+</div>
+<p id="mineMsg" style="margin-top:10px;color:#4ade80"></p>
+</div>
+
+<div class="card" id="blocks">
+<h2>🧱 Последни блокове - Блокчейн на живо</h2>
+<p style="font-size:13px">Всеки нов блок се добавя тук в реално време. Така виждаш как варира валутата.</p>
+<div id="blockList"></div>
+</div>
+
 <div class="card">
 <h2>📰 Новини</h2>
 <div class="news-item"><b>HELLCOIN стартира официално</b><p>HELLCOIN официално стартира своята платформа за търговия и портфейл за всички потребители.</p></div>
@@ -118,40 +183,50 @@ footer{text-align:center;padding:30px;color:#888;font-size:13px}
 </div>
 </div>
 
-<div class="grid">
-<div class="card" style="grid-column:1/-1">
+<div class="grid"><div class="card" style="grid-column:1/-1">
 <h2>❓ Често задавани въпроси</h2>
 <p><b>Как да купя HLC?</b><br>Създай портфейл, избери метод на плащане и след верификация можеш да депозираш и търгуваш.</p><br>
 <p><b>Къде е моят баланс?</b><br>Балансът ти е $0.00, докато не направиш първи депозит. Ние не показваме фалшиви пари.</p><br>
-<p><b>Безопасно ли е?</b><br>Пази частния си ключ само на твоя телефон и никога не го споделяй.</p>
-</div>
-</div>
+<p><b>Как работи копаенето?</b><br>Натискаш СТАРТ Копаене. Всеки 10 секунди се създава нов блок и получаваш част от наградата 0.50 HLC. Това е демо копаене в браузъра - не е реално копаене на истинска мрежа.</p>
+</div></div>
 
-<footer>
-<b style="color:#fff">HELLCOIN (HLC)</b><br><br>
-Created by Christian<br><br>
-© 2026 HELLCOIN. Всички права запазени. Криптовалутите са рискови. Инвестирай отговорно.
-</footer>
+<footer><b style="color:#fff">HELLCOIN (HLC)</b><br><br>Created by Christian<br><br>© 2026 HELLCOIN. Всички права запазени. Криптовалутите са рискови. Инвестирай отговорно.</footer>
+
+<!-- РЕГИСТРАЦИЯ -->
+<div class="modal" id="regModal"><div class="modal-box">
+<span class="close" onclick="closeModal('regModal')">×</span>
+<h2>📝 Регистрация</h2><p style="color:#bbb;font-size:14px;margin:8px 0">Създай твой личен акаунт за HELLCOIN</p>
+<input type="text" id="regName" placeholder="Име - напр. Иван">
+<input type="email" id="regEmail" placeholder="Имейл - ivan@gmail.com">
+<input type="password" id="regPass" placeholder="Парола - минимум 6 символа">
+<input type="text" id="regUser" placeholder="Потребителско име - напр. ivan123">
+<button class="btn btn-gold" style="width:100%" onclick="register()">Създай акаунт →</button>
+<p style="font-size:12px;margin-top:10px">Като се регистрираш, приемаш, че пазиш паролата си. Паролата се пази само в твоя браузър в този демо акаунт.</p>
+<p style="margin-top:10px;font-size:14px">Имаш акаунт? <a href="#" onclick="closeModal('regModal');openModal('loginModal');return false">Вход →</a></p>
+</div></div>
+
+<!-- ВХОД -->
+<div class="modal" id="loginModal"><div class="modal-box">
+<span class="close" onclick="closeModal('loginModal')">×</span>
+<h2>🔐 Вход</h2><p style="color:#bbb;font-size:14px;margin:8px 0">Влез в твоя личен акаунт</p>
+<input type="email" id="logEmail" placeholder="Имейл">
+<input type="password" id="logPass" placeholder="Парола">
+<button class="btn btn-gold" style="width:100%" onclick="login()">Вход →</button>
+<p style="margin-top:10px;font-size:14px">Нямаш акаунт? <a href="#" onclick="closeModal('loginModal');openModal('regModal');return false">Регистрация →</a></p>
+</div></div>
 
 <script>
-let price = 1.24;
-function drawChart(){
-let c=document.getElementById('chart');let x=c.getContext('2d');x.clearRect(0,0,800,180);x.beginPath();x.strokeStyle='#a855f7';x.lineWidth=3;
-let y=90;for(let i=0;i<=80;i++){y+= (Math.random()-0.48)*12;if(i==0)x.moveTo(i*10,y);else x.lineTo(i*10,y);}x.stroke();
-x.beginPath();x.strokeStyle='#facc15';x.setLineDash([5,5]);x.moveTo(0,90);x.lineTo(800,90);x.stroke();
+let price=1.24, blockNum=12840, mining=false, mineProgress=0, myMining=0, myBlocks=0, minedTotal=0, hlcBal=0;
+function openModal(id){document.getElementById(id).classList.add('open')}
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+function register(){
+let n=document.getElementById('regName').value.trim(), e=document.getElementById('regEmail').value.trim(), p=document.getElementById('regPass').value, u=document.getElementById('regUser').value.trim();
+if(!n||!e||!p||!u){alert('Попълни всички полета!');return}
+if(p.length<6){alert('Паролата трябва да е минимум 6 символа!');return}
+let user={name:n,email:e,pass:p,username:u,id:'HLC-'+Math.floor(10000+Math.random()*89999),wallet:'H'+Math.random().toString(36).substring(2,10).toUpperCase()+'...'+Math.random().toString(36).substring(2,6).toUpperCase(),usd:0,hlc:0,mined:0,blocks:0};
+localStorage.setItem('hellcoin_user',JSON.stringify(user));
+showUser(user);closeModal('regModal');alert('✅ Добре дошъл, '+n+'! Акаунтът ти е създаден!');document.getElementById('account').scrollIntoView({behavior:'smooth'});
 }
-drawChart();
-setInterval(()=>{price = Math.max(0.5, price + (Math.random()-0.5)*0.02);document.getElementById('price').innerText=price.toFixed(2);document.getElementById('price2').innerText=price.toFixed(2);calc();},3000);
-function calc(){let usd=parseFloat(document.getElementById('usd').value||0);document.getElementById('hlcOut').value=(usd/price).toFixed(4);}
-document.getElementById('usd').addEventListener('input',calc);calc();
-function buy(){document.getElementById('tradeMsg').innerText='✅ Поръчка за покупка: '+document.getElementById('hlcOut').value+' HLC. За изпълнение с реални пари е нужна верификация.';}
-function sell(){document.getElementById('tradeMsg').innerText='✅ Поръчка за продажба създадена. За изпълнение с реални пари е нужна верификация.';}
-function createWallet(){let a='H'+Math.random().toString(36).substring(2,12).toUpperCase()+'...'+Math.random().toString(36).substring(2,6).toUpperCase();document.getElementById('walletAddr').value=a;alert('Портфейл създаден! Запиши си адреса и НИКОГА не споделяй частния си ключ!');}
-function copyAddr(){let v=document.getElementById('walletAddr');v.select();document.execCommand('copy');alert('Адресът е копиран!');}
-function setLang(l){
-let t={en:"HELLCOIN is a modern cryptocurrency for fast payments, trading and long-term holding. Transparent, secure and built for people.",de:"HELLCOIN ist eine moderne Kryptowährung für schnelle Zahlungen, Handel und langfristiges Halten.",fr:"HELLCOIN est une cryptomonnaie moderne pour paiements rapides, trading et détention long terme.",es:"HELLCOIN es una criptomoneda moderna para pagos rápidos, trading y holding a largo plazo.",tr:"HELLCOIN hızlı ödemeler, ticaret ve uzun vadeli tutma için modern bir kripto paradır.",ro:"HELLCOIN este o criptomonedă modernă pentru plăți rapide, tranzacționare și deținere pe termen lung.",ru:"HELLCOIN — современная криптовалюта для быстрых платежей, торговли и долгосрочного хранения.",bg:"HELLCOIN е модерна криптовалута за бързи плащания, търговия и дългосрочно държане. Прозрачна, сигурна и създадена за хората."};
-if(t[l]) document.getElementById('heroText').innerText=t[l];
-}
-</script>
-</body>
-</html>
+function login(){
+let e=document.getElementById('logEmail').value.trim(), p=document.getElementById('logPass').value;
+let s
