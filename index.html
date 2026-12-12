@@ -132,6 +132,42 @@ function updateAuthUI(user){
 function isLoggedIn(){ return !!auth.currentUser; }
 
 auth.onAuthStateChanged((user) => updateAuthUI(user));
+  function openProfileEdit(){
+  const u = auth.currentUser;
+  if(!u){ alert('Първо влез!'); return; }
+  document.getElementById('editName').value = localStorage.getItem('hell_name_' + u.uid) || '';
+  document.getElementById('editWallet').value = localStorage.getItem('hell_wallet_' + u.uid) || '';
+  document.getElementById('profileModal').style.display = 'flex';
+}
+function closeProfileEdit(){ document.getElementById('profileModal').style.display = 'none'; }
+function saveProfile(){
+  const u = auth.currentUser;
+  if(!u) return;
+  localStorage.setItem('hell_name_' + u.uid, document.getElementById('editName').value.trim());
+  localStorage.setItem('hell_wallet_' + u.uid, document.getElementById('editWallet').value.trim());
+  const file = document.getElementById('editPhoto').files[0];
+  if(file){
+    const r = new FileReader();
+    r.onload = function(e){ localStorage.setItem('hell_photo_' + u.uid, e.target.result); showProfile(u); closeProfileEdit(); };
+    r.readAsDataURL(file);
+  } else { showProfile(u); closeProfileEdit(); }
+}
+function showProfile(user){
+  const box = document.getElementById('profileBox');
+  if(!user){ box.style.display = 'none'; return; }
+  box.style.display = 'block';
+  // Автоматично име - от имейла, без да пишеш
+  const name = localStorage.getItem('hell_name_' + user.uid) || user.email.split('@')[0];
+  const wallet = localStorage.getItem('hell_wallet_' + user.uid) || 'няма';
+  const photo = localStorage.getItem('hell_photo_' + user.uid);
+  document.getElementById('profileName').textContent = name;
+  document.getElementById('profileEmail').textContent = user.email;
+  document.getElementById('profileWallet').textContent = wallet;
+  const pic = document.getElementById('profilePic');
+  if(photo){ pic.src = photo; pic.style.display = 'inline-block'; } else { pic.style.display = 'none'; }
+}
+// ТОВА Е АВТОМАТИЧНОТО - САМО ГО СЛАГАШ, НЕ ТЪРСИШ НИЩО
+auth.onAuthStateChanged((user) => showProfile(user));
 </script>
 
 <!-- ======== HELLCOIN - ИСТИНСКА РЕГИСТРАЦИЯ - КРАЙ ======== --></body></html>
