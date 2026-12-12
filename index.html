@@ -417,7 +417,7 @@ document.addEventListener('input', function(ev){
       var sum = '';
       for(var i=0;i<inputs.length;i++){ if((inputs[i].placeholder||'').indexOf('Сума USD')!==-1) sum = inputs[i].value; }
       if(!sum){ toast('Въведи сума в USD първо!'); return; }
-      toast('Заявка за ' + sum + ' USD записана като пробна. Истински депозит с карта става само след фирма + Stripe / myPOS. Балансът остава $0.00 до тогава.');
+      toast('Заявка за ' + sum + ' е В изчакване до отваряне на валутата. Балансът остава $0.00 до тогава.');
     }
   }, true);
 })();
