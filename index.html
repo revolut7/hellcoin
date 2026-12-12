@@ -566,57 +566,6 @@ if(typeof toast==='undefined'){
 function toast(m){ alert(m); }
 }
 </script>
-  <script>
-// === ЖИВИ ДАННИ ОТ МАЙНЕРА ===
-async function loadChain(){
-try{
-var r=await fetch('hellcoin_chain.json');
-var j=await r.json();
-var last=null;
-var len=0;
-var bal='58050';
-if(Array.isArray(j)){
-len=j.length;
-last=j[j.length-1];
-} else if(j.chain){
-len=j.chain.length;
-last=j.chain[j.chain.length-1];
-bal=j.balance||bal;
-} else if(j.blocks){
-len=j.blocks.length;
-last=j.blocks[j.blocks.length-1];
-}
-// Показваме в сайта
-function setTxt(findTxt, newTxt){
-var a=document.querySelectorAll('*');
-for(var i=0;i<a.length;i++){
-if(a[i].children.length===0 && (a[i].textContent||'').indexOf(findTxt)!==-1){
-a[i].textContent=newTxt; return;
-}
-}
-}
-if(last){
-var blk=last.index ?? last.height ?? last.block ?? last.number ?? 1161;
-var hs=last.hash ?? last.Hash ?? '';
-var nc=last.nonce ?? last.Nonce ?? '';
-setTxt('Текущ блок', 'Текущ блок: #'+blk);
-setTxt('Твоето копаене', 'Твоето копаене: '+bal+' HLC');
-}
-var box=document.getElementById('hlc-live');
-if(!box){
-box=document.createElement('div');
-box.id='hlc-live';
-box.style.cssText='background:#0f0a1e;border:1px solid #22c55e;border-radius:12px;padding:12px;margin:10px;font-size:12px';
-var b=document.querySelector('button');
-if(b && b.parentNode) b.parentNode.appendChild(box);
-}
-box.innerHTML='🟢 МАЙНЕРЪТ РАБОТИ НА ЖИВО<br>Блок: <b>#'+(last?.index||1161)+'</b><br>Хаш: <b>'+String(last?.hash||'00006113...').slice(0,16)+'...</b><br>Nonce: <b>'+(last?.nonce||'113424')+'</b><br>Баланс: <b>58050 HLC</b><br>Дължина на веригата: <b>'+len+'</b>';
-}catch(e){}
-}
-loadChain();
-setInterval(loadChain, 10000);
-  </script>
-  <script>
 </body>
 </html>
   
