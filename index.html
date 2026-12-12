@@ -602,6 +602,176 @@ if(typeof toast==='undefined'){
 function toast(m){ alert(m); }
 }
 </script>
+  <!-- РЕГИСТРАЦИЯ -->
+<div id="authBox" style="background:#1a1033;color:white;padding:20px;border-radius:15px;margin:15px 0">
+  <h2>👤 Моят Акаунт</h2>
+  <div id="registerForm">
+    <input id="regName" placeholder="Потребителско име" style="width:100%;padding:12px;margin:5px 0;border-radius:8px;border:none">
+    <input id="regEmail" placeholder="Имейл" style="width:100%;padding:12px;margin:5px 0;border-radius:8px;border:none">
+    <input id="regPass" type="password" placeholder="Парола" style="width:100%;padding:12px;margin:5px 0;border-radius:8px;border:none">
+    <button onclick="register()" style="background:#FFD700;color:black;padding:12px;width:100%;border:none;border-radius:10px;font-weight:bold;margin-top:10px">РЕГИСТРАЦИЯ</button>
+    <p style="font-size:13px;opacity:0.8">Вече имаш акаунт? <b onclick="showLogin()" style="color:#FFD700;cursor:pointer">Вход тук</b></p>
+  </div>
+  <div id="loginForm" style="display:none">
+    <input id="loginEmail" placeholder="Имейл" style="width:100%;padding:12px;margin:5px 0;border-radius:8px;border:none">
+    <input id="loginPass" type="password" placeholder="Парола" style="width:100%;padding:12px;margin:5px 0;border-radius:8px;border:none">
+    <button onclick="login()" style="background:#FFD700;color:black;padding:12px;width:100%;border:none;border-radius:10px;font-weight:bold">ВХОД</button>
+  </div>
+  <div id="profileBox" style="display:none">
+    <p>Здравей, <b id="profileName"></b> 👋</p>
+    <p>Имейл: <span id="profileEmail"></span></p>
+    <p>Адрес: <b id="profileAddress"></b></p>
+    <p>Баланс: <b id="profileBalance" style="color:#FFD700;font-size:20px">0 HLC</b></p>
+    <p>Изкопани блокове: <b id="profileBlocks">0</b></p>
+    <button onclick="logout()" style="background:#ff4444;color:white;padding:10px 20px;border:none;border-radius:8px">Изход</button>
+  </div>
+  <p id="authMsg" style="color:#FFD700"></p>
+</div>
+
+<!-- КОПАЧКА - ЗАКЛЮЧЕНА БЕЗ РЕГИСТРАЦИЯ -->
+<div id="miningBox" style="background:#1a1033;color:white;padding:20px;border-radius:15px;margin:15px 0">
+  <h2>⛏️ Копачка HLC</h2>
+  <p id="lockMsg" style="color:#ffcc00">🔒 Първо се регистрирай, за да копаеш!</p>
+  <p>Блок: <b id="blockNum">0</b></p>
+  <p>Hash: <b id="blockHash">---</b></p>
+  <p>Опити: <b id="tries">0</b></p>
+  <button id="startBtn" onclick="startMining()" style="background:#888;color:white;padding:12px 25px;border:none;border-radius:10px;font-weight:bold;font-size:16px" disabled>🔒 СТАРТ - Трябва регистрация</button>
+  <button onclick="stopMining()" style="background:#ff4444;color:white;padding:12px 25px;border:none;border-radius:10px;font-weight:bold;margin-left:10px">⏹️ СТОП</button>
+  <p id="mineStatus">Готов...</p>
+</div>
+
+<script>
+// --- АКАУНТИ ---
+let currentUser = null;
+
+function saveUsers(users){ localStorage.setItem('hlc_users', JSON.stringify(users)); }
+function getUsers(){ return JSON.parse(localStorage.getItem('hlc_users') || '[]'); }
+
+function register(){
+  let name = document.getElementById('regName').value.trim();
+  let email = document.getElementById('regEmail').value.trim();
+  let pass = document.getElementById('regPass').value;
+  if(!name || !email || !pass){ document.getElementById('authMsg').innerText = 'Попълни всички полета!'; return; }
+  let users = getUsers();
+  if(users.find(u=>u.email===email)){ document.getElementById('authMsg').innerText = 'Този имейл вече съществува! Влез!'; return; }
+  let address = 'HLC-' + Math.random().toString(36).substring(2,10).toUpperCase();
+  let user = {name:name, email:email, pass:pass, address:address, balance:0, blocks:0};
+  users.push(user);
+  saveUsers(users);
+  localStorage.setItem('hlc_current', email);
+  currentUser = user;
+  showProfile();
+  document.getElementById('authMsg').innerText = 'Готово! Добре дошъл, ' + name + '!';
+}
+
+function login(){
+  let email = document.getElementById('loginEmail').value.trim();
+  let pass = document.getElementById('loginPass').value;
+  let users = getUsers();
+  let user = users.find(u=>u.email===email && u.pass===pass);
+  if(!user){ document.getElementById('authMsg').innerText = 'Грешен имейл или парола!'; return; }
+  localStorage.setItem('hlc_current', email);
+  currentUser = user;
+  showProfile();
+}
+
+function showProfile(){
+  if(!currentUser) return;
+  document.getElementById('registerForm').style.display='none';
+  document.getElementById('loginForm').style.display='none';
+  document.getElementById('profileBox').style.display='block';
+  document.getElementById('profileName').innerText = currentUser.name;
+  document.getElementById('profileEmail').innerText = currentUser.email;
+  document.getElementById('profileAddress').innerText = currentUser.address;
+  document.getElementById('profileBalance').innerText = currentUser.balance + ' HLC';
+  document.getElementById('profileBlocks').innerText = currentUser.blocks;
+  // ОТКЛЮЧВАМЕ КОПАЧКАТА
+  document.getElementById('lockMsg').innerText = '✅ Копачката е отключена! Можеш да копаеш!';
+  document.getElementById('lockMsg').style.color = '#00ff88';
+  let btn = document.getElementById('startBtn');
+  btn.disabled = false;
+  btn.style.background = '#FFD700';
+  btn.style.color = 'black';
+  btn.innerText = '▶️ СТАРТ';
+}
+
+function showLogin(){
+  document.getElementById('registerForm').style.display='none';
+  document.getElementById('loginForm').style.display='block';
+}
+
+function logout(){
+  localStorage.removeItem('hlc_current');
+  currentUser = null;
+  location.reload();
+}
+
+function saveCurrentUser(){
+  if(!currentUser) return;
+  let users = getUsers();
+  let i = users.findIndex(u=>u.email===currentUser.email);
+  if(i>=0){ users[i]=currentUser; saveUsers(users); }
+}
+
+// При зареждане - ако вече си влязъл, покажи профила
+window.onload = function(){
+  let email = localStorage.getItem('hlc_current');
+  if(email){
+    let users = getUsers();
+    let user = users.find(u=>u.email===email);
+    if(user){ currentUser=user; showProfile(); }
+  }
+};
+
+// --- КОПАЧКА ---
+let mining = false;
+let tries = 0;
+
+async function sha256(text){
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+
+async function startMining(){
+  if(!currentUser){
+    document.getElementById('mineStatus').innerText = '🔒 Първо се регистрирай! Без акаунт не можеш да копаеш!';
+    alert('Първо се регистрирай, за да копаеш!');
+    return;
+  }
+  if(mining) return;
+  mining = true;
+  document.getElementById('mineStatus').innerText = 'Копае... ⛏️';
+  while(mining){
+    let nonce = 0;
+    let found = false;
+    while(mining && !found){
+      tries++;
+      document.getElementById('tries').innerText = tries;
+      let hash = await sha256(currentUser.address + "-" + currentUser.blocks + "-" + nonce + "-" + Date.now());
+      if(hash.startsWith("0000")){
+        // ЗАПАЗВАМЕ В АКАУНТА!
+        currentUser.blocks++;
+        currentUser.balance += 50;
+        saveCurrentUser();
+        document.getElementById('blockNum').innerText = currentUser.blocks;
+        document.getElementById('blockHash').innerText = hash;
+        document.getElementById('profileBalance').innerText = currentUser.balance + ' HLC';
+        document.getElementById('profileBlocks').innerText = currentUser.blocks;
+        document.getElementById('mineStatus').innerText = 'Намерен блок #' + currentUser.blocks + ' +50 HLC запазени в акаунта! 🎉';
+        found = true;
+        await new Promise(r=>setTimeout(r,500));
+      }
+      nonce++;
+      if(nonce % 50 == 0) await new Promise(r=>setTimeout(r,0));
+    }
+  }
+}
+
+function stopMining(){
+  mining = false;
+  document.getElementById('mineStatus').innerText = 'Спряно.';
+}
+</script>
 </body>
 </html>
   
