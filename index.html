@@ -331,8 +331,8 @@ document.addEventListener('click', function(ev){
   if(txt.indexOf('Регистрация')!==-1){ ev.preventDefault(); ev.stopPropagation(); if(!hlcShow('regModal')) hlcMakeReg(); }
   if(txt.indexOf('Вече имам акаунт')!==-1){ ev.preventDefault(); ev.stopPropagation(); if(!hlcShow('loginModal')) hlcMakeLogin(); }
   // ТЪРГОВИЯ ОТ СНИМКАТА
-  if(txt==='КУПИ HLC'){ ev.preventDefault(); alert('✅ Пробна покупка! Това е само демонстрация, без истински пари. За истинска търговия трябва фирма + лицензиран доставчик.'); }
-  if(txt==='ПРОДАЙ'){ ev.preventDefault(); alert('✅ Пробна продажба! Само демонстрация, без истински пари.'); }
+  if(txt==='КУПИ HLC'){ ev.preventDefault(); alert('✅ Пробна покупка!  В Изчакване до отваряне  на валутата.'); }
+  if(txt==='ПРОДАЙ'){ ev.preventDefault(); alert('✅ Пробна продажба! В Изчакване до отваряне на валутата  .'); }
 }, true);
 // Калкулатор: като пишеш 100 в Сума в USD -> показва колко HLC ще получиш
 document.addEventListener('input', function(ev){
