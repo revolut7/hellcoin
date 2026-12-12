@@ -33,15 +33,23 @@ canvas{width:100%;height:220px;background:#041020;border-radius:12px}
 .social{display:flex;gap:10px;flex-wrap:wrap}.social a{background:#0a2a4a;border:1px solid #2a5a8a;padding:10px 14px;border-radius:20px;font-weight:800}
 footer{text-align:center;padding:22px;font-size:12px;opacity:.85;line-height:1.6}
 .hidden{display:none}.row{display:flex;justify-content:space-between;margin:6px 0}.gold{color:#ffd700;font-weight:900}
+.goog-te-banner-frame.skiptranslate{display:none!important}body{top:0!important}.goog-te-gadget-simple{background:#0a2a4a!important;border:1px solid #ffd700!important;border-radius:8px!important}.goog-te-gadget-simple span{color:#fff!important}
+#google_translate_element{position:fixed;bottom:12px;right:12px;z-index:9999;background:#0a2a4a;border:1px solid #ffd700;padding:6px 8px;border-radius:12px;box-shadow:0 0 20px rgba(0,0,0,.5)}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.hero h1{font-size:44px}.grid3,.grid2{grid-template-columns:1fr}nav{display:none}.coin3d{width:200px;height:200px}}
-</style></head><body><div class="snow"></div>
+</style></head><body>
+<!-- ПРЕВОДАЧ - НЕ ПИПАЙ - СЛОЖЕН ОТ МЕН -->
+<div id="google_translate_element" title="🌍 Смени езика тук"></div>
+<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<script>function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'bg',includedLanguages:'bg,en,de,es,fr,tr,ru,ar,zh-CN,zh-TW,ja,ko,it,pt,nl,pl,uk,hi,sv,da,fi,no,cs,hu,ro,el,he,th,vi,id,ms,sk,hr,sr,sl,lt,lv,et',layout:google.translate.TranslateElement.InlineLayout.SIMPLE,autoDisplay:false},'google_translate_element');}</script>
+<!-- КРАЙ ПРЕВОДАЧ -->
+<div class="snow"></div>
 
 <header>
 <div class="logo"><div class="coin-mini">H</div>HELLCOIN<small>ARCTIC COLD • HELL</small></div>
 <nav><a href="#home" data-bg="Начало" data-en="Home">Начало</a><a href="#about">За нас</a><a href="#token">Токеномика</a><a href="#roadmap">Пътна карта</a><a href="#news">Новини</a><a href="#faq">FAQ</a><a href="#contact">Контакт</a></nav>
 <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
 <span class="price-pill">HELL <b id="hPrice">$0.001</b> <span class="up" id="hChange">+0.00%</span> <span class="demo">DEMO • НЕ Е ЛИСТНАТ</span></span>
-<select id="lang" onchange="setLang(this.value)"><option value="bg">🇧🇬 Български</option><option value="en">🇺🇸 English</option><option value="de">🇩🇪 Deutsch</option><option value="es">🇪🇸 Español</option><option value="fr">🇫🇷 Français</option><option value="tr">🇹🇷 Türkçe</option><option value="ru">🇷🇺 Русский</option></select>
+<select id="lang" onchange="setLang(this.value)"><option value="bg">🇧🇬 Български</option><option value="en">🇺🇸 English</option><option value="de">🇩🇪 Deutsch</option><option value="es">🇪🇸 Español</option><option value="fr">🇫🇷 Français</option><option value="tr">🇹🇷 Türkçe</option><option value="ru">🇷🇺 Русский</option><option value="ar">🇸🇦 العربية</option><option value="zh-CN">🇨🇳 中文</option><option value="ja">🇯🇵 日本語</option><option value="ko">🇰🇷 한국어</option><option value="it">🇮🇹 Italiano</option><option value="pt">🇵🇹 Português</option></select>
 <button class="btn btn-ghost" onclick="document.getElementById('auth').scrollIntoView()">Вход</button><button class="btn btn-gold" onclick="document.getElementById('auth').scrollIntoView()">Регистрация</button>
 </div></header>
 
@@ -114,7 +122,23 @@ const PRICE=0.001;
 function calc(){let p=parseFloat(document.getElementById('pay').value||0);let c=document.getElementById('cur').value;let rate=c==='USD'?1:c==='EUR'?1.08:0.55;let usd=p*rate;let hell=usd/PRICE;document.getElementById('get').value=hell.toLocaleString()+' HELL';document.getElementById('calcTxt').innerText=p+' '+c+' = '+hell.toLocaleString()+' HELL при цена $'+PRICE;}
 function setRange(el,r){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));el.classList.add('on');range=r;drawChart();}
 function drawChart(){let c=document.getElementById('chart'),ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);ctx.strokeStyle='#ffd700';ctx.lineWidth=3;ctx.beginPath();let y=180;ctx.moveTo(0,y);for(let x=0;x<=1000;x+=20){y=180-Math.sin(x/120)*40-Math.random()*15;ctx.lineTo(x,y);}ctx.stroke();ctx.strokeStyle='rgba(255,215,0,.2)';ctx.lineTo(1000,220);ctx.lineTo(0,220);ctx.fillStyle='rgba(255,215,0,.1)';ctx.fill();}
-function setLang(v){if(v==='en')alert('English mode: This site is in Bulgarian + English. Full translation will be added with i18n. For now use browser Translate.');else if(v==='bg')alert('Сайтът е на български 🇧🇬');else alert('Език: '+v+' — ще се преведе автоматично с Google Translate след качване.');}
+// --- ПРЕВОДАЧ - РАБОТЕЩ ---
+function setLang(v){
+  localStorage.setItem('hell_lang',v);
+  // 1. Опитваме през Google Translate
+  var combo=document.querySelector('.goog-te-combo');
+  if(combo){
+    combo.value=v;
+    combo.dispatchEvent(new Event('change'));
+    return;
+  }
+  // 2. Ако още не е заредил - слагаме cookie и презареждаме
+  var domain=location.hostname;
+  document.cookie='googtrans=/bg/'+v+';path=/;';
+  document.cookie='googtrans=/bg/'+v+';path=/;domain=.'+domain+';';
+  if(v==='bg'){document.cookie='googtrans=;expires=Thu, 01 Jan 1970 00:00:00 UTC;path=/;';}
+  location.reload();
+}
 async function loadNews(){
 let box=document.getElementById('newsBox');box.innerHTML='<p>Зарежда новини...</p>';
 let fallback=[{t:'Bitcoin отново над $100K — какво следва?',d:'CoinDesk • днес',img:'https://images.unsplash.com/photo-1518546305927-5a555bb7020d?w=600',u:'https://www.coindesk.com/'},{t:'Крипто пазарът расте — HELLCOIN се готви за листинг',d:'HELLCOIN News • днес',img:'https://images.unsplash.com/photo-1621761191319-c6fb62004040?w=600',u:'#'},{t:'САЩ обсъждат нови правила за крипто',d:'CoinTelegraph • днес',img:'https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=600',u:'https://cointelegraph.com/'}];
@@ -135,5 +159,5 @@ function renderHistory(){let h=document.getElementById('history');if(!h)return;}
 async function sha256(t){let b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('');}
 async function startMining(){if(!currentUser){alert('Първо се регистрирай!');return;}if(mining)return;mining=true;document.getElementById('mineStatus').innerText='Копае... ⛏️';while(mining){let nonce=0,found=false;while(mining&&!found){tries++;document.getElementById('tries').innerText=tries;let hash=await sha256(currentUser.address+'-'+currentUser.blocks+'-'+nonce+'-'+Date.now());if(hash.startsWith('0000')){currentUser.blocks++;currentUser.balance+=50;currentUser.history.push({n:currentUser.blocks,hash:hash});saveCurrent();document.getElementById('blockNum').innerText=currentUser.blocks;document.getElementById('blockHash').innerText=hash;document.getElementById('pBal').innerText=currentUser.balance+' HELL';document.getElementById('pBlocks').innerText=currentUser.blocks;document.getElementById('mineStatus').innerText='Намерен блок #'+currentUser.blocks+' +50 HELL! 🎉';updateStats();found=true;await new Promise(r=>setTimeout(r,500));}nonce++;if(nonce%50===0)await new Promise(r=>setTimeout(r,0));}}}
 function stopMining(){mining=false;document.getElementById('mineStatus').innerText='Спряно.';}
-window.onload=()=>{calc();drawChart();loadNews();updateStats();setInterval(loadNews,600000);let e=localStorage.getItem('hlc_current');if(e){let u=getUsers().find(x=>x.email===e);if(u){currentUser=u;showProfile();}}};
+window.onload=()=>{calc();drawChart();loadNews();updateStats();setInterval(loadNews,600000);let saved=localStorage.getItem('hell_lang');if(saved){let s=document.getElementById('lang');if(s)s.value=saved;}let e=localStorage.getItem('hlc_current');if(e){let u=getUsers().find(x=>x.email===e);if(u){currentUser=u;showProfile();}}};
 </script></body></html>
