@@ -232,4 +232,82 @@ onAuthStateChanged(auth, async (user)=>{
 });
 
 window.logout = async function(){ await signOut(auth); location.reload(); };
-</script> </body></html>
+</script> <!-- ПРОФИЛ ИКОНКА ГОРЕ ВДЯСНО - ВСИЧКО В ЕДНО -->
+<script>
+// 1. Намираме бутоните Вход / Регистрация горе и ги обграждаме
+(function(){
+  let headerBtns = document.querySelectorAll('header .btn-ghost, header .btn-gold');
+  let firstBtn = headerBtns[0];
+  if(!firstBtn) return;
+  let parent = firstBtn.parentElement;
+
+  // Създаваме кутията за профила
+  let box = document.createElement('div');
+  box.id = 'topProfile';
+  box.style.cssText = 'position:relative;display:inline-block';
+
+  // Гостуващ - Вход / Регистрация
+  let guest = document.createElement('div');
+  guest.id = 'topGuest';
+  guest.style.cssText = 'display:flex;gap:8px;align-items:center';
+  // Местим старите бутони вътре
+  parent.insertBefore(box, firstBtn);
+  headerBtns.forEach(b => guest.appendChild(b));
+  box.appendChild(guest);
+
+  // Влязъл - ИКОНКАТА 👤
+  let userDiv = document.createElement('div');
+  userDiv.id = 'topUser';
+  userDiv.className = 'hidden';
+  userDiv.style.cssText = 'align-items:center;gap:8px';
+  userDiv.innerHTML = `
+    <button onclick="toggleProfileMenu()" style="background:#0a2a4a;border:2px solid #ffd700;width:42px;height:42px;border-radius:50%;font-size:20px;cursor:pointer">👤</button>
+    <span id="topUserName" style="font-weight:900;font-size:13px">Гост</span>
+    <span id="topUserBal" style="background:#ffd700;color:#000;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:900">0 HELL</span>
+    <div id="profileMenu" class="hidden" style="position:absolute;top:50px;right:0;background:#0e2440;border:1px solid #ffd700;border-radius:14px;padding:12px;width:210px;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.6)">
+      <p style="margin-bottom:6px">👋 <b id="menuName">Гост</b></p>
+      <p id="menuAddr" style="font-size:11px;opacity:.8;word-break:break-all;margin-bottom:6px">HELL-...</p>
+      <p style="margin-bottom:10px">Баланс: <b class="gold" id="menuBal">0 HELL</b></p>
+      <button class="btn btn-gold" style="width:100%;margin-bottom:6px" onclick="document.getElementById('auth').scrollIntoView();toggleProfileMenu()">Моят Профил</button>
+      <button class="btn btn-ghost" style="width:100%;margin-bottom:6px" onclick="document.getElementById('mine').scrollIntoView();toggleProfileMenu()">⛏️ Копачка</button>
+      <button class="btn" style="width:100%;background:#ff4444;color:#fff" onclick="logout()">Изход</button>
+    </div>
+  `;
+  box.appendChild(userDiv);
+
+  // 2. Функциите
+  window.toggleProfileMenu = function(){
+    document.getElementById('profileMenu').classList.toggle('hidden');
+  };
+  window.showTopProfile = function(){
+    if(typeof currentUser === 'undefined' || !currentUser) return;
+    document.getElementById('topGuest').style.display='none';
+    let tu = document.getElementById('topUser');
+    tu.classList.remove('hidden');
+    tu.style.display='flex';
+    document.getElementById('topUserName').innerText = currentUser.name || 'Гост';
+    document.getElementById('topUserBal').innerText = (currentUser.balance||0)+' HELL';
+    document.getElementById('menuName').innerText = currentUser.name || 'Гост';
+    document.getElementById('menuAddr').innerText = currentUser.address || '';
+    document.getElementById('menuBal').innerText = (currentUser.balance||0)+' HELL';
+  };
+  document.addEventListener('click', function(e){
+    let b = document.getElementById('topProfile');
+    if(b && !b.contains(e.target)){
+      let m = document.getElementById('profileMenu');
+      if(m) m.classList.add('hidden');
+    }
+  });
+
+  // 3. Автоматично закачаме към showProfile - без да пипаш друг код
+  let oldShow = window.showProfile;
+  if(oldShow){
+    window.showProfile = function(){
+      oldShow();
+      window.showTopProfile();
+    };
+  }
+  // Ако вече си влязъл, покажи веднага
+  setTimeout(()=>{ if(typeof currentUser !== 'undefined' && currentUser) window.showTopProfile(); }, 500);
+})();
+</script></body></html>
