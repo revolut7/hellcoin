@@ -230,4 +230,64 @@ showUser(user);closeModal('regModal');alert('✅ Добре дошъл, '+n+'! �
 }
 function login(){
 let e=document.getElementById('logEmail').value.trim(), p=document.getElementById('logPass').value;
-let s
+}
+</script>
+  <script>
+// === HELLCOIN - ВСИЧКИ БУТОНИ РАБОТЯТ ===
+function hlcMsg(t){ alert(t); }
+function hlcScroll(txt){
+  let els=[...document.querySelectorAll('h2,h3,div,section')];
+  let f=els.find(e=>e.textContent.includes(txt) && e.children.length<5);
+  if(f) f.scrollIntoView({behavior:'smooth'});
+}
+function hlcOpenReg(){
+  let m=document.getElementById('hlc-reg');
+  if(m){ m.style.display='flex'; return; }
+  m=document.createElement('div'); m.id='hlc-reg';
+  m.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px';
+  m.innerHTML='<div style="background:#1a0f2e;color:white;width:100%;max-width:380px;border-radius:18px;padding:22px;border:2px solid #a855f7"><h2>Регистрация</h2><p style="color:#ccc;font-size:13px">Пробен акаунт само в твоя телефон. Не е банка, не е истински пари.</p><input id="hlc-n" placeholder="Име" style="width:100%;padding:12px;border-radius:10px;margin:8px 0;background:#0f0a1e;color:white;border:1px solid #444"><input id="hlc-e" placeholder="Имейл" style="width:100%;padding:12px;border-radius:10px;margin:8px 0;background:#0f0a1e;color:white;border:1px solid #444"><input id="hlc-p" type="password" placeholder="Парола" style="width:100%;padding:12px;border-radius:10px;margin:8px 0;background:#0f0a1e;color:white;border:1px solid #444"><button onclick="hlcDoReg()" style="width:100%;padding:13px;border:none;border-radius:12px;background:linear-gradient(90deg,#facc15,#f97316);font-weight:bold">Създай акаунт</button><button onclick="document.getElementById(\'hlc-reg\').style.display=\'none\'" style="width:100%;padding:10px;margin-top:8px;background:transparent;color:#ccc;border:none">Затвори</button></div>';
+  document.body.appendChild(m);
+}
+function hlcDoReg(){
+  let n=document.getElementById('hlc-n').value, e=document.getElementById('hlc-e').value, p=document.getElementById('hlc-p').value;
+  if(!n||!e||!p){ alert('Попълни име, имейл и парола!'); return; }
+  localStorage.setItem('hlc_user', JSON.stringify({name:n,email:e}));
+  localStorage.setItem('hlc_bal', '0');
+  alert('Готово, '+n+'! Акаунт създаден! Баланс: $0.00');
+  document.getElementById('hlc-reg').style.display='none'; location.reload();
+}
+function hlcWallet(){
+  let a=localStorage.getItem('hlc_addr');
+  if(!a){ a='HLC-'+Math.random().toString(36).slice(2,10).toUpperCase()+Math.random().toString(36).slice(2,10).toUpperCase(); localStorage.setItem('hlc_addr',a); }
+  alert('Твоят пробен адрес:\n'+a+'\n\nКопирай го и го пази!');
+  let inp=[...document.querySelectorAll('input')].find(i=>i.placeholder && i.placeholder.includes('портфейл'));
+  // показваме адреса на екрана където пише "Създай портфейл"
+  let all=[...document.querySelectorAll('*')].find(e=>e.textContent.trim()==='Създай портфейл, за да видиш адрес');
+  if(all) all.textContent=a;
+}
+let mining=false, mined=0;
+function hlcMine(){
+  if(mining){ alert('Копаенето вече работи!'); return; }
+  mining=true; alert('⛏️ Копаенето стартира! Всеки 10 сек получаваш награда.');
+  setInterval(()=>{ mined+=0.05; let el=[...document.querySelectorAll('*')].find(e=>e.textContent.includes('Твоето копаене')); if(el) el.textContent='Твоето копаене: '+mined.toFixed(4)+' HLC в този блок'; },10000);
+}
+
+document.addEventListener('click', function(ev){
+  let t=ev.target.closest('button,a,select');
+  if(!t) return;
+  let txt=(t.textContent||'').trim();
+  if(txt.includes('Започни търговия')){ ev.preventDefault(); hlcScroll('Търговия - HLC'); }
+  if(txt.includes('Създай акаунт')||txt.includes('Регистрация')){ ev.preventDefault(); hlcOpenReg(); }
+  if(txt.includes('Вече имам акаунт')||txt.includes('Вход')){ ev.preventDefault(); hlcOpenReg(); }
+  if(txt.includes('Моят портфейл')){ ev.preventDefault(); hlcScroll('Моят портфейл'); }
+  if(txt.includes('Създай портфейл')){ ev.preventDefault(); hlcWallet(); }
+  if(txt.includes('Копирай адрес')){ ev.preventDefault(); let a=localStorage.getItem('hlc_addr')||'Първо създай портфейл!'; if(a.includes('Първо')){alert(a);} else { navigator.clipboard.writeText(a); alert('Копирано:\n'+a); } }
+  if(txt.includes('КУПИ HLC')){ ev.preventDefault(); alert('✅ Пробна покупка! Това е само демонстрация в телефона. За истинска търговия трябва фирма + лицензиран доставчик на плащания.'); }
+  if(txt.includes('ПРОДАЙ')){ ev.preventDefault(); alert('✅ Пробна продажба! Само демонстрация, без истински пари.'); }
+  if(txt.includes('Депозит')){ ev.preventDefault(); alert('💳 Депозитът с истинска банкова карта става само след фирма + Stripe / myPOS. Сега е само пробен екран.'); }
+  if(txt.includes('СТАРТ Копаене')){ ev.preventDefault(); hlcMine(); }
+  if(txt.includes('Вземи наградата')){ ev.preventDefault(); if(mined<=0){alert('Първо стартирай копаене!');} else {alert('🎁 Взе награда: '+mined.toFixed(4)+' HLC! (пробна, в телефона)'); mined=0;} }
+});
+  </script>
+  </body>
+</html>
