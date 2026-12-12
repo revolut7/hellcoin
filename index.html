@@ -74,7 +74,7 @@ function setLang(l){if(l==='bg'){location.reload();return}const d=T.en;document.
   </div>
 </div>
 
-<!-- 3. СКРИПТ - сложи точно преди </body> -->
+
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 
@@ -166,7 +166,7 @@ function showProfile(user){
   const pic = document.getElementById('profilePic');
   if(photo){ pic.src = photo; pic.style.display = 'inline-block'; } else { pic.style.display = 'none'; }
 }
-// ТОВА Е АВТОМАТИЧНОТО - САМО ГО СЛАГАШ, НЕ ТЪРСИШ НИЩО
+
 auth.onAuthStateChanged((user) => showProfile(user));
 </script>
 
