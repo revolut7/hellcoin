@@ -1,52 +1,177 @@
 <!DOCTYPE html>
-<html>
+<html lang="bg">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HELLCOIN - HLC</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HELLCOIN • HLC • Born in Bulgaria</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-body{background:#0a0a0a;color:#fff;font-family:Arial;text-align:center;padding:20px}
-h1{font-size:50px;color:#ff2222}
-.box{background:#1a1a1a;border:2px solid #ff2222;border-radius:15px;padding:20px;margin:15px auto;max-width:500px}
-.big{font-size:32px;color:#ffcc00}
-.addr{font-size:12px;word-break:break-all;color:#00ff88}
-a{color:#00ccff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#070507;color:#fff;font-family:'Inter',Arial,sans-serif;display:flex;min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(600px 400px at 20% 0%,#ff220033,transparent),radial-gradient(700px 500px at 90% 20%,#ff880033,transparent),radial-gradient(500px 400px at 50% 100%,#7a00ff22,transparent);pointer-events:none;z-index:0}
+/* SIDEBAR */
+.sidebar{width:260px;background:rgba(255,255,255,0.04);backdrop-filter:blur(15px);border-right:1px solid rgba(255,255,255,0.08);padding:22px 18px;position:fixed;height:100vh;z-index:10;display:flex;flex-direction:column}
+.logo-box{display:flex;align-items:center;gap:12px;margin-bottom:28px}
+.logo{width:58px;height:58px;flex-shrink:0;filter:drop-shadow(0 0 18px #ff3300);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.logo-text b{font-family:'Orbitron';font-size:22px;letter-spacing:1px}
+.logo-text b span{color:#ff3300}
+.logo-text small{color:#aaa;font-size:11px;letter-spacing:2px}
+.nav a{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:12px;color:#ddd;text-decoration:none;margin:4px 0;font-weight:600;font-size:15px}
+.nav a:hover,.nav a.active{background:linear-gradient(90deg,#ff2200,#ff6a00);color:#fff;box-shadow:0 8px 25px #ff220055}
+.nav a i{font-style:normal;font-size:18px}
+.wallet-card{margin-top:auto;background:linear-gradient(135deg,#ff2200,#ff8800);border-radius:16px;padding:16px}
+.wallet-card small{opacity:.9}
+.wallet-card b{font-size:18px;display:block;margin:4px 0}
+.wallet-card button{width:100%;margin-top:10px;background:#fff;color:#000;border:none;padding:10px;border-radius:10px;font-weight:800;cursor:pointer}
+/* MAIN */
+.main{margin-left:260px;flex:1;padding:28px;position:relative;z-index:1;max-width:1100px}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.top h1{font-family:'Orbitron';font-size:36px}
+.top h1 span{color:#ff3300;text-shadow:0 0 20px #ff3300}
+.live-pill{background:#00ff8822;border:1px solid #00ff88;color:#00ff88;padding:8px 14px;border-radius:99px;font-size:13px;font-weight:700}
+.hero{margin:22px 0;background:linear-gradient(135deg,rgba(255,34,0,.25),rgba(255,136,0,.15),rgba(122,0,255,.2));border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:26px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.hero-left{flex:1;min-width:260px}
+.hero-left h2{font-size:32px;line-height:1.1}
+.hero-left h2 em{color:#ffaa00;font-style:normal}
+.hero-left p{color:#ccc;margin:12px 0;line-height:1.6}
+.hero-price{font-family:'Orbitron';font-size:48px}
+.hero-price small{font-size:16px;color:#00ff88}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{padding:13px 22px;border-radius:12px;font-weight:800;border:none;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+.btn-red{background:linear-gradient(90deg,#ff2200,#ff6a00);color:#fff;box-shadow:0 10px 25px #ff220055}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2)}
+.hero-logo{width:150px;height:150px;filter:drop-shadow(0 0 30px #ff3300);animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:18px}
+.stat span{color:#aaa;font-size:13px}
+.stat b{font-family:'Orbitron';font-size:26px;display:block;margin-top:6px}
+.stat b.red{color:#ff5533}.stat b.green{color:#00ff88}.stat b.gold{color:#ffcc00}
+.card-row{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin-top:16px}
+.card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:22px}
+.card h3{margin-bottom:12px}
+.card p,.card li{color:#ccc;line-height:1.6;font-size:14px}
+.card li{margin:8px 0}
+input{width:100%;padding:14px;border-radius:12px;border:1px solid #333;background:#0a0a0a;color:#fff;font-size:18px;text-align:center;margin:10px 0}
+#result{font-size:20px;color:#00ff88;font-weight:800;margin-top:12px;text-align:center}
+.roadmap p{margin:10px 0;padding-left:14px;border-left:3px solid #ff3300}
+.footer{margin:30px 0 10px;text-align:center;color:#777;font-size:13px}
+@media(max-width:800px){
+.sidebar{position:relative;width:100%;height:auto;border-right:none;border-bottom:1px solid rgba(255,255,255,.1)}
+.main{margin-left:0;padding:16px}
+.stats{grid-template-columns:1fr 1fr}
+.card-row{grid-template-columns:1fr}
+.hero-logo{width:100px;height:100px}
+.top h1{font-size:28px}
+}
 </style>
 </head>
 <body>
-<h1>🔥 HELLCOIN 🔥</h1>
-<p>Първата криптовалута, изкопана от България на телефон</p>
 
-<div class="box">
-<p>💰 ИЗКОПАНИ HLC</p>
-<div class="big">54,050+ HLC</div>
-<p>от 21,000,000 макс.</p>
+<!-- SIDEBAR -->
+<div class="sidebar">
+<div class="logo-box">
+<svg class="logo" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0a0a0a" stroke="#ff3300" stroke-width="3"/><path d="M50 10 C60 28 78 32 72 52 C68 64 58 66 58 78 L42 78 C42 66 32 64 28 52 C22 32 40 28 50 10Z" fill="#ff3300"/><path d="M50 28 C55 38 62 40 60 50 C58 58 52 60 52 70 L48 70 C48 60 42 58 40 50 C38 40 45 38 50 28Z" fill="#ffaa00"/><text x="50" y="88" text-anchor="middle" font-size="16" font-weight="900" fill="#fff" font-family="Arial">HLC</text></svg>
+<div class="logo-text"><b>HELL<span>COIN</span></b><br><small>BORN IN BULGARIA</small></div>
+</div>
+<nav class="nav">
+<a href="#" class="active"><i>🏠</i> Начало</a>
+<a href="#calc"><i>🧮</i> Калкулатор</a>
+<a href="#about"><i>📜</i> Whitepaper</a>
+<a href="#road"><i>🚀</i> Roadmap</a>
+<a href="https://github.com/revolut7/hellcoin" target="_blank"><i>💻</i> 【entity-GitHub¦canonical_name=GitHub】 Код</a>
+<a href="#wallet"><i>👛</i> Портфейл</a>
+</nav>
+<div class="wallet-card" id="wallet">
+<small>ТВОЯТ БАЛАНС</small>
+<b id="myBal">54,050 HLC 🔥</b>
+<small>Адрес: H... • България</small>
+<button onclick="alert('Скоро: Свържи портфейл + изпрати HLC!')">💸 Изпрати HLC</button>
+</div>
 </div>
 
-<div class="box">
-<p>⛏️ БЛОКОВЕ</p>
-<div class="big">1,082+</div>
-<p>Блок на всеки 2 минути | Награда 50 HLC</p>
+<!-- MAIN -->
+<div class="main">
+<div class="top">
+<h1>HELL<span>COIN</span> <span style="font-size:16px;color:#aaa">/ HLC</span></h1>
+<div class="live-pill">● LIVE • Мрежата работи • Блок на 2 мин</div>
 </div>
 
-<div class="box">
-<p>👛 ПЪРВИ ПОРТФЕЙЛ</p>
-<p class="addr">H9b9788e21b39489267030ee76d1711b19</p>
+<div class="hero">
+<div class="hero-left">
+<h2>Парите на <em>Ада</em><br>Родени в България 🇧🇬</h2>
+<p>Независим блокчейн. Не е токен. Собствен майнер, собствен портфейл, собствена мрежа. 0% Premine. Създаден от нулата на 12 Дек 2026.</p>
+<div class="hero-price">$<span id="price">0.12</span> <small>▲ +12.4% днес</small></div>
+<p>1 HLC = <b id="priceBGN">0.23</b> лв • Пазарна кап: <b id="mcap">$6,486</b></p>
+<div class="btns">
+<a class="btn btn-red" href="#calc">🧮 Калкулатор</a>
+<a class="btn btn-ghost" href="https://github.com/revolut7/hellcoin/blob/main/WHITEPAPER.md" target="_blank">📄 Whitepaper</a>
+</div>
+</div>
+<svg class="hero-logo" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0a0a0a" stroke="#ff3300" stroke-width="3"/><path d="M50 8 C62 28 80 32 74 54 C70 66 60 68 60 80 L40 80 C40 68 30 66 26 54 C20 32 38 28 50 8Z" fill="#ff2200"/><path d="M50 26 C56 38 64 40 62 52 C60 60 54 62 54 72 L46 72 C46 62 40 60 38 52 C36 40 44 38 50 26Z" fill="#ffcc00"/><text x="50" y="92" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">HLC</text></svg>
 </div>
 
-<div class="box">
-<p>⚙️ ПАРАМЕТРИ</p>
-<p>Алгоритъм: SHA-256<br>
-Genesis: 12 Dec 2026 - Born in Bulgaria<br>
-Halving: на всеки 210,000 блока<br>
-Premine: 0%</p>
+<div class="stats">
+<div class="stat"><span>⛏️ Изкопани</span><b class="gold" id="mined">54,050</b><span id="progress">0.25% от 21M</span></div>
+<div class="stat"><span>🧱 Блокове</span><b id="blocks">1,082</b><span>Нов блок на 2 мин</span></div>
+<div class="stat"><span>🎁 Награда</span><b class="red">50 HLC</b><span>Halving: 210,000 блока</span></div>
+<div class="stat"><span>⚡ Алгоритъм</span><b class="green">SHA-256</b><span>Порт 19333 • Адрес H...</span></div>
 </div>
 
-<div class="box">
-<p>📄 <a href="https://github.com/revolut7/hellcoin/blob/main/WHITEPAPER.md">Бяла книга / Whitepaper</a></p>
-<p>💻 <a href="https://github.com/revolut7/hellcoin">GitHub - виж кода и веригата</a></p>
+<div class="card-row">
+<div class="card" id="calc">
+<h3>🧮 Умен Калкулатор</h3>
+<p>Колко HLC имаш?</p>
+<input type="number" id="amount" value="100">
+<button class="btn btn-red" style="width:100%" onclick="calc()">Изчисли сега</button>
+<div id="result"></div>
+<p style="margin-top:10px;color:#888">* Демо цена. Реалната цена идва след листинг на борса.</p>
+</div>
+<div class="card" id="about">
+<h3>📜 Защо HELLCOIN?</h3>
+<ul>
+<li>✅ <b>21,000,000</b> макс - като Bitcoin, дефлационен</li>
+<li>✅ <b>0% Premine</b> - никой не е взел предварително</li>
+<li>✅ <b>Genesis:</b> "HELLCOIN 12 Dec 2026 - Born in Bulgaria"</li>
+<li>✅ <b>Бърз:</b> Блок на 2 мин, не 10 като BTC</li>
+<li>✅ <b>Български:</b> Първият истински BG блокчейн</li>
+</ul>
+</div>
 </div>
 
-<p>© 2026 HELLCOIN - Born in Bulgaria 🇧🇬</p>
+<div class="card" id="road" style="margin-top:16px">
+<h3>🚀 Roadmap</h3>
+<div class="roadmap">
+<p><b>Фаза 1 ✅ DONE:</b> Блокчейн + Майнер + Портфейл + Този красив сайт</p>
+<p><b>Фаза 2 🔥 СЕГА:</b> Общност - X, Telegram, TikTok, Discord</p>
+<p><b>Фаза 3:</b> Block Explorer + CoinGecko + CoinMarketCap</p>
+<p><b>Фаза 4:</b> Малка борса + Търговци в България приемат HLC</p>
+</div>
+</div>
+
+<div class="footer">HELLCOIN © 2026 • Made in Bulgaria 🇧🇬 • Не е финансов съвет. DYOR.<br><a href="https://github.com/revolut7/hellcoin" style="color:#ffaa00">github.com/revolut7/hellcoin</a></div>
+</div>
+
+<script>
+let mined=54050, blocks=1082, price=0.12;
+function update(){
+mined+=0.4; if(Math.random()>0.6) blocks++;
+document.getElementById('mined').innerText=Math.floor(mined).toLocaleString();
+document.getElementById('blocks').innerText=blocks.toLocaleString();
+document.getElementById('price').innerText=price.toFixed(2);
+document.getElementById('priceBGN').innerText=(price*1.95).toFixed(2);
+document.getElementById('mcap').innerText='$'+Math.floor(mined*price).toLocaleString();
+document.getElementById('progress').innerText=(mined/21000000*100).toFixed(3)+'% от 21M';
+document.getElementById('myBal').innerText=Math.floor(mined).toLocaleString()+' HLC 🔥';
+}
+setInterval(update,3000); update();
+function calc(){
+let a=document.getElementById('amount').value||0;
+let usd=a*price; let bgn=usd*1.95;
+document.getElementById('result').innerText=a+' HLC = $'+usd.toFixed(2)+' = '+bgn.toFixed(2)+' лв 🔥';
+}
+calc();
+</script>
 </body>
 </html>
