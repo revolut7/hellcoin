@@ -125,3 +125,184 @@ canvas{width:100%;height:150px;background:#080414;border-radius:14px}
 <section id="account"><h2 data-t="account">Акаунт</h2><p class="muted" data-t="account_sub">Симулация — не са реални пари. Не въвеждай реални данни за карта или реални пароли.</p>
 <div id="accountArea" class="grid2" style="margin-top:16px">
 <div class="glass"><div class="tabs"><button class="on" id="tabReg" onclick="setTab('register')">👤 <span data-t="register">Ре
+</section>
+
+<!-- ДОЛНА ЧАСТ -->
+<footer style="text-align:center; padding:20px; color:#94a3b8; font-size:13px;">
+  © 2026 HELLCOIN - Arctic Cold Mining<br>
+  Демо версия. Не изпращай реални средства без проверен смарт контракт.
+</footer>
+
+<script>
+// --- ПОРТФЕЙЛ ---
+function copyAddress(){
+  const addr = document.getElementById('hlcAddress');
+  if(addr){
+    navigator.clipboard.writeText(addr.value || addr.innerText);
+    alert('Адресът е копиран!');
+  }
+}
+
+// --- ДЕПОЗИТ ---
+function makeDeposit(){
+  const amount = document.getElementById('depositAmount')?.value;
+  if(!amount || amount <= 0){ alert('Въведи сума за депозит!'); return; }
+  alert('Заявка за депозит: ' + amount + ' - изпратена за проверка!');
+}
+
+// --- ТЕГЛЕНЕ ---
+function makeWithdraw(){
+  const amount = document.getElementById('withdrawAmount')?.value;
+  const wallet = document.getElementById('withdrawWallet')?.value;
+  if(!amount || amount <= 0){ alert('Въведи сума за теглене!'); return; }
+  if(!wallet){ alert('Въведи адрес на портфейл!'); return; }
+  alert('Заявка за теглене: ' + amount + ' HLC към ' + wallet);
+}
+
+console.log('HELLCOIN зареден успешно');
+</script>
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HELLCOIN - Регистрация</title>
+<style>
+  body { background:#020617; color:white; font-family:Arial,sans-serif; text-align:center; margin:0; padding:20px; }
+  .card { background:#0f172a; border:1px solid #38bdf8; border-radius:16px; padding:22px; max-width:450px; margin:20px auto; }
+  h1 { color:#38bdf8; font-size:38px; }
+  input { width:100%; padding:13px; margin:8px 0; border-radius:10px; border:1px solid #334155; background:#1e293b; color:white; font-size:15px; box-sizing:border-box; }
+  button { background:#38bdf8; color:#020617; border:none; padding:14px; border-radius:12px; font-size:16px; font-weight:bold; cursor:pointer; width:100%; margin-top:10px; }
+  button.green { background:#22c55e; }
+  button.red { background:#ef4444; color:white; }
+  .link { color:#7dd3fc; cursor:pointer; font-size:14px; margin-top:12px; display:block; }
+  #mined { font-size:26px; color:#facc15; margin:15px 0; }
+  .balance { font-size:20px; color:#22c55e; }
+  .small { font-size:12px; color:#94a3b8; line-height:1.5; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+
+<h1>❄️ HELLCOIN</h1>
+<p>Arctic Cold Mining - 1,000,000 HLC</p>
+
+<!-- РЕГИСТРАЦИЯ -->
+<div class="card" id="registerBox">
+  <h2>Създай акаунт</h2>
+  <input id="regName" placeholder="Име">
+  <input id="regEmail" type="email" placeholder="Имейл">
+  <input id="regPass" type="password" placeholder="Парола (мин. 6 символа)">
+  <button onclick="register()">РЕГИСТРАЦИЯ</button>
+  <span class="link" onclick="showLogin()">Вече имаш акаунт? Вход</span>
+</div>
+
+<!-- ВХОД -->
+<div class="card hidden" id="loginBox">
+  <h2>Вход</h2>
+  <input id="logEmail" type="email" placeholder="Имейл">
+  <input id="logPass" type="password" placeholder="Парола">
+  <button class="green" onclick="login()">ВХОД</button>
+  <span class="link" onclick="showRegister()">Нямаш акаунт? Регистрирай се</span>
+</div>
+
+<!-- АКАУНТ -->
+<div class="card hidden" id="dashboardBox">
+  <h2 id="welcome">Здравей!</h2>
+  <p id="userEmail"></p>
+  <div class="balance">Баланс: <span id="balance">0.000000</span> HLC</div>
+  <div id="mined">Копаене: 0.000000 HLC</div>
+  <button onclick="startMining()">▶️ Започни копаене</button>
+  <button onclick="claim()">💰 Вземи изкопаното в баланса</button>
+  <button class="red" onclick="logout()">Изход</button>
+  <p class="small">Твоят акаунт е запазен само в този браузър (демо). За истински сайт трябва сървър + база данни.</p>
+</div>
+
+<script>
+// --- ПОКАЗВАНЕ НА ФОРМИ ---
+function showLogin(){ document.getElementById('registerBox').classList.add('hidden'); document.getElementById('loginBox').classList.remove('hidden'); document.getElementById('dashboardBox').classList.add('hidden'); }
+function showRegister(){ document.getElementById('loginBox').classList.add('hidden'); document.getElementById('registerBox').classList.remove('hidden'); }
+function showDashboard(){ document.getElementById('registerBox').classList.add('hidden'); document.getElementById('loginBox').classList.add('hidden'); document.getElementById('dashboardBox').classList.remove('hidden'); }
+
+// --- РЕГИСТРАЦИЯ ---
+function register(){
+  const name = document.getElementById('regName').value.trim();
+  const email = document.getElementById('regEmail').value.trim().toLowerCase();
+  const pass = document.getElementById('regPass').value;
+
+  if(!name || !email || !pass){ alert('Попълни всички полета!'); return; }
+  if(pass.length < 6){ alert('Паролата трябва да е поне 6 символа!'); return; }
+
+  let users = JSON.parse(localStorage.getItem('hellcoin_users') || '{}');
+  if(users[email]){ alert('Този имейл вече е регистриран!'); showLogin(); return; }
+
+  users[email] = { name: name, pass: btoa(pass), balance: 0 };
+  localStorage.setItem('hellcoin_users', JSON.stringify(users));
+  localStorage.setItem('hellcoin_current', email);
+  alert('Успешна регистрация! Добре дошъл, ' + name);
+  loadUser();
+}
+
+// --- ВХОД ---
+function login(){
+  const email = document.getElementById('logEmail').value.trim().toLowerCase();
+  const pass = document.getElementById('logPass').value;
+  let users = JSON.parse(localStorage.getItem('hellcoin_users') || '{}');
+
+  if(!users[email] || users[email].pass !== btoa(pass)){
+    alert('Грешен имейл или парола!');
+    return;
+  }
+  localStorage.setItem('hellcoin_current', email);
+  loadUser();
+}
+
+// --- ЗАРЕЖДАНЕ НА ПОТРЕБИТЕЛ ---
+let mined = 0;
+let miningInterval = null;
+
+function loadUser(){
+  const email = localStorage.getItem('hellcoin_current');
+  if(!email) return;
+  let users = JSON.parse(localStorage.getItem('hellcoin_users') || '{}');
+  let user = users[email];
+  if(!user) return;
+  document.getElementById('welcome').innerText = 'Здравей, ' + user.name + '!';
+  document.getElementById('userEmail').innerText = email;
+  document.getElementById('balance').innerText = user.balance.toFixed(6);
+  showDashboard();
+}
+
+function startMining(){
+  if(miningInterval) return;
+  miningInterval = setInterval(()=>{
+    mined += 0.000001;
+    document.getElementById('mined').innerText = 'Копаене: ' + mined.toFixed(6) + ' HLC';
+  }, 1000);
+}
+
+function claim(){
+  const email = localStorage.getItem('hellcoin_current');
+  let users = JSON.parse(localStorage.getItem('hellcoin_users') || '{}');
+  users[email].balance += mined;
+  mined = 0;
+  localStorage.setItem('hellcoin_users', JSON.stringify(users));
+  document.getElementById('balance').innerText = users[email].balance.toFixed(6);
+  document.getElementById('mined').innerText = 'Копаене: 0.000000 HLC';
+  alert('Добавено към баланса!');
+}
+
+function logout(){
+  localStorage.removeItem('hellcoin_current');
+  mined = 0;
+  if(miningInterval){ clearInterval(miningInterval); miningInterval = null; }
+  showRegister();
+}
+
+// Ако вече е влязъл, отвори му акаунта директно
+loadUser();
+</script>
+
+</body>
+</html>
+
