@@ -113,7 +113,7 @@ footer{text-align:center;padding:22px;padding-bottom:70px;font-size:12px;opacity
 </div>
 </div>
 </div>
-<div class="grid3"><div class="mini"><h3>🌍 Децентрализация</h3><p style="text-align:center;line-height:1.7">Никой не контролира HELLCOIN.<br>Нито банка, нито фонд.<br>Мрежата е от хората.</p></div><div class="mini"><h3>🔒 Сигурност</h3><p style="text-align:center;line-height:1.7">SHA-256, публични блокове,<br>отворен код.<br>Всеки може да провери всеки блок.</p></div><div class="mini"><h3>⚡ Скорост</h3><p style="text-align:center;line-height:1.7">Бързи транзакции, ниски такси,<br>копаене от телефон —<br>без скъпа техника.</p></div></div></section>
+<div class="grid3"><div class="mini"><h3>🌍 Децентрализация</h3><p style="text-align:center;line-height:1.7">Никой не контролира HELLCOIN.<br>Нито банка, нито фонд.<br>Мрежата е от хората.</p></div><div class="mini"><h3>🔒 Сигурност</h3><p style="text-align:center;line-height:1.7">SHA-256 защита.<br>Публични блокове.<br>Отворен код.<br>Всеки може да провери всеки блок.</p></div><div class="mini"><h3>⚡ Скорост</h3><p style="text-align:center;line-height:1.7">Бързи транзакции, ниски такси,<br>копаене от телефон —<br>без скъпа техника.</p></div></div></section>
 <section id="token"><h2 class="sec">Токеномика <span>HELL</span></h2><div class="grid2">
 <div class="card"><h3>Разпределение</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
 <div class="mini">40%<br>Публична продажба</div><div class="mini">20%<br>Ликвидност</div><div class="mini">15%<br>Екип</div><div class="mini">15%<br>Маркетинг</div><div class="mini">10%<br>Резерв</div><div class="mini">0%<br>Такса покупка / продажба</div></div>
@@ -164,6 +164,7 @@ const PRICE=0.12;
 const MINER_CLOSED=true;
 let btcDays='1', btcPrices=[];
 let _newsItems=[], _lastNewsCheck=new Date();
+let _countdown=210, _lastBlockSeen=null;
 function fmt(n){return n>=1e12?(n/1e12).toFixed(2)+' T$':n>=1e9?(n/1e9).toFixed(2)+' B$':n>=1e6?(n/1e6).toFixed(2)+' M$':n.toLocaleString();}
 function calc(){let p=parseFloat(document.getElementById('pay').value||0);let c=document.getElementById('cur').value;let rate=c==='USD'?1:c==='EUR'?1.08:0.55;let hell=(p*rate)/PRICE;document.getElementById('get').value=hell.toLocaleString()+' HELL';document.getElementById('calcTxt').innerText=p+' '+c+' = '+hell.toLocaleString()+' HELL при цена $'+PRICE;}
 async function loadBtc(manual){
@@ -263,6 +264,8 @@ async function updateLiveMiner(){
     const r = await fetch('https://hellcoin-a5db7-default-rtdb.firebaseio.com/live/miner.json');
     const d = await r.json();
     if(!d || !d.block) return;
+    if(_lastBlockSeen===null){ _lastBlockSeen=d.block; _countdown=210; }
+    else if(d.block!==_lastBlockSeen){ _lastBlockSeen=d.block; _countdown=210; }
     document.getElementById('live-blocks').innerText = Number(d.block).toLocaleString('bg-BG');
     document.getElementById('live-block').innerText = d.block;
     document.getElementById('live-balance').innerText = Number(d.balance||0).toLocaleString('bg-BG');
@@ -276,7 +279,7 @@ async function updateLiveMiner(){
     let upd = t ? new Date(t) : new Date();
     if(isNaN(upd.getTime())) upd = new Date();
     window._lastMinerTime = upd;
-    refreshLiveTime();
+    refreshLiveTime(false);
     let pct = Math.min(100, (d.block/20000000)*100);
     document.getElementById('live-progress').style.width = pct + '%';
   }catch(e){
@@ -284,18 +287,20 @@ async function updateLiveMiner(){
     document.getElementById('live-status').style.color = '#ff4444';
   }
 }
-function refreshLiveTime(){
+function refreshLiveTime(tick=true){
   let el = document.getElementById('live-updated');
   let ago = document.getElementById('live-ago');
-  if(!el) return;
-  let upd = window._lastMinerTime || new Date();
-  let now = new Date();
-  let sec = Math.max(0, Math.floor((now - upd)/1000));
-  el.innerText = upd.toLocaleTimeString('bg-BG',{hour:'2-digit',minute:'2-digit',second:'2-digit'}) + ' • ' + upd.toLocaleDateString('bg-BG');
-  if(ago) ago.innerText = sec < 5 ? 'току-що • в реално време' : 'преди ' + sec + ' сек • в реално време';
-  let hn=document.getElementById('hero-next'); if(hn){ let left=210-sec; if(left<=0) hn.innerText='всеки момент...'; else { let m=Math.floor(left/60); let ss=left%60; hn.innerText=(m>0? m+' мин ':'')+ss+' сек'; } }
+  if(el){
+    let upd = window._lastMinerTime || new Date();
+    let now = new Date();
+    let sec = Math.max(0, Math.floor((now - upd)/1000));
+    el.innerText = upd.toLocaleTimeString('bg-BG',{hour:'2-digit',minute:'2-digit',second:'2-digit'}) + ' • ' + upd.toLocaleDateString('bg-BG');
+    if(ago) ago.innerText = sec < 5 ? 'току-що • в реално време' : 'преди ' + sec + ' сек • в реално време';
+  }
+  if(tick && _countdown>0) _countdown--;
+  let hn=document.getElementById('hero-next'); if(hn){ if(_countdown<=0) hn.innerText='всеки момент...'; else { let m=Math.floor(_countdown/60); let ss=_countdown%60; hn.innerText=(m>0? m+' мин ':'')+ss+' сек'; } }
 }
-setInterval(refreshLiveTime, 1000);
+setInterval(()=>refreshLiveTime(true), 1000);
 setInterval(refreshNewsAgo, 1000);
 window.onload=()=>{calc();loadNews();loadBtc();updateLiveMiner();setInterval(loadNews,60000);setInterval(loadBtc,30000);setInterval(updateLiveMiner,5000);};
 </script>
