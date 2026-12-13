@@ -48,6 +48,8 @@ footer{text-align:center;padding:22px;padding-bottom:70px;font-size:12px;opacity
 #google_translate_element{position:fixed;bottom:12px;right:12px;z-index:9999;background:#0a2a4a;border:1px solid #ffd700;padding:6px 8px;border-radius:12px}
 .locked{position:relative;overflow:hidden}
 .locked::after{content:"ВРЕМЕННО ЗАТВОРЕНА";position:absolute;top:14px;right:-38px;background:#ff4444;color:#fff;font-weight:900;font-size:12px;padding:6px 40px;transform:rotate(35deg);z-index:5}
+.live-box{background:rgba(0,0,0,.35);border:1px solid #00d4ff;border-radius:12px;padding:12px;margin-top:14px;text-align:left;font-size:13px;line-height:1.6}
+.live-box b{color:#ffd700}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.hero h1{font-size:44px}.grid3,.grid2{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}nav{display:none}.coin3d{width:200px;height:200px}.live{grid-template-columns:1fr 1fr}.blocks-goal .big{font-size:36px}}
 </style></head><body>
 <div id="google_translate_element"></div>
@@ -97,8 +99,15 @@ footer{text-align:center;padding:22px;padding-bottom:70px;font-size:12px;opacity
 <div class="big">20 000 000</div>
 <div class="lbl">BLOCKS</div>
 <div class="sub">🎯 Цел на мрежата HELLCOIN<br>Всеки блок = доказателство, че мрежата работи. Изграждаме я заедно, блок по блок.</div>
-<div class="progress"><i></i></div>
-<div class="progress-txt"><span>Изкопани: <b style="color:#ffd700">1 162</b></span><span>Цел: <b style="color:#ffd700">20 000 000</b></span></div>
+<div class="progress"><i id="live-progress"></i></div>
+<div class="progress-txt"><span>Изкопани: <b style="color:#ffd700" id="live-blocks">1 162</b></span><span>Цел: <b style="color:#ffd700">20 000 000</b></span></div>
+<div class="live-box" id="live-miner-box">
+<div>⛏️ <b>LIVE MINER</b> — <span id="live-status" style="color:#00ff88">● Свързване...</span></div>
+<div>Блок: <b id="live-block">—</b> &nbsp;|&nbsp; Баланс: <b id="live-balance">—</b> HELL</div>
+<div>Hash: <b id="live-hash" style="word-break:break-all;font-size:11px">—</b></div>
+<div>Nonce: <b id="live-nonce">—</b> &nbsp;|&nbsp; Последно обновяване: <b id="live-time">—</b></div>
+<div style="font-size:11px;opacity:.7">Копачката копае 1 блок на 3-4 минути. Сайтът се обновява автоматично на всеки 5 секунди.</div>
+</div>
 </div>
 </div>
 <div class="grid3"><div class="mini"><h3>🌍 Децентрализация</h3><p>Никой не контролира HELLCOIN. Нито банка, нито фонд, нито един човек. Мрежата е от хората.</p></div><div class="mini"><h3>🔒 Сигурност</h3><p>SHA-256, публични блокове, отворен код. Всеки може да провери всеки блок.</p></div><div class="mini"><h3>⚡ Скорост</h3><p>Бързи транзакции, ниски такси, копаене от телефон — без скъпа техника.</p></div></div></section>
@@ -109,8 +118,6 @@ footer{text-align:center;padding:22px;padding-bottom:70px;font-size:12px;opacity
 <button class="btn btn-ghost" style="width:100%;margin-top:10px" onclick="alert('Whitepaper: HELLCOIN е Proof-of-Work + общност. 1 млрд. монети, 0% такса, отворен код.')">📄 Свали Whitepaper (скоро)</button></div>
 <div class="card" id="buy"><h3>Купи HELLCOIN — Калкулатор</h3><p style="font-size:12px;opacity:.8">Реална покупка след листинг.</p><label>Плащаш</label><input id="pay" type="number" value="100" oninput="calc()"><select id="cur" onchange="calc()"><option value="USD">USD $</option><option value="EUR">EUR €</option><option value="BGN">BGN лв</option></select><label>Получаваш HELL</label><input id="get" readonly><p id="calcTxt" style="font-size:13px;margin-top:8px"></p><button class="btn btn-gold" style="width:100%" onclick="document.getElementById('auth').scrollIntoView()">Регистрирай се и купи →</button></div>
 </div></section>
-
-<!-- BITCOIN НА ЖИВО - САМО ОТДОЛУ -->
 <section id="btc"><h2 class="sec">₿ Bitcoin <span>на живо • Реална цена</span> <span class="pulse"></span></h2>
 <div class="card" style="border-color:#ff8c00">
 <div class="grid4" style="margin-bottom:12px">
@@ -131,7 +138,6 @@ footer{text-align:center;padding:22px;padding-bottom:70px;font-size:12px;opacity
 <canvas id="btcChart" width="1000" height="260"></canvas>
 <p style="font-size:13px;margin-top:8px">BTC Цена сега: <b class="orange" id="btcPrice2">—</b> • 1 BTC = <b class="gold" id="btcToHell">—</b> HELL (при $0.12) • Последно обновяване: <span id="btcLastUpdate">—</span></p>
 </div></section>
-
 <section id="roadmap"><h2 class="sec">Пътна карта <span>Roadmap</span></h2><div class="grid3"><div class="mini"><h3>ФАЗА 1 ✅</h3><p>Стартиране, сайт, общност. Тук сме сега!</p></div><div class="mini"><h3>ФАЗА 2 🚀</h3><p>Листинг в борси, 10 000 притежатели</p></div><div class="mini"><h3>ФАЗА 3 📱</h3><p>Приложение, NFT, Staking</p></div><div class="mini"><h3>ФАЗА 4 🌍</h3><p>Глобално разширение</p></div></div></section>
 <section id="news"><h2 class="sec">Крипто Новини <span>от Америка • на живо</span></h2><p style="font-size:13px;opacity:.8">Обновява се автоматично на всеки 10 минути.</p><button class="btn btn-ghost" onclick="loadNews()">🔄 Обнови новините сега</button><div class="grid3" id="newsBox" style="margin-top:12px"></div></section>
 <div class="card" id="auth"><h2 class="sec" style="margin:0">Регистрация / Вход</h2>
@@ -212,20 +218,35 @@ function showProfile(){if(!currentUser) return;document.getElementById('regBox')
 async function sha256(t){let b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('');}
 async function startMining(){alert('🔒 Копачката е ВРЕМЕННО ЗАТВОРЕНА! Ще бъде отворена отново скоро.');document.getElementById('mineStatus').innerText='🔒 Временно затворена...';return;}
 function stopMining(){mining=false;document.getElementById('mineStatus').innerText='🔒 Временно затворена...';}
-window.onload=()=>{calc();loadNews();loadBtc();setInterval(loadNews,600000);setInterval(loadBtc,30000);};
+async function updateLiveMiner(){
+  try{
+    const r = await fetch('https://hellcoin-a5db7-default-rtdb.firebaseio.com/live/miner.json');
+    const d = await r.json();
+    if(!d || !d.block) return;
+    document.getElementById('live-blocks').innerText = Number(d.block).toLocaleString('bg-BG');
+    document.getElementById('live-block').innerText = d.block;
+    document.getElementById('live-balance').innerText = Number(d.balance||0).toLocaleString('bg-BG');
+    document.getElementById('live-hash').innerText = d.hash || '—';
+    document.getElementById('live-nonce').innerText = d.nonce || '—';
+    document.getElementById('live-time').innerText = d.last_update || '—';
+    document.getElementById('live-status').innerText = '● КОПАЕ НА ЖИВО';
+    document.getElementById('live-status').style.color = '#00ff88';
+    document.getElementById('blockNum').innerText = d.block;
+    document.getElementById('blockHash').innerText = d.hash || '---';
+    let pct = Math.min(100, (d.block/20000000)*100);
+    document.getElementById('live-progress').style.width = pct + '%';
+  }catch(e){
+    document.getElementById('live-status').innerText = '● Копачката не праща данни — провери дали miner.py работи';
+    document.getElementById('live-status').style.color = '#ff4444';
+  }
+}
+window.onload=()=>{calc();loadNews();loadBtc();updateLiveMiner();setInterval(loadNews,600000);setInterval(loadBtc,30000);setInterval(updateLiveMiner,5000);};
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-const firebaseConfig = {
-  apiKey: "AIzaSyCh_M6Q5LegLmwCArXXatNRk3qR5umIVdY",
-  authDomain: "hellcoin-a5db7.firebaseapp.com",
-  projectId: "hellcoin-a5db7",
-  storageBucket: "hellcoin-a5db7.firebasestorage.app",
-  messagingSenderId: "864385746789",
-  appId: "1:864385746789:web:ab80cc23244dff1ef4438c"
-};
+const firebaseConfig = { apiKey: "AIzaSyCh_M6Q5LegLmwCArXXatNRk3qR5umIVdY", authDomain: "hellcoin-a5db7.firebaseapp.com", projectId: "hellcoin-a5db7", storageBucket: "hellcoin-a5db7.firebasestorage.app", messagingSenderId: "864385746789", appId: "1:864385746789:web:ab80cc23244dff1ef4438c" };
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
@@ -275,15 +296,9 @@ window.login = async function(){
 window.resetPass = async function(){
   let e=document.getElementById('lEmail').value.trim();
   if(!e){ msg('Първо напиши имейла си в полето за Вход!'); return; }
-  try{
-    await sendPasswordResetEmail(auth, e);
-    msg('Изпратихме ти линк за нова парола на '+e+'! Провери си пощата!');
-  }catch(err){ msg('Грешка: '+err.message); }
+  try{ await sendPasswordResetEmail(auth, e); msg('Изпратихме ти линк за нова парола на '+e+'! Провери си пощата!'); }catch(err){ msg('Грешка: '+err.message); }
 };
-window._fbSave = async function(){
-  if(!currentUser||!currentUser.uid) return;
-  try{ await setDoc(doc(db,"users",currentUser.uid),{balance:currentUser.balance,blocks:currentUser.blocks},{merge:true}); }catch(e){}
-};
+window._fbSave = async function(){ if(!currentUser||!currentUser.uid) return; try{ await setDoc(doc(db,"users",currentUser.uid),{balance:currentUser.balance,blocks:currentUser.blocks},{merge:true}); }catch(e){} };
 window.logout = async function(){ try{ await signOut(auth); }catch(e){} location.reload(); };
 onAuthStateChanged(auth, async (user)=>{
   if(user && !currentUser){
