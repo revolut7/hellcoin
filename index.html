@@ -101,12 +101,14 @@ footer{text-align:center;padding:22px;padding-bottom:70px;font-size:12px;opacity
 <div class="sub">🎯 Цел на мрежата HELLCOIN<br>Всеки блок = доказателство, че мрежата работи. Изграждаме я заедно, блок по блок.</div>
 <div class="progress"><i id="live-progress"></i></div>
 <div class="progress-txt"><span>Изкопани: <b style="color:#ffd700" id="live-blocks">1 162</b></span><span>Цел: <b style="color:#ffd700">20 000 000</b></span></div>
-<div class="live-box" id="live-miner-box">
-<div>⛏️ <b>LIVE MINER</b> — <span id="live-status" style="color:#00ff88">● Свързване...</span></div>
-<div>Блок: <b id="live-block">—</b> &nbsp;|&nbsp; Баланс: <b id="live-balance">—</b> HELL</div>
-<div>Hash: <b id="live-hash" style="word-break:break-all;font-size:11px">—</b></div>
-<div>Nonce: <b id="live-nonce">—</b> &nbsp;|&nbsp; Последно обновяване: <b id="live-time">—</b></div>
-<div style="font-size:11px;opacity:.7">Копачката копае 1 блок на 3-4 минути. Сайтът се обновява автоматично на всеки 5 секунди.</div>
+<div class="live-box" id="live-miner-box" style="padding:16px">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px"><span>⛏️ <b>LIVE MINER</b></span><span id="live-status" style="color:#00ff88;font-weight:900">● КОПАЕ НА ЖИВО</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
+<div style="background:#041020;border:1px solid #1e3a5f;border-radius:10px;padding:10px;text-align:center">Блок<br><b id="live-block" style="font-size:22px">—</b></div>
+<div style="background:#041020;border:1px solid #1e3a5f;border-radius:10px;padding:10px;text-align:center">Баланс<br><b id="live-balance" style="font-size:22px">—</b> HELL</div>
+</div>
+<div style="background:#041020;border:1px solid #00d4ff;border-radius:10px;padding:10px;text-align:center">🔄 Последно обновяване<br><b id="live-updated" style="color:#00ff88;font-size:16px">—</b><br><span id="live-ago" style="font-size:11px;opacity:.7">в реално време</span></div>
+<div style="font-size:11px;opacity:.7;text-align:center;margin-top:8px">Копачката копае 1 блок на 3-4 минути. Часът се обновява в реално време.</div>
 </div>
 </div>
 </div>
@@ -145,7 +147,7 @@ footer{text-align:center;padding:22px;padding-bottom:70px;font-size:12px;opacity
 <div id="loginBox" class="hidden"><input id="lEmail" placeholder="Имейл"><input id="lPass" type="password" placeholder="Парола"><button class="btn btn-gold" style="width:100%" onclick="login()">Вход →</button><p style="font-size:13px;margin-top:8px">Нямаш? <a href="javascript:showReg()">Регистрация →</a></p><p style="font-size:12px;margin-top:6px"><a href="javascript:resetPass()">Забравих паролата →</a></p></div>
 <div id="profileBox" class="hidden"><p>Здравей, <b id="pName"></b> 👋</p><div class="row"><span>Портфейл адрес:</span><b id="pAddr"></b></div><div class="row"><span>Баланс HELLCOIN:</span><b class="gold" id="pBal">0 HELL</b></div><div class="row"><span>Изкопани блокове:</span><b id="pBlocks">0</b></div><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn btn-gold" onclick="alert('Покупката ще е активна след листинг! Сега можеш да копаеш!')">Купи HELL</button><button class="btn btn-ghost" onclick="alert('Продажбата ще е активна след листинг!')">Продай</button><button class="btn" style="background:#ff4444;color:#fff" onclick="logout()">Изход</button></div></div>
 <p id="authMsg" style="font-weight:bold;font-size:13px;color:#ffd700;min-height:20px"></p></div>
-<div class="card locked" id="mine"><h3>⛏️ Копачка HELLCOIN 🔒</h3><p id="lockMsg" style="color:#ffcc00;font-weight:900">🔒 Копачката е ВРЕМЕННО ЗАТВОРЕНА!</p><p style="font-size:13px;opacity:.85;margin-top:6px">Работим по подобрения. Ще бъде отворена отново скоро — следи сайта.</p><div class="row"><span>Блок:</span><b id="blockNum">0</b></div><div class="row"><span>Hash:</span><b id="blockHash" style="font-size:11px;word-break:break-all">---</b></div><div class="row"><span>Опити:</span><b id="tries">0</b></div><button class="btn btn-gold" id="startBtn" onclick="startMining()" disabled style="opacity:.4;cursor:not-allowed">🔒 ВРЕМЕННО ЗАТВОРЕНА</button> <button class="btn" style="background:#ff4444;color:#fff" onclick="stopMining()">⏹ СТОП</button><p id="mineStatus">🔒 Временно затворена...</p></div>
+<div class="card locked" id="mine"><h3>⛏️ Копачка HELLCOIN 🔒</h3><p id="lockMsg" style="color:#ffcc00;font-weight:900">🔒 Копачката е ВРЕМЕННО ЗАТВОРЕНА!</p><p style="font-size:13px;opacity:.85;margin-top:6px">Работим по подобрения. Ще бъде отворена отново скоро — следи сайта.</p><div class="row"><span>Блок:</span><b id="blockNum">0</b></div><div class="row"><span>Опити:</span><b id="tries">0</b></div><button class="btn btn-gold" id="startBtn" onclick="startMining()" disabled style="opacity:.4;cursor:not-allowed">🔒 ВРЕМЕННО ЗАТВОРЕНА</button> <button class="btn" style="background:#ff4444;color:#fff" onclick="stopMining()">⏹ СТОП</button><p id="mineStatus">🔒 Временно затворена...</p></div>
 <section id="faq"><h2 class="sec">Често задавани <span>въпроси</span></h2>
 <div class="faq"><b onclick="this.parentElement.classList.toggle('open')">❓ Какво е HELLCOIN? +</b><p>HELLCOIN (HELL) е крипто валута, създадена за обикновените хора. 1 млрд. монети, 0% такса, отворен код, Proof-of-Work.</p></div>
 <div class="faq"><b onclick="this.parentElement.classList.toggle('open')">❓ Защо копачката е затворена? +</b><p>Копачката е временно затворена за подобрения. Ще бъде отворена отново скоро — следи сайта за обявяване.</p></div>
@@ -226,13 +228,14 @@ async function updateLiveMiner(){
     document.getElementById('live-blocks').innerText = Number(d.block).toLocaleString('bg-BG');
     document.getElementById('live-block').innerText = d.block;
     document.getElementById('live-balance').innerText = Number(d.balance||0).toLocaleString('bg-BG');
-    document.getElementById('live-hash').innerText = d.hash || '—';
-    document.getElementById('live-nonce').innerText = d.nonce || '—';
-    document.getElementById('live-time').innerText = d.last_update || '—';
     document.getElementById('live-status').innerText = '● КОПАЕ НА ЖИВО';
     document.getElementById('live-status').style.color = '#00ff88';
     document.getElementById('blockNum').innerText = d.block;
-    document.getElementById('blockHash').innerText = d.hash || '---';
+    let t = d.updatedAt || d.last_update || d.timestamp || d.time;
+    let upd = t ? new Date(t) : new Date();
+    if(isNaN(upd.getTime())) upd = new Date();
+    window._lastMinerTime = upd;
+    refreshLiveTime();
     let pct = Math.min(100, (d.block/20000000)*100);
     document.getElementById('live-progress').style.width = pct + '%';
   }catch(e){
@@ -240,6 +243,17 @@ async function updateLiveMiner(){
     document.getElementById('live-status').style.color = '#ff4444';
   }
 }
+function refreshLiveTime(){
+  let el = document.getElementById('live-updated');
+  let ago = document.getElementById('live-ago');
+  if(!el) return;
+  let upd = window._lastMinerTime || new Date();
+  let now = new Date();
+  let sec = Math.max(0, Math.floor((now - upd)/1000));
+  el.innerText = upd.toLocaleTimeString('bg-BG',{hour:'2-digit',minute:'2-digit',second:'2-digit'}) + ' • ' + upd.toLocaleDateString('bg-BG');
+  if(ago) ago.innerText = sec < 5 ? 'току-що • в реално време' : 'преди ' + sec + ' сек • в реално време';
+}
+setInterval(refreshLiveTime, 1000);
 window.onload=()=>{calc();loadNews();loadBtc();updateLiveMiner();setInterval(loadNews,600000);setInterval(loadBtc,30000);setInterval(updateLiveMiner,5000);};
 </script>
 <script type="module">
