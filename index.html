@@ -109,7 +109,7 @@ footer{text-align:center;padding:22px;padding-bottom:70px;font-size:12px;opacity
 <div style="background:#041020;border:1px solid #1e3a5f;border-radius:10px;padding:10px;text-align:center">Баланс<br><b id="live-balance" style="font-size:22px">—</b> HELL</div>
 </div>
 <div style="background:#041020;border:1px solid #00d4ff;border-radius:10px;padding:10px;text-align:center">🔄 Последно обновяване<br><b id="live-updated" style="color:#00ff88;font-size:16px">—</b><br><span id="live-ago" style="font-size:11px;opacity:.7">в реално време</span></div>
-<div style="font-size:11px;opacity:.7;text-align:center;margin-top:8px">Копачката копае 1 блок на 3-4 минути. Часът се обновява в реално време.</div>
+<div style="font-size:11px;opacity:.7;text-align:center;margin-top:8px">Копачката копае 1 блок на 10 минути. Часът се обновява в реално време.</div>
 </div>
 </div>
 </div>
@@ -161,17 +161,18 @@ footer{text-align:center;padding:22px;padding-bottom:70px;font-size:12px;opacity
 <script>
 let currentUser=null, mining=false, tries=0;
 const PRICE=0.12;
+const BLOCK_TIME=600;
 const MINER_CLOSED=true;
 let btcDays='1', btcPrices=[];
 let _newsItems=[], _lastNewsCheck=new Date();
-let _countdown=210, _lastBlockSeen=null, _blockStartTime=null;
+let _countdown=BLOCK_TIME, _lastBlockSeen=null, _blockStartTime=null;
 function getBlockStart(block){
   try{
     let key='hell_block_'+block;
     let saved=localStorage.getItem(key);
     if(saved){
       let t=parseInt(saved);
-      if(!isNaN(t) && t>0 && Date.now()-t < 600000) return t;
+      if(!isNaN(t) && t>0 && Date.now()-t < 900000) return t;
     }
     let now=Date.now();
     localStorage.setItem(key, String(now));
@@ -285,12 +286,12 @@ async function updateLiveMiner(){
       _lastBlockSeen=d.block;
       _blockStartTime=getBlockStart(d.block);
       let passed=Math.floor((Date.now()-_blockStartTime)/1000);
-      _countdown=Math.max(0, 210-passed);
+      _countdown=Math.max(0, BLOCK_TIME-passed);
     }
     else if(d.block!==_lastBlockSeen){
       _lastBlockSeen=d.block;
       _blockStartTime=getBlockStart(d.block);
-      _countdown=210;
+      _countdown=BLOCK_TIME;
     }
     document.getElementById('live-blocks').innerText = Number(d.block).toLocaleString('bg-BG');
     document.getElementById('live-block').innerText = d.block;
@@ -321,11 +322,11 @@ function refreshLiveTime(tick=true){
   }
   if(_blockStartTime){
     let passed=Math.floor((Date.now()-_blockStartTime)/1000);
-    let calc=Math.max(0, 210-passed);
+    let calc=Math.max(0, BLOCK_TIME-passed);
     if(calc < _countdown) _countdown=calc;
   }
   else if(tick && _countdown>0) _countdown--;
-  let hn=document.getElementById('hero-next'); if(hn){ if(_countdown<=0) hn.innerText='всеки момент...'; else { let m=Math.floor(_countdown/60); let ss=_countdown%60; hn.innerText=(m>0? m+' мин ':'')+ss+' сек'; } }
+  let hn=document.getElementById('hero-next'); if(hn){ if(_countdown<=0) hn.innerText='всеки момент...'; else { let m=Math.floor(_countdown/60); let ss=String(_countdown%60).padStart(2,'0'); hn.innerText=(m>0? m+' мин ':'')+ss+' сек'; } }
 }
 setInterval(()=>refreshLiveTime(true), 1000);
 setInterval(refreshNewsAgo, 1000);
