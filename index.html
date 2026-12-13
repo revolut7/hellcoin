@@ -37,10 +37,19 @@ canvas{width:100%;height:220px;background:#041020;border-radius:12px}
 footer{text-align:center;padding:22px;padding-bottom:70px;font-size:12px;opacity:.85;line-height:1.6}
 .hidden{display:none}.row{display:flex;justify-content:space-between;margin:6px 0}.gold{color:#ffd700;font-weight:900}.orange{color:#ff8c00;font-weight:900}
 .pulse{width:8px;height:8px;border-radius:50%;background:#00ff88;display:inline-block;animation:pulse 1.5s infinite}@keyframes pulse{0%{opacity:1}50%{opacity:.3}100%{opacity:1}}
+.blocks-goal{background:linear-gradient(135deg,#0a2a4a 0%,#122f5a 50%,#0a1e3a 100%);border:2px solid #ffd700;border-radius:18px;padding:22px 18px;text-align:center;margin-top:18px;box-shadow:0 0 30px rgba(255,215,0,.25);position:relative;overflow:hidden}
+.blocks-goal::before{content:"❄";position:absolute;top:8px;left:14px;font-size:28px;opacity:.6}
+.blocks-goal::after{content:"❄";position:absolute;bottom:8px;right:14px;font-size:28px;opacity:.6}
+.blocks-goal .big{font-size:48px;font-weight:900;color:#ffd700;text-shadow:0 0 20px #ffb400;line-height:1;letter-spacing:1px}
+.blocks-goal .lbl{font-size:18px;font-weight:900;letter-spacing:6px;color:#fff;margin:4px 0}
+.blocks-goal .sub{font-size:13px;color:#aee8ff;line-height:1.5}
+.progress{height:12px;background:#041020;border-radius:20px;overflow:hidden;margin:14px 0 8px;border:1px solid #1e3a5f}
+.progress i{display:block;height:100%;width:0.006%;background:linear-gradient(90deg,#ffd700,#ffb400,#ff8c00);border-radius:20px}
+.progress-txt{display:flex;justify-content:space-between;font-size:12px;color:#aee8ff}
 #google_translate_element{position:fixed;bottom:12px;right:12px;z-index:9999;background:#0a2a4a;border:1px solid #ffd700;padding:6px 8px;border-radius:12px}
 .locked{position:relative;overflow:hidden}
 .locked::after{content:"ВРЕМЕННО ЗАТВОРЕНА";position:absolute;top:14px;right:-38px;background:#ff4444;color:#fff;font-weight:900;font-size:12px;padding:6px 40px;transform:rotate(35deg);z-index:5}
-@media(max-width:760px){.hero{grid-template-columns:1fr}.hero h1{font-size:44px}.grid3,.grid2{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}nav{display:none}.coin3d{width:200px;height:200px}.live{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero h1{font-size:44px}.grid3,.grid2{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}nav{display:none}.coin3d{width:200px;height:200px}.live{grid-template-columns:1fr 1fr}.blocks-goal .big{font-size:36px}}
 </style></head><body>
 <div id="google_translate_element"></div>
 <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
@@ -84,7 +93,17 @@ footer{text-align:center;padding:22px;padding-bottom:70px;font-size:12px;opacity
 <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap"><button class="btn btn-gold" onclick="document.getElementById('buy').scrollIntoView()">Купи HELLCOIN →</button><button class="btn btn-ghost" onclick="document.getElementById('btc').scrollIntoView()">Виж Bitcoin на живо →</button></div>
 </div><div><div class="coin3d"><div><b>H</b><small>HELLCOIN</small><div style="font-size:12px;color:#4a2a00">1,000,000,000 HELL</div></div></div><p style="text-align:center;margin-top:10px;color:#aee8ff">Златна монета • Ледена защита • 100% за хората</p></div></section>
 <div class="grid3"><div class="mini"><h3>💰 Общо предлагане</h3><p style="font-size:20px;font-weight:900">1,000,000,000 HELL</p></div><div class="mini"><h3>👥 Притежатели</h3><p style="font-size:20px;font-weight:900" id="holders">1</p><p>Расте с всеки нов акаунт</p></div><div class="mini"><h3>⚡ Транзакции</h3><p style="font-size:20px;font-weight:900" id="txs">1</p><p>Блокове + покупки</p></div></div>
-<section id="about"><h2 class="sec">За <span>HELLCOIN</span></h2><div class="card"><p><b>Нов поглед към дигиталните финанси.</b><br><br>Hellcoin е криптопроект, насочен към развитието на децентрализираните технологии и създаването на модерна дигитална финансова екосистема.<br><br>В основата на проекта стоят прозрачността, сигурността, технологичните иновации и дългосрочната визия.<br><br>Нашата цел е да изградим проект с ясна идентичност, устойчиво развитие и реална стойност.! Проектът е изграден върху идеята, че бъдещето на финансите принадлежи на хората, които го създават. Затова Hellcoin поставя общността в центъра на своето развитие. Всеки притежател е част от нещо по-голямо — от движение, което вярва в децентрализацията не като мода, а като принцип.<br><br><b>20 000 000 blocks.</b></p></div>
+<section id="about"><h2 class="sec">За <span>HELLCOIN</span></h2><div class="card"><p><b>Нов поглед към дигиталните финанси.</b><br><br>Hellcoin е криптопроект, насочен към развитието на децентрализираните технологии и създаването на модерна дигитална финансова екосистема.<br><br>В основата на проекта стоят прозрачността, сигурността, технологичните иновации и дългосрочната визия.<br><br>Нашата цел е да изградим проект с ясна идентичност, устойчиво развитие и реална стойност.! Проектът е изграден върху идеята, че бъдещето на финансите принадлежи на хората, които го създават. Затова Hellcoin поставя общността в центъра на своето развитие. Всеки притежател е част от нещо по-голямо — от движение, което вярва в децентрализацията не като мода, а като принцип.</p>
+<!-- ДИЗАЙН: 20 000 000 BLOCKS -->
+<div class="blocks-goal">
+<div style="font-size:28px">⛓️</div>
+<div class="big">20 000 000</div>
+<div class="lbl">BLOCKS</div>
+<div class="sub">🎯 Цел на мрежата HELLCOIN<br>Всеки блок = доказателство, че мрежата работи. Изграждаме я заедно, блок по блок.</div>
+<div class="progress"><i></i></div>
+<div class="progress-txt"><span>Изкопани: <b style="color:#ffd700">1 162</b></span><span>Цел: <b style="color:#ffd700">20 000 000</b></span></div>
+</div>
+</div>
 <div class="grid3"><div class="mini"><h3>🌍 Децентрализация</h3><p>Никой не контролира HELLCOIN. Нито банка, нито фонд, нито един човек. Мрежата е от хората.</p></div><div class="mini"><h3>🔒 Сигурност</h3><p>SHA-256, публични блокове, отворен код. Всеки може да провери всеки блок.</p></div><div class="mini"><h3>⚡ Скорост</h3><p>Бързи транзакции, ниски такси, копаене от телефон — без скъпа техника.</p></div></div></section>
 <section id="token"><h2 class="sec">Токеномика <span>HELL</span></h2><div class="grid2">
 <div class="card"><h3>Разпределение</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
@@ -140,7 +159,6 @@ const MINER_CLOSED=true;
 let btcDays='1', btcPrices=[];
 function fmt(n){return n>=1e12?(n/1e12).toFixed(2)+' T$':n>=1e9?(n/1e9).toFixed(2)+' B$':n>=1e6?(n/1e6).toFixed(2)+' M$':n.toLocaleString();}
 function calc(){let p=parseFloat(document.getElementById('pay').value||0);let c=document.getElementById('cur').value;let rate=c==='USD'?1:c==='EUR'?1.08:0.55;let hell=(p*rate)/PRICE;document.getElementById('get').value=hell.toLocaleString()+' HELL';document.getElementById('calcTxt').innerText=p+' '+c+' = '+hell.toLocaleString()+' HELL при цена $'+PRICE;}
-// --- BITCOIN НА ЖИВО - РЕАЛНИ ДАННИ ОТ COINGECKO ---
 async function loadBtc(manual){
   try{
     let r=await fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=bitcoin&price_change_percentage=24h');
