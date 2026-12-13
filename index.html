@@ -35,6 +35,8 @@ canvas{width:100%;height:220px;background:#041020;border-radius:12px}
 footer{text-align:center;padding:22px;padding-bottom:70px;font-size:12px;opacity:.85;line-height:1.6}
 .hidden{display:none}.row{display:flex;justify-content:space-between;margin:6px 0}.gold{color:#ffd700;font-weight:900}
 #google_translate_element{position:fixed;bottom:12px;right:12px;z-index:9999;background:#0a2a4a;border:1px solid #ffd700;padding:6px 8px;border-radius:12px}
+.locked{position:relative;overflow:hidden}
+.locked::after{content:"ВРЕМЕННО ЗАТВОРЕНА";position:absolute;top:14px;right:-38px;background:#ff4444;color:#fff;font-weight:900;font-size:12px;padding:6px 40px;transform:rotate(35deg);z-index:5}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.hero h1{font-size:44px}.grid3,.grid2{grid-template-columns:1fr}nav{display:none}.coin3d{width:200px;height:200px}.live{grid-template-columns:1fr 1fr}}
 </style></head><body>
 <div id="google_translate_element"></div>
@@ -48,23 +50,23 @@ footer{text-align:center;padding:22px;padding-bottom:70px;font-size:12px;opacity
 <span class="price-pill">HELL <b>$0.12</b> <span class="up">+0.7%</span></span>
 <select id="lang" onchange="setLang(this.value)"><option value="bg">🇧🇬 Български</option><option value="en">🇺🇸 English</option><option value="de">🇩🇪 Deutsch</option><option value="tr">🇹🇷 Türkçe</option><option value="ru">🇷🇺 Русский</option></select>
 <div id="topProfile" style="position:relative;display:flex;align-items:center;gap:8px">
-  <div id="topGuest" style="display:flex;gap:8px">
-    <button class="btn btn-ghost" onclick="document.getElementById('auth').scrollIntoView()">Вход</button>
-    <button class="btn btn-gold" onclick="document.getElementById('auth').scrollIntoView()">Регистрация</button>
-  </div>
-  <div id="topUser" class="hidden" style="align-items:center;gap:8px">
-    <button onclick="toggleProfileMenu()" style="background:#0a2a4a;border:2px solid #ffd700;width:42px;height:42px;border-radius:50%;font-size:20px;cursor:pointer">👤</button>
-    <span id="topUserName" style="font-weight:900;font-size:13px">Гост</span>
-    <span id="topUserBal" style="background:#ffd700;color:#000;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:900">0 HELL</span>
-    <div id="profileMenu" class="hidden" style="position:absolute;top:50px;right:0;background:#0e2440;border:1px solid #ffd700;border-radius:14px;padding:12px;width:210px;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.6)">
-      <p style="margin-bottom:6px">👋 <b id="menuName">Гост</b></p>
-      <p id="menuAddr" style="font-size:11px;opacity:.8;word-break:break-all;margin-bottom:6px">HELL-...</p>
-      <p style="margin-bottom:10px">Баланс: <b class="gold" id="menuBal">0 HELL</b></p>
-      <button class="btn btn-gold" style="width:100%;margin-bottom:6px" onclick="document.getElementById('auth').scrollIntoView();toggleProfileMenu()">Моят Профил</button>
-      <button class="btn btn-ghost" style="width:100%;margin-bottom:6px" onclick="document.getElementById('mine').scrollIntoView();toggleProfileMenu()">⛏️ Копачка</button>
-      <button class="btn" style="width:100%;background:#ff4444;color:#fff" onclick="logout()">Изход</button>
-    </div>
-  </div>
+  <div id="topGuest" style="display:flex;gap:8px">
+    <button class="btn btn-ghost" onclick="document.getElementById('auth').scrollIntoView()">Вход</button>
+    <button class="btn btn-gold" onclick="document.getElementById('auth').scrollIntoView()">Регистрация</button>
+  </div>
+  <div id="topUser" class="hidden" style="align-items:center;gap:8px">
+    <button onclick="toggleProfileMenu()" style="background:#0a2a4a;border:2px solid #ffd700;width:42px;height:42px;border-radius:50%;font-size:20px;cursor:pointer">👤</button>
+    <span id="topUserName" style="font-weight:900;font-size:13px">Гост</span>
+    <span id="topUserBal" style="background:#ffd700;color:#000;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:900">0 HELL</span>
+    <div id="profileMenu" class="hidden" style="position:absolute;top:50px;right:0;background:#0e2440;border:1px solid #ffd700;border-radius:14px;padding:12px;width:210px;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.6)">
+      <p style="margin-bottom:6px">👋 <b id="menuName">Гост</b></p>
+      <p id="menuAddr" style="font-size:11px;opacity:.8;word-break:break-all;margin-bottom:6px">HELL-...</p>
+      <p style="margin-bottom:10px">Баланс: <b class="gold" id="menuBal">0 HELL</b></p>
+      <button class="btn btn-gold" style="width:100%;margin-bottom:6px" onclick="document.getElementById('auth').scrollIntoView();toggleProfileMenu()">Моят Профил</button>
+      <button class="btn btn-ghost" style="width:100%;margin-bottom:6px" onclick="document.getElementById('mine').scrollIntoView();toggleProfileMenu()">⛏️ Копачка</button>
+      <button class="btn" style="width:100%;background:#ff4444;color:#fff" onclick="logout()">Изход</button>
+    </div>
+  </div>
 </div>
 </div></header>
 <div class="wrap">
@@ -96,10 +98,11 @@ footer{text-align:center;padding:22px;padding-bottom:70px;font-size:12px;opacity
 <div id="loginBox" class="hidden"><input id="lEmail" placeholder="Имейл"><input id="lPass" type="password" placeholder="Парола"><button class="btn btn-gold" style="width:100%" onclick="login()">Вход →</button><p style="font-size:13px;margin-top:8px">Нямаш? <a href="javascript:showReg()">Регистрация →</a></p><p style="font-size:12px;margin-top:6px"><a href="javascript:resetPass()">Забравих паролата →</a></p></div>
 <div id="profileBox" class="hidden"><p>Здравей, <b id="pName"></b> 👋</p><div class="row"><span>Портфейл адрес:</span><b id="pAddr"></b></div><div class="row"><span>Баланс HELLCOIN:</span><b class="gold" id="pBal">0 HELL</b></div><div class="row"><span>Изкопани блокове:</span><b id="pBlocks">0</b></div><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn btn-gold" onclick="alert('Покупката ще е активна след листинг! Сега можеш да копаеш!')">Купи HELL</button><button class="btn btn-ghost" onclick="alert('Продажбата ще е активна след листинг!')">Продай</button><button class="btn" style="background:#ff4444;color:#fff" onclick="logout()">Изход</button></div></div>
 <p id="authMsg" style="font-weight:bold;font-size:13px;color:#ffd700;min-height:20px"></p></div>
-<div class="card" id="mine"><h3>⛏️ Копачка HELLCOIN</h3><p id="lockMsg" style="color:#ffcc00">🔒 Първо се регистрирай!</p><div class="row"><span>Блок:</span><b id="blockNum">0</b></div><div class="row"><span>Hash:</span><b id="blockHash" style="font-size:11px;word-break:break-all">---</b></div><div class="row"><span>Опити:</span><b id="tries">0</b></div><button class="btn btn-gold" id="startBtn" onclick="startMining()" disabled style="opacity:.5">🔒 СТАРТ</button> <button class="btn" style="background:#ff4444;color:#fff" onclick="stopMining()">⏹ СТОП</button><p id="mineStatus">Готов...</p></div>
+<div class="card locked" id="mine"><h3>⛏️ Копачка HELLCOIN 🔒</h3><p id="lockMsg" style="color:#ffcc00;font-weight:900">🔒 Копачката е ВРЕМЕННО ЗАТВОРЕНА!</p><p style="font-size:13px;opacity:.85;margin-top:6px">Работим по подобрения. Ще бъде отворена отново скоро — следи сайта.</p><div class="row"><span>Блок:</span><b id="blockNum">0</b></div><div class="row"><span>Hash:</span><b id="blockHash" style="font-size:11px;word-break:break-all">---</b></div><div class="row"><span>Опити:</span><b id="tries">0</b></div><button class="btn btn-gold" id="startBtn" onclick="startMining()" disabled style="opacity:.4;cursor:not-allowed">🔒 ВРЕМЕННО ЗАТВОРЕНА</button> <button class="btn" style="background:#ff4444;color:#fff" onclick="stopMining()">⏹ СТОП</button><p id="mineStatus">🔒 Временно затворена...</p></div>
 <section id="faq"><h2 class="sec">Често задавани <span>въпроси</span></h2>
 <div class="faq"><b onclick="this.parentElement.classList.toggle('open')">❓ Какво е HELLCOIN? +</b><p>HELLCOIN (HELL) е крипто валута, създадена за обикновените хора. 1 млрд. монети, 0% такса, отворен код, Proof-of-Work.</p></div>
-<div class="faq"><b onclick="this.parentElement.classList.toggle('open')">❓ Как да купя? +</b><p>1. Регистрираш се. 2. Създаваш портфейл. 3. След листинг купуваш с карта или крипто. Сега можеш да копаеш безплатно.</p></div>
+<div class="faq"><b onclick="this.parentElement.classList.toggle('open')">❓ Защо копачката е затворена? +</b><p>Копачката е временно затворена за подобрения. Ще бъде отворена отново скоро — следи сайта за обявяване.</p></div>
+<div class="faq"><b onclick="this.parentElement.classList.toggle('open')">❓ Как да купя? +</b><p>1. Регистрираш се. 2. Създаваш портфейл. 3. След листинг купуваш с карта или крипто. Сега копачката е временно затворена.</p></div>
 <div class="faq"><b onclick="this.parentElement.classList.toggle('open')">❓ Къде да съхранявам? +</b><p>В твоя HLC портфейл в сайта, а след листинг — в хардуерен портфейл. Никога не споделяй паролата си!</p></div>
 <div class="faq"><b onclick="this.parentElement.classList.toggle('open')">❓ Безопасно ли е? +</b><p>Кодът е отворен, блоковете са публични. Но крипто инвестициите носят риск — инвестирай само колкото можеш да си позволиш да загубиш.</p></div></section>
 <section id="contact"><h2 class="sec">Общност <span>HELLCOIN</span></h2><div class="social"><a href="#" onclick="return false">📱 Telegram</a><a href="#" onclick="return false">𝕏 X / Twitter</a><a href="#" onclick="return false">💬 Discord</a><a href="#" onclick="return false">📸 Instagram</a><a href="#" onclick="return false">🎵 TikTok</a></div></section>
@@ -108,6 +111,7 @@ footer{text-align:center;padding:22px;padding-bottom:70px;font-size:12px;opacity
 <script>
 let currentUser=null, mining=false, tries=0;
 const PRICE=0.12;
+const MINER_CLOSED=true;
 function calc(){let p=parseFloat(document.getElementById('pay').value||0);let c=document.getElementById('cur').value;let rate=c==='USD'?1:c==='EUR'?1.08:0.55;let hell=(p*rate)/PRICE;document.getElementById('get').value=hell.toLocaleString()+' HELL';document.getElementById('calcTxt').innerText=p+' '+c+' = '+hell.toLocaleString()+' HELL при цена $'+PRICE;}
 function setRange(el,r){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));el.classList.add('on');drawChart();}
 function drawChart(){let c=document.getElementById('chart'),ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);ctx.strokeStyle='#ffd700';ctx.lineWidth=3;ctx.beginPath();let y=180;ctx.moveTo(0,y);for(let x=0;x<=1000;x+=20){y=180-Math.sin(x/120)*40-Math.random()*15;ctx.lineTo(x,y);}ctx.stroke();}
@@ -119,10 +123,10 @@ function toggleProfileMenu(){document.getElementById('profileMenu').classList.to
 document.addEventListener('click',function(e){let b=document.getElementById('topProfile');if(b&&!b.contains(e.target)){let m=document.getElementById('profileMenu');if(m)m.classList.add('hidden');}});
 function msg(t){document.getElementById('authMsg').innerText=t;}
 function showTopProfile(){if(!currentUser) return;document.getElementById('topGuest').style.display='none';let tu=document.getElementById('topUser');tu.classList.remove('hidden');tu.style.display='flex';document.getElementById('topUserName').innerText=currentUser.name||'Гост';document.getElementById('topUserBal').innerText=(currentUser.balance||0)+' HELL';document.getElementById('menuName').innerText=currentUser.name||'Гост';document.getElementById('menuAddr').innerText=currentUser.address||'';document.getElementById('menuBal').innerText=(currentUser.balance||0)+' HELL';}
-function showProfile(){if(!currentUser) return;document.getElementById('regBox').classList.add('hidden');document.getElementById('loginBox').classList.add('hidden');document.getElementById('profileBox').classList.remove('hidden');document.getElementById('pName').innerText=currentUser.name;document.getElementById('pAddr').innerText=currentUser.address;document.getElementById('pBal').innerText=currentUser.balance+' HELL';document.getElementById('pBlocks').innerText=currentUser.blocks;document.getElementById('blockNum').innerText=currentUser.blocks;showTopProfile();let l=document.getElementById('lockMsg');l.innerText='✅ Отключено! Можеш да копаеш!';l.style.color='#00ff88';let b=document.getElementById('startBtn');b.disabled=false;b.style.opacity='1';b.innerText='▶️ СТАРТ';}
+function showProfile(){if(!currentUser) return;document.getElementById('regBox').classList.add('hidden');document.getElementById('loginBox').classList.add('hidden');document.getElementById('profileBox').classList.remove('hidden');document.getElementById('pName').innerText=currentUser.name;document.getElementById('pAddr').innerText=currentUser.address;document.getElementById('pBal').innerText=currentUser.balance+' HELL';document.getElementById('pBlocks').innerText=currentUser.blocks;document.getElementById('blockNum').innerText=currentUser.blocks;showTopProfile();let l=document.getElementById('lockMsg');l.innerText='🔒 Копачката е ВРЕМЕННО ЗАТВОРЕНА!';l.style.color='#ffcc00';let b=document.getElementById('startBtn');b.disabled=true;b.style.opacity='.4';b.innerText='🔒 ВРЕМЕННО ЗАТВОРЕНА';}
 async function sha256(t){let b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('');}
-async function startMining(){if(!currentUser){alert('Първо се регистрирай!');return;}if(mining) return;mining=true;document.getElementById('mineStatus').innerText='Копае... ⛏️';while(mining){let nonce=0, found=false;while(mining && !found){tries++;document.getElementById('tries').innerText=tries;let hash=await sha256(currentUser.address+'-'+currentUser.blocks+'-'+nonce+'-'+Date.now());if(hash.startsWith('0000')){currentUser.blocks++;currentUser.balance+=50;if(window._fbSave) window._fbSave();document.getElementById('blockNum').innerText=currentUser.blocks;document.getElementById('blockHash').innerText=hash;document.getElementById('pBal').innerText=currentUser.balance+' HELL';document.getElementById('pBlocks').innerText=currentUser.blocks;showTopProfile();document.getElementById('mineStatus').innerText='Намерен блок #'+currentUser.blocks+' +50 HELL! 🎉';found=true;await new Promise(r=>setTimeout(r,500));}nonce++;if(nonce%50===0) await new Promise(r=>setTimeout(r,0));}}}
-function stopMining(){mining=false;document.getElementById('mineStatus').innerText='Спряно.';}
+async function startMining(){alert('🔒 Копачката е ВРЕМЕННО ЗАТВОРЕНА! Ще бъде отворена отново скоро.');document.getElementById('mineStatus').innerText='🔒 Временно затворена...';return;}
+function stopMining(){mining=false;document.getElementById('mineStatus').innerText='🔒 Временно затворена...';}
 window.onload=()=>{calc();drawChart();loadNews();setInterval(loadNews,600000);};
 </script>
 <script type="module">
@@ -130,82 +134,82 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/fireba
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const firebaseConfig = {
-  apiKey: "AIzaSyCh_M6Q5LegLmwCArXXatNRk3qR5umIVdY",
-  authDomain: "hellcoin-a5db7.firebaseapp.com",
-  projectId: "hellcoin-a5db7",
-  storageBucket: "hellcoin-a5db7.firebasestorage.app",
-  messagingSenderId: "864385746789",
-  appId: "1:864385746789:web:ab80cc23244dff1ef4438c"
+  apiKey: "AIzaSyCh_M6Q5LegLmwCArXXatNRk3qR5umIVdY",
+  authDomain: "hellcoin-a5db7.firebaseapp.com",
+  projectId: "hellcoin-a5db7",
+  storageBucket: "hellcoin-a5db7.firebasestorage.app",
+  messagingSenderId: "864385746789",
+  appId: "1:864385746789:web:ab80cc23244dff1ef4438c"
 };
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 window.register = async function(){
-  let n=document.getElementById('rName').value.trim();
-  let e=document.getElementById('rEmail').value.trim();
-  let p=document.getElementById('rPass').value;
-  let p2=document.getElementById('rPass2').value;
-  if(!n||!e||!p){ msg('Попълни име, имейл и парола!'); return; }
-  if(p!==p2){ msg('Паролите не съвпадат!'); return; }
-  if(p.length<6){ msg('Паролата трябва да е поне 6 символа!'); return; }
-  try{
-    msg('Регистрираме те... ⏳');
-    let cred = await createUserWithEmailAndPassword(auth, e, p);
-    let address='HELL-'+Math.random().toString(36).substring(2,10).toUpperCase();
-    await setDoc(doc(db,"users",cred.user.uid),{name:n,email:e,address:address,balance:0,blocks:0,created:new Date().toISOString()});
-    currentUser={uid:cred.user.uid,email:e,name:n,address:address,balance:0,blocks:0};
-    showProfile();
-    msg('Готово! Добре дошъл, '+n+'! 🎉');
-  }catch(err){
-    if(err.code==='auth/email-already-in-use') msg('Този имейл вече съществува! Натисни Вход!');
-    else if(err.code==='auth/invalid-email') msg('Невалиден имейл!');
-    else if(err.code==='auth/weak-password') msg('Паролата е твърде слаба! Мин. 6 символа!');
-    else if(err.code==='auth/network-request-failed') msg('Няма интернет! Провери връзката!');
-    else msg('Грешка: '+err.message);
-  }
+  let n=document.getElementById('rName').value.trim();
+  let e=document.getElementById('rEmail').value.trim();
+  let p=document.getElementById('rPass').value;
+  let p2=document.getElementById('rPass2').value;
+  if(!n||!e||!p){ msg('Попълни име, имейл и парола!'); return; }
+  if(p!==p2){ msg('Паролите не съвпадат!'); return; }
+  if(p.length<6){ msg('Паролата трябва да е поне 6 символа!'); return; }
+  try{
+    msg('Регистрираме те... ⏳');
+    let cred = await createUserWithEmailAndPassword(auth, e, p);
+    let address='HELL-'+Math.random().toString(36).substring(2,10).toUpperCase();
+    await setDoc(doc(db,"users",cred.user.uid),{name:n,email:e,address:address,balance:0,blocks:0,created:new Date().toISOString()});
+    currentUser={uid:cred.user.uid,email:e,name:n,address:address,balance:0,blocks:0};
+    showProfile();
+    msg('Готово! Добре дошъл, '+n+'! 🎉');
+  }catch(err){
+    if(err.code==='auth/email-already-in-use') msg('Този имейл вече съществува! Натисни Вход!');
+    else if(err.code==='auth/invalid-email') msg('Невалиден имейл!');
+    else if(err.code==='auth/weak-password') msg('Паролата е твърде слаба! Мин. 6 символа!');
+    else if(err.code==='auth/network-request-failed') msg('Няма интернет! Провери връзката!');
+    else msg('Грешка: '+err.message);
+  }
 };
 window.login = async function(){
-  let e=document.getElementById('lEmail').value.trim();
-  let p=document.getElementById('lPass').value;
-  if(!e||!p){ msg('Попълни имейл и парола!'); return; }
-  try{
-    msg('Влизаме... ⏳');
-    let cred = await signInWithEmailAndPassword(auth, e, p);
-    let snap = await getDoc(doc(db,"users",cred.user.uid));
-    let data = snap.exists() ? snap.data() : {name:e,address:'HELL-...',balance:0,blocks:0};
-    currentUser={uid:cred.user.uid,email:e,name:data.name,address:data.address,balance:data.balance||0,blocks:data.blocks||0};
-    showProfile();
-    msg('Добре дошъл обратно, '+data.name+'! 🎉');
-  }catch(err){
-    if(err.code==='auth/invalid-credential' || err.code==='auth/wrong-password' || err.code==='auth/user-not-found') msg('Грешен имейл или парола!');
-    else if(err.code==='auth/too-many-requests') msg('Твърде много опити! Изчакай 1 мин и пробвай пак!');
-    else if(err.code==='auth/network-request-failed') msg('Няма интернет!');
-    else msg('Грешен имейл или парола! Ако си забравил, натисни Забравих паролата!');
-  }
+  let e=document.getElementById('lEmail').value.trim();
+  let p=document.getElementById('lPass').value;
+  if(!e||!p){ msg('Попълни имейл и парола!'); return; }
+  try{
+    msg('Влизаме... ⏳');
+    let cred = await signInWithEmailAndPassword(auth, e, p);
+    let snap = await getDoc(doc(db,"users",cred.user.uid));
+    let data = snap.exists() ? snap.data() : {name:e,address:'HELL-...',balance:0,blocks:0};
+    currentUser={uid:cred.user.uid,email:e,name:data.name,address:data.address,balance:data.balance||0,blocks:data.blocks||0};
+    showProfile();
+    msg('Добре дошъл обратно, '+data.name+'! 🎉');
+  }catch(err){
+    if(err.code==='auth/invalid-credential' || err.code==='auth/wrong-password' || err.code==='auth/user-not-found') msg('Грешен имейл или парола!');
+    else if(err.code==='auth/too-many-requests') msg('Твърде много опити! Изчакай 1 мин и пробвай пак!');
+    else if(err.code==='auth/network-request-failed') msg('Няма интернет!');
+    else msg('Грешен имейл или парола! Ако си забравил, натисни Забравих паролата!');
+  }
 };
 window.resetPass = async function(){
-  let e=document.getElementById('lEmail').value.trim();
-  if(!e){ msg('Първо напиши имейла си в полето за Вход!'); return; }
-  try{
-    await sendPasswordResetEmail(auth, e);
-    msg('Изпратихме ти линк за нова парола на '+e+'! Провери си пощата!');
-  }catch(err){ msg('Грешка: '+err.message); }
+  let e=document.getElementById('lEmail').value.trim();
+  if(!e){ msg('Първо напиши имейла си в полето за Вход!'); return; }
+  try{
+    await sendPasswordResetEmail(auth, e);
+    msg('Изпратихме ти линк за нова парола на '+e+'! Провери си пощата!');
+  }catch(err){ msg('Грешка: '+err.message); }
 };
 window._fbSave = async function(){
-  if(!currentUser||!currentUser.uid) return;
-  try{ await setDoc(doc(db,"users",currentUser.uid),{balance:currentUser.balance,blocks:currentUser.blocks},{merge:true}); }catch(e){}
+  if(!currentUser||!currentUser.uid) return;
+  try{ await setDoc(doc(db,"users",currentUser.uid),{balance:currentUser.balance,blocks:currentUser.blocks},{merge:true}); }catch(e){}
 };
 window.logout = async function(){ try{ await signOut(auth); }catch(e){} location.reload(); };
 onAuthStateChanged(auth, async (user)=>{
-  if(user && !currentUser){
-    try{
-      let snap = await getDoc(doc(db,"users",user.uid));
-      let data = snap.exists() ? snap.data() : {name:user.email,address:'HELL-...',balance:0,blocks:0};
-      currentUser={uid:user.uid,email:user.email,name:data.name,address:data.address,balance:data.balance||0,blocks:data.blocks||0};
-      showProfile();
-      msg('Добре дошъл обратно, '+data.name+'!');
-    }catch(e){}
-  }
+  if(user && !currentUser){
+    try{
+      let snap = await getDoc(doc(db,"users",user.uid));
+      let data = snap.exists() ? snap.data() : {name:user.email,address:'HELL-...',balance:0,blocks:0};
+      currentUser={uid:user.uid,email:user.email,name:data.name,address:data.address,balance:data.balance||0,blocks:data.blocks||0};
+      showProfile();
+      msg('Добре дошъл обратно, '+data.name+'!');
+    }catch(e){}
+  }
 });
 </script>
 </body></html>
