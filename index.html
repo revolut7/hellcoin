@@ -6,7 +6,7 @@
 body{background:#050a14;color:#fff;overflow-x:hidden}
 a{color:#ffd700;text-decoration:none}button{cursor:pointer}
 .snow{position:fixed;inset:0;pointer-events:none;z-index:1;background-image:radial-gradient(2px 2px at 20% 30%,#fff 50%,transparent),radial-gradient(2px 2px at 60% 10%,#aee8ff 50%,transparent)}
-header{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;background:rgba(5,10,20,.92);backdrop-filter:blur(10px);border-bottom:1px solid #1e3a5f;flex-wrap:wrap}
+header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;background:rgba(5,10,20,.95);backdrop-filter:blur(10px);border-bottom:1px solid #1e3a5f;flex-wrap:wrap}
 .logo{display:flex;gap:10px;align-items:center;font-weight:900;font-size:22px}.coin-mini{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff3a0,#ffb400 45%,#8a5a00);display:grid;place-items:center;color:#000;font-size:18px;font-weight:900;box-shadow:0 0 18px #ffb400;border:2px solid #fff3a0}
 .logo small{display:block;font-size:9px;letter-spacing:2px;color:#8fd8ff;font-weight:700}
 nav{display:flex;gap:12px;flex-wrap:wrap}nav a{color:#fff;font-size:13px;font-weight:700}
@@ -16,8 +16,8 @@ select{padding:8px;border-radius:8px;background:#0a2a4a;color:#fff;border:1px so
 .wrap{max-width:1100px;margin:0 auto;padding:16px;position:relative;z-index:2}
 .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:center;padding:30px 0}
 .hero h1{font-size:64px;line-height:.95}.hero h1 span{color:#ffd700;text-shadow:0 0 30px #ffb400}
-.hero h2{font-size:22px;color:#aee8ff;margin:10px 0}.hero p{opacity:.9;line-height:1.6}
-.live{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.live div{background:#0a1e3a;border:1px solid #1e3a5f;border-radius:12px;padding:10px 14px}.live b{font-size:18px}.up{color:#00ff88}
+.hero h2{font-size:22px;color:#aee8ff;margin:10px 0}.hero p{opacity:.95;line-height:1.7;font-size:16px}
+.live{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.live div{background:#0a1e3a;border:1px solid #1e3a5f;border-radius:12px;padding:10px 14px}.live b{font-size:18px}.up{color:#00ff88}
 .coin3d{width:260px;height:260px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff8c0,#ffb400 45%,#7a4d00 80%,#2a1a00);display:grid;place-items:center;text-align:center;animation:spin 6s linear infinite;box-shadow:0 0 60px #ffb400, inset 0 0 30px rgba(255,255,255,.5);border:6px solid #fff3a0}
 @keyframes spin{0%{transform:rotateY(0)}100%{transform:rotateY(360deg)}}.coin3d b{font-size:58px;color:#000}.coin3d small{display:block;font-size:11px;letter-spacing:3px;color:#4a2a00}
 .card{background:linear-gradient(180deg,#0e2440,#0a1a33);border:1px solid #1e3a5f;border-radius:16px;padding:18px;margin:14px 0;overflow:hidden}
@@ -34,7 +34,7 @@ canvas{width:100%;height:220px;background:#041020;border-radius:12px}
 footer{text-align:center;padding:22px;font-size:12px;opacity:.85;line-height:1.6}
 .hidden{display:none}.row{display:flex;justify-content:space-between;margin:6px 0}.gold{color:#ffd700;font-weight:900}
 #google_translate_element{position:fixed;bottom:12px;right:12px;z-index:9999;background:#0a2a4a;border:1px solid #ffd700;padding:6px 8px;border-radius:12px}
-@media(max-width:760px){.hero{grid-template-columns:1fr}.hero h1{font-size:44px}.grid3,.grid2{grid-template-columns:1fr}nav{display:none}.coin3d{width:200px;height:200px}}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero h1{font-size:44px}.grid3,.grid2{grid-template-columns:1fr}nav{display:none}.coin3d{width:200px;height:200px}.live{grid-template-columns:1fr 1fr}}
 </style></head><body>
 <div id="google_translate_element"></div>
 <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
@@ -71,16 +71,13 @@ footer{text-align:center;padding:22px;font-size:12px;opacity:.85;line-height:1.6
 <p style="color:#ffd700;font-weight:900;letter-spacing:2px">❄ НЕ Е СЪЗДАДЕН В ОФИС. СЪЗДАДЕН Е В СТУД.</p>
 <h1>HELL<span>COIN</span></h1>
 <h2>Нов поглед към дигиталните финанси.</h2>
-<p> Нов поглед към дигиталните финанси.
-Hellcoin е криптопроект, насочен към развитието на децентрализираните технологии и създаването на модерна дигитална финансова екосистема.
-В основата на проекта стоят прозрачността, сигурността, технологичните иновации и дългосрочната визия.
-Нашата цел е да изградим проект с ясна идентичност, устойчиво развитие и реална стойност.! Проектът е изграден върху идеята, че бъдещето на финансите принадлежи на хората, които го създават. Затова Hellcoin поставя общността в центъра на своето развитие. Всеки притежател е част от нещо по-голямо — от движение, което вярва в децентрализацията не като мода, а като принцип.  </p>
+<p>Hellcoin е криптопроект, насочен към развитието на децентрализираните технологии и създаването на модерна дигитална финансова екосистема.<br><br>В основата на проекта стоят прозрачността, сигурността, технологичните иновации и дългосрочната визия.<br><br>Нашата цел е да изградим проект с ясна идентичност, устойчиво развитие и реална стойност. Проектът е изграден върху идеята, че бъдещето на финансите принадлежи на хората, които го създават. Затова Hellcoin поставя общността в центъра на своето развитие. Всеки притежател е част от нещо по-голямо — от движение, което вярва в децентрализацията не като мода, а като принцип.</p>
 <div class="live"><div>Цена <br><b>$0.12</b></div><div>24ч <br><b class="up">+0.7%</b></div><div>Market Cap <br><b>$1,000,000*</b></div><div>Volume 24ч <br><b>$0.12</b></div></div>
 <p style="font-size:11px;opacity:.7">* Реални стойности след листинг на борса!</p>
 <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap"><button class="btn btn-gold" onclick="document.getElementById('buy').scrollIntoView()">Купи HELLCOIN →</button><button class="btn btn-ghost" onclick="document.getElementById('token').scrollIntoView()">Виж Whitepaper</button></div>
 </div><div><div class="coin3d"><div><b>H</b><small>HELLCOIN</small><div style="font-size:12px;color:#4a2a00">1,000,000,000 HELL</div></div></div><p style="text-align:center;margin-top:10px;color:#aee8ff">Златна монета • Ледена защита • 100% за хората</p></div></section>
 <div class="grid3"><div class="mini"><h3>💰 Общо предлагане</h3><p style="font-size:20px;font-weight:900">1,000,000,000 HELL</p></div><div class="mini"><h3>👥 Притежатели</h3><p style="font-size:20px;font-weight:900" id="holders">1</p><p>Расте с всеки нов акаунт</p></div><div class="mini"><h3>⚡ Транзакции</h3><p style="font-size:20px;font-weight:900" id="txs">1</p><p>Блокове + покупки</p></div></div>
-<section id="about"><h2 class="sec">За <span>HELLCOIN</span></h2><div class="card"><p><b>Нов поглед към дигиталните финанси.</b><br><br>.. <br><b>В основата на проекта стоят прозрачността, сигурността, технологичните иновации и дългосрочната визия.<br><br>Нашата цел е да изградим проект с ясна идентичност, устойчиво развитие и реална стойност. Проект с амбиция да изгради разпознаваема идентичност в света на дигиталните активи.<br><br><b>QI 1 000 000 — цел: 1 000 000 проверени блока. Не обещания. Блок по блок.</b></p></div>
+<section id="about"><h2 class="sec">За <span>HELLCOIN</span></h2><div class="card"><p><b>Нов поглед към дигиталните финанси.</b><br><br>Hellcoin е криптопроект, насочен към развитието на децентрализираните технологии и създаването на модерна дигитална финансова екосистема.<br><br>В основата на проекта стоят прозрачността, сигурността, технологичните иновации и дългосрочната визия.<br><br>Нашата цел е да изградим проект с ясна идентичност, устойчиво развитие и реална стойност. Проект с амбиция да изгради разпознаваема идентичност в света на дигиталните активи.<br><br><b>QI 1 000 000 — цел: 1 000 000 проверени блока. Не обещания. Блок по блок.</b></p></div>
 <div class="grid3"><div class="mini"><h3>🌍 Децентрализация</h3><p>Никой не контролира HELLCOIN. Нито банка, нито фонд, нито един човек. Мрежата е от хората.</p></div><div class="mini"><h3>🔒 Сигурност</h3><p>SHA-256, публични блокове, отворен код. Всеки може да провери всеки блок.</p></div><div class="mini"><h3>⚡ Скорост</h3><p>Бързи транзакции, ниски такси, копаене от телефон — без скъпа техника.</p></div></div></section>
 <section id="token"><h2 class="sec">Токеномика <span>HELL</span></h2><div class="grid2">
 <div class="card"><h3>Разпределение</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
@@ -159,7 +156,6 @@ window.register = async function(){
     showProfile();
     msg('Готово! Добре дошъл, '+n+'! 🎉');
   }catch(err){
-    console.log(err);
     if(err.code==='auth/email-already-in-use') msg('Този имейл вече съществува! Натисни Вход!');
     else if(err.code==='auth/invalid-email') msg('Невалиден имейл!');
     else if(err.code==='auth/weak-password') msg('Паролата е твърде слаба! Мин. 6 символа!');
@@ -180,7 +176,6 @@ window.login = async function(){
     showProfile();
     msg('Добре дошъл обратно, '+data.name+'! 🎉');
   }catch(err){
-    console.log(err);
     if(err.code==='auth/invalid-credential' || err.code==='auth/wrong-password' || err.code==='auth/user-not-found') msg('Грешен имейл или парола!');
     else if(err.code==='auth/too-many-requests') msg('Твърде много опити! Изчакай 1 мин и пробвай пак!');
     else if(err.code==='auth/network-request-failed') msg('Няма интернет!');
@@ -208,7 +203,7 @@ onAuthStateChanged(auth, async (user)=>{
       currentUser={uid:user.uid,email:user.email,name:data.name,address:data.address,balance:data.balance||0,blocks:data.blocks||0};
       showProfile();
       msg('Добре дошъл обратно, '+data.name+'!');
-    }catch(e){ console.log(e); }
+    }catch(e){}
   }
 });
 </script>
