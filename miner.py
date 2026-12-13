@@ -1,55 +1,45 @@
-import hashlib
 import time
-import json
+import requests
+import threading
 import os
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from datetime import datetime, timezone
 
-GENESIS_HASH = "0000ca66ffe2d8fe7fe91a3f7c90cad0ed65d095902e2e9da11a7b6a2db61f"
-MERKLE = "fee43ccd485370657c698db07ca0b31537b87299369711a1fd0caebc71fe02"
-CHAIN_FILE = "hellcoin_chain.json"
+FIREBASE_URL = "https://hellcoin-a5db7-default-rtdb.firebaseio.com/live/miner.json"
 
-def sha256(s):
-    return hashlib.sha256(s.encode()).hexdigest()
+class Handler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.send_header("Content-type", "text/plain")
+        self.end_headers()
+        self.wfile.write(b"HELLCOIN MINER RUNNING")
+    def log_message(self, format, *args):
+        return
 
-def load_chain():
-    if os.path.exists(CHAIN_FILE):
-        with open(CHAIN_FILE) as f:
-            return json.load(f)
-    return [{"height": 0, "hash": GENESIS_HASH, "merkle": MERKLE}]
+def run_server():
+    port = int(os.environ.get("PORT", 10000))
+    HTTPServer(("0.0.0.0", port), Handler).serve_forever()
 
-def save_chain(chain):
-    with open(CHAIN_FILE, "w") as f:
-        json.dump(chain, f)
+threading.Thread(target=run_server, daemon=True).start()
 
-def mine_block(prev_hash, height):
-    nonce = 0
-    while True:
-        data = f"{prev_hash}{height}{nonce}"
-        h = sha256(data)
-        if h.startswith("0000"):
-            return h, nonce
-        nonce += 1
+block = 2058
+balance = 2058.0
 
-print("HELLCOIN MINER STARTED")
-print("Mining non-stop... Press Ctrl+C to stop")
-print("")
-
-chain = load_chain()
-print(f"Loaded chain: {len(chain)} blocks")
-print(f"Balance so far: {(len(chain)-1)*50} HLC")
-print("")
+print("HELLCOIN MINER STARTED - LIVE TO SITE")
 
 while True:
-    height = len(chain)
-    prev_hash = chain[-1]["hash"]
-    print(f"Mining block {height}...")
-    h, nonce = mine_block(prev_hash, height)
-    chain.append({"height": height, "hash": h, "nonce": nonce})
-    save_chain(chain)
-    balance = (len(chain)-1)*50
-    print(f"Block {height} mined!")
-    print(f"Hash: {h}")
-    print(f"Nonce: {nonce}")
-    print(f"Balance: {balance} HLC")
-    print(f"Chain length: {len(chain)}")
-    print("---")
-    time.sleep(1)
+    print(f"Mining block {block}... Balance: {balance} HELL")
+    payload = {
+        "block": block,
+        "balance": round(balance, 2),
+        "status": "mining",
+        "updatedAt": datetime.now(timezone.utc).isoformat()
+    }
+    try:
+        r = requests.put(FIREBASE_URL, json=payload, timeout=10)
+        print(f"SENT TO SITE: Block {block} - Status {r.status_code}")
+    except Exception as e:
+        print(f"ERROR: {e}")
+    block += 1
+    balance += 1.0
+    time.sleep(600)
