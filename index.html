@@ -141,7 +141,7 @@ footer{text-align:center;padding:22px;padding-bottom:70px;font-size:12px;opacity
 <p style="font-size:13px;margin-top:8px">BTC Цена сега: <b class="orange" id="btcPrice2">—</b> • 1 BTC = <b class="gold" id="btcToHell">—</b> HELL (при $0.12) • Последно обновяване: <span id="btcLastUpdate">—</span></p>
 </div></section>
 <section id="roadmap"><h2 class="sec">Пътна карта <span>Roadmap</span></h2><div class="grid3"><div class="mini"><h3>ФАЗА 1 ✅</h3><p>Стартиране, сайт, общност. Тук сме сега!</p></div><div class="mini"><h3>ФАЗА 2 🚀</h3><p>Листинг в борси, 10 000 притежатели</p></div><div class="mini"><h3>ФАЗА 3 📱</h3><p>Приложение, NFT, Staking</p></div><div class="mini"><h3>ФАЗА 4 🌍</h3><p>Глобално разширение</p></div></div></section>
-<section id="news"><h2 class="sec">Най-важни Крипто Новини <span>• на живо</span></h2><p style="font-size:13px;opacity:.8">Най-важното за BTC, ETH, SOL и пазара • Обновява се автоматично на всеки 5 минути.</p><button class="btn btn-ghost" onclick="loadNews()">🔄 Обнови новините сега</button><div class="grid3" id="newsBox" style="margin-top:12px"></div></section>
+<section id="news"><h2 class="sec">Най-важни Крипто Новини <span>• на живо</span> <span class="pulse"></span></h2><p style="font-size:13px;opacity:.8">Новини от днес • <span id="newsUpdated" style="color:#00ff88;font-weight:900">Зарежда...</span> • <span id="newsAgo" style="opacity:.8"></span></p><button class="btn btn-ghost" onclick="loadNews()">🔄 Обнови новините сега</button><div class="grid3" id="newsBox" style="margin-top:12px"></div></section>
 <div class="card" id="auth"><h2 class="sec" style="margin:0">Регистрация / Вход</h2>
 <div id="regBox"><input id="rName" placeholder="Име"><input id="rEmail" placeholder="Имейл"><input id="rPass" type="password" placeholder="Парола (мин. 6 символа)"><input id="rPass2" type="password" placeholder="Потвърди парола"><button class="btn btn-gold" style="width:100%" onclick="register()">Създай акаунт →</button><p style="font-size:13px;margin-top:8px">Имаш акаунт? <a href="javascript:showLogin()">Вход →</a></p></div>
 <div id="loginBox" class="hidden"><input id="lEmail" placeholder="Имейл"><input id="lPass" type="password" placeholder="Парола"><button class="btn btn-gold" style="width:100%" onclick="login()">Вход →</button><p style="font-size:13px;margin-top:8px">Нямаш? <a href="javascript:showReg()">Регистрация →</a></p><p style="font-size:12px;margin-top:6px"><a href="javascript:resetPass()">Забравих паролата →</a></p></div>
@@ -162,6 +162,7 @@ let currentUser=null, mining=false, tries=0;
 const PRICE=0.12;
 const MINER_CLOSED=true;
 let btcDays='1', btcPrices=[];
+let _newsItems=[], _lastNewsCheck=new Date();
 function fmt(n){return n>=1e12?(n/1e12).toFixed(2)+' T$':n>=1e9?(n/1e9).toFixed(2)+' B$':n>=1e6?(n/1e6).toFixed(2)+' M$':n.toLocaleString();}
 function calc(){let p=parseFloat(document.getElementById('pay').value||0);let c=document.getElementById('cur').value;let rate=c==='USD'?1:c==='EUR'?1.08:0.55;let hell=(p*rate)/PRICE;document.getElementById('get').value=hell.toLocaleString()+' HELL';document.getElementById('calcTxt').innerText=p+' '+c+' = '+hell.toLocaleString()+' HELL при цена $'+PRICE;}
 async function loadBtc(manual){
@@ -209,34 +210,45 @@ function drawBtcChart(){
 }
 function setBtcRange(el,days){ document.querySelectorAll('.tab-btc').forEach(t=>t.classList.remove('on')); el.classList.add('on'); btcDays=days; loadBtcChart(); }
 function setLang(v){localStorage.setItem('hell_lang',v);var combo=document.querySelector('.goog-te-combo');if(combo){combo.value=v;combo.dispatchEvent(new Event('change'));return;}document.cookie='googtrans=/bg/'+v+';path=/;';if(v==='bg'){document.cookie='googtrans=;expires=Thu, 01 Jan 1970 00:00:00 UTC;path=/;';}location.reload();}
+function timeAgo(d){let s=Math.max(0,Math.floor((new Date()-d)/1000)); if(s<60) return 'преди '+s+' сек'; if(s<3600) return 'преди '+Math.floor(s/60)+' мин'; if(s<86400) return 'преди '+Math.floor(s/3600)+' часа'; return 'преди '+Math.floor(s/86400)+' дни';}
+function renderNews(){
+  let box=document.getElementById('newsBox'); if(!box) return;
+  if(!_newsItems.length){ box.innerHTML='<p>Няма новини за днес още — проверяваме пак след 60 сек...</p>'; return; }
+  box.innerHTML=_newsItems.slice(0,6).map(i=>{
+    let d=new Date(i.pubDate);
+    return '<div class="news-card"><img src="'+(i.thumbnail||i.enclosure?.link||'https://images.unsplash.com/photo-1518546305927-5a555bb7020d?w=600')+'"><div><b>'+i.title+'</b><p>🕒 '+timeAgo(d)+' • '+d.toLocaleTimeString('bg-BG',{hour:'2-digit',minute:'2-digit'})+' • '+i._src+'</p><a href="'+i.link+'" target="_blank">Прочети повече →</a></div></div>';
+  }).join('');
+}
+function refreshNewsAgo(){
+  let el=document.getElementById('newsUpdated'); let ago=document.getElementById('newsAgo');
+  if(el) el.innerText='Обновено в: '+_lastNewsCheck.toLocaleTimeString('bg-BG',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  if(ago) ago.innerText='• проверка преди '+timeAgo(_lastNewsCheck);
+  renderNews();
+}
 async function loadNews(){
-  let box=document.getElementById('newsBox'); if(!box) return; box.innerHTML='<p>Зарежда най-важните новини...</p>';
+  let box=document.getElementById('newsBox'); if(!box) return; box.innerHTML='<p>Зарежда новините от днес...</p>';
   let feeds=['https://www.coindesk.com/arc/outboundfeeds/rss/','https://cointelegraph.com/rss','https://decrypt.co/feed'];
   let all=[];
   for(let f of feeds){
     try{
-      let r=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(f));
+      let r=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(f)+'&cb='+Date.now());
       let j=await r.json();
-      if(j.items) all=all.concat(j.items.map(i=>({...i, _src: j.feed? j.feed.title : 'Crypto'})));
+      if(j.items) all=all.concat(j.items.map(i=>({...i,_src:j.feed?j.feed.title:'Crypto'})));
     }catch(e){}
   }
-  let key=['bitcoin','btc','ethereum','eth','etf','fed','rate','regulation','sec','hack','exchange','solana','binance'];
-  all.sort((a,b)=>{
-    let sa=key.filter(k=>(a.title||'').toLowerCase().includes(k)).length;
-    let sb=key.filter(k=>(b.title||'').toLowerCase().includes(k)).length;
-    if(sb!==sa) return sb-sa;
-    return new Date(b.pubDate)-new Date(a.pubDate);
-  });
-  let top=all.slice(0,6);
-  if(!top.length){
-    box.innerHTML=[
-      {t:'Bitcoin остава най-важната валута — пазарът следи ETF и лихвите',d:'HELLCOIN • днес',img:'https://images.unsplash.com/photo-1518546305927-5a555bb7020d?w=600',u:'https://www.coindesk.com/'},
-      {t:'Ethereum — ъпгрейди и такси: какво трябва да знаеш',d:'HELLCOIN • днес',img:'https://images.unsplash.com/photo-1621761191319-c6fb62004040?w=600',u:'https://cointelegraph.com/'},
-      {t:'Регулации в САЩ и Европа — какво означава за крипто',d:'HELLCOIN • днес',img:'https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=600',u:'https://decrypt.co/'}
-    ].map(n=>'<div class="news-card"><img src="'+n.img+'"><div><b>'+n.t+'</b><p>'+n.d+'</p><a href="'+n.u+'" target="_blank">Прочети повече →</a></div></div>').join('');
-    return;
-  }
-  box.innerHTML=top.map(i=>'<div class="news-card"><img src="'+(i.thumbnail||i.enclosure?.link||'https://images.unsplash.com/photo-1518546305927-5a555bb7020d?w=600')+'"><div><b>'+i.title+'</b><p>'+new Date(i.pubDate).toLocaleDateString('bg-BG')+' • '+i._src+'</p><a href="'+i.link+'" target="_blank">Прочети повече →</a></div></div>').join('');
+  // САМО от последния делничен ден - днес, ако е делничен, ако е уикенд - от петък
+  let now=new Date(); let day=now.getDay(); // 0=нед, 6=съб
+  let start=new Date(now); start.setHours(0,0,0,0);
+  if(day===0) start.setDate(start.getDate()-2);
+  if(day===6) start.setDate(start.getDate()-1);
+  let todayOnly=all.filter(i=>new Date(i.pubDate)>=start);
+  // Ако няма нищо от днес още - вземи последните 6 изобщо, да не стои празно
+  let use=todayOnly.length?todayOnly:all;
+  // СОРТИРАНЕ САМО ПО ДАТА - най-новата отгоре, никакви стари "важни" отгоре
+  use.sort((a,b)=>new Date(b.pubDate)-new Date(a.pubDate));
+  _newsItems=use;
+  _lastNewsCheck=new Date();
+  refreshNewsAgo();
 }
 function showLogin(){document.getElementById('regBox').classList.add('hidden');document.getElementById('loginBox').classList.remove('hidden');}
 function showReg(){document.getElementById('loginBox').classList.add('hidden');document.getElementById('regBox').classList.remove('hidden');}
@@ -286,7 +298,8 @@ function refreshLiveTime(){
   let hn=document.getElementById('hero-next'); if(hn){ let left=210-sec; if(left<=0) hn.innerText='всеки момент...'; else { let m=Math.floor(left/60); let ss=left%60; hn.innerText=(m>0? m+' мин ':'')+ss+' сек'; } }
 }
 setInterval(refreshLiveTime, 1000);
-window.onload=()=>{calc();loadNews();loadBtc();updateLiveMiner();setInterval(loadNews,300000);setInterval(loadBtc,30000);setInterval(updateLiveMiner,5000);};
+setInterval(refreshNewsAgo, 1000);
+window.onload=()=>{calc();loadNews();loadBtc();updateLiveMiner();setInterval(loadNews,60000);setInterval(loadBtc,30000);setInterval(updateLiveMiner,5000);};
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
