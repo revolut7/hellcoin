@@ -11,6 +11,7 @@ header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-betwe
 .logo small{display:block;font-size:9px;letter-spacing:2px;color:#8fd8ff;font-weight:700}
 nav{display:flex;gap:12px;flex-wrap:wrap}nav a{color:#fff;font-size:13px;font-weight:700}
 .price-pill{background:#0a2a4a;border:1px solid #ffd700;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:800}
+.price-pill.btc{border-color:#ff8c00;background:#1a1200}
 .btn{border:none;padding:10px 16px;border-radius:10px;font-weight:900}.btn-gold{background:#ffd700;color:#000}.btn-ghost{background:transparent;color:#fff;border:1px solid #4aa3ff}
 select{padding:8px;border-radius:8px;background:#0a2a4a;color:#fff;border:1px solid #2a5a8a}
 .wrap{max-width:1100px;margin:0 auto;padding:16px;position:relative;z-index:2}
@@ -18,26 +19,29 @@ select{padding:8px;border-radius:8px;background:#0a2a4a;color:#fff;border:1px so
 .hero h1{font-size:64px;line-height:.95}.hero h1 span{color:#ffd700;text-shadow:0 0 30px #ffb400}
 .hero h2{font-size:22px;color:#aee8ff;margin:10px 0}.hero p{opacity:.95;line-height:1.7;font-size:16px}
 .hero .slogan{color:#ffd700;font-weight:900;letter-spacing:1px;font-size:15px;line-height:1.5;margin:12px 0;padding:10px 12px;background:rgba(255,215,0,.08);border-left:3px solid #ffd700;border-radius:8px}
-.live{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.live div{background:#0a1e3a;border:1px solid #1e3a5f;border-radius:12px;padding:10px 14px}.live b{font-size:18px}.up{color:#00ff88}
+.live{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.live div{background:#0a1e3a;border:1px solid #1e3a5f;border-radius:12px;padding:10px 14px}.live b{font-size:18px}.up{color:#00ff88}.down{color:#ff4444}
 .coin3d{width:260px;height:260px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff8c0,#ffb400 45%,#7a4d00 80%,#2a1a00);display:grid;place-items:center;text-align:center;animation:spin 6s linear infinite;box-shadow:0 0 60px #ffb400, inset 0 0 30px rgba(255,255,255,.5);border:6px solid #fff3a0}
 @keyframes spin{0%{transform:rotateY(0)}100%{transform:rotateY(360deg)}}.coin3d b{font-size:58px;color:#000}.coin3d small{display:block;font-size:11px;letter-spacing:3px;color:#4a2a00}
 .card{background:linear-gradient(180deg,#0e2440,#0a1a33);border:1px solid #1e3a5f;border-radius:16px;padding:18px;padding-bottom:28px;margin:14px 0;overflow:hidden}
 .card p{white-space:normal!important;word-break:break-word!important;line-height:1.7!important}
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .mini{background:#081a33;border:1px solid #1e3a5f;border-radius:12px;padding:14px;text-align:center;overflow:hidden}.mini p{font-size:13px;opacity:.85;line-height:1.5;white-space:normal!important;word-break:break-word!important}
 h2.sec{font-size:26px;margin:22px 0 6px}h2.sec span{color:#ffd700}
 input{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #2a5a8a;background:#061a33;color:#fff}
 canvas{width:100%;height:220px;background:#041020;border-radius:12px}
 .tab{padding:8px 12px;border-radius:20px;border:1px solid #2a5a8a;background:#0a2a4a;color:#fff;font-weight:700}.tab.on{background:#ffd700;color:#000}
+.tab-btc{padding:8px 12px;border-radius:20px;border:1px solid #ff8c00;background:#1a1200;color:#fff;font-weight:700}.tab-btc.on{background:#ff8c00;color:#000}
 .news-card{background:#081a33;border:1px solid #1e3a5f;border-radius:12px;overflow:hidden}.news-card img{width:100%;height:140px;object-fit:cover}.news-card div{padding:12px}.news-card p{font-size:13px;opacity:.85;line-height:1.5}
 .faq{border:1px solid #1e3a5f;border-radius:10px;margin:8px 0;overflow:hidden}.faq b{display:block;padding:12px;background:#0a2a4a;cursor:pointer}.faq p{display:none;padding:12px;font-size:14px;line-height:1.6;opacity:.9}.faq.open p{display:block}
 .social{display:flex;gap:10px;flex-wrap:wrap}.social a{background:#0a2a4a;border:1px solid #2a5a8a;padding:10px 14px;border-radius:20px;font-weight:800}
 footer{text-align:center;padding:22px;padding-bottom:70px;font-size:12px;opacity:.85;line-height:1.6}
-.hidden{display:none}.row{display:flex;justify-content:space-between;margin:6px 0}.gold{color:#ffd700;font-weight:900}
+.hidden{display:none}.row{display:flex;justify-content:space-between;margin:6px 0}.gold{color:#ffd700;font-weight:900}.orange{color:#ff8c00;font-weight:900}
+.pulse{width:8px;height:8px;border-radius:50%;background:#00ff88;display:inline-block;animation:pulse 1.5s infinite}@keyframes pulse{0%{opacity:1}50%{opacity:.3}100%{opacity:1}}
 #google_translate_element{position:fixed;bottom:12px;right:12px;z-index:9999;background:#0a2a4a;border:1px solid #ffd700;padding:6px 8px;border-radius:12px}
 .locked{position:relative;overflow:hidden}
 .locked::after{content:"ВРЕМЕННО ЗАТВОРЕНА";position:absolute;top:14px;right:-38px;background:#ff4444;color:#fff;font-weight:900;font-size:12px;padding:6px 40px;transform:rotate(35deg);z-index:5}
-@media(max-width:760px){.hero{grid-template-columns:1fr}.hero h1{font-size:44px}.grid3,.grid2{grid-template-columns:1fr}nav{display:none}.coin3d{width:200px;height:200px}.live{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero h1{font-size:44px}.grid3,.grid2{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}nav{display:none}.coin3d{width:200px;height:200px}.live{grid-template-columns:1fr 1fr}}
 </style></head><body>
 <div id="google_translate_element"></div>
 <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
@@ -45,9 +49,10 @@ footer{text-align:center;padding:22px;padding-bottom:70px;font-size:12px;opacity
 <div class="snow"></div>
 <header>
 <div class="logo"><div class="coin-mini">H</div>HELLCOIN<small>ARCTIC COLD • HELL</small></div>
-<nav><a href="#home">Начало</a><a href="#about">За нас</a><a href="#token">Токеномика</a><a href="#roadmap">Пътна карта</a><a href="#news">Новини</a><a href="#faq">FAQ</a><a href="#contact">Контакт</a></nav>
+<nav><a href="#home">Начало</a><a href="#about">За нас</a><a href="#token">Токеномика</a><a href="#btc">Bitcoin</a><a href="#roadmap">Пътна карта</a><a href="#news">Новини</a><a href="#faq">FAQ</a><a href="#contact">Контакт</a></nav>
 <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
 <span class="price-pill">HELL <b>$0.12</b> <span class="up">+0.7%</span></span>
+<span class="price-pill btc">₿ BTC <b id="btcTopPrice">Зарежда...</b> <span id="btcTopChange" class="up"></span> <span class="pulse"></span></span>
 <select id="lang" onchange="setLang(this.value)"><option value="bg">🇧🇬 Български</option><option value="en">🇺🇸 English</option><option value="de">🇩🇪 Deutsch</option><option value="tr">🇹🇷 Türkçe</option><option value="ru">🇷🇺 Русский</option></select>
 <div id="topProfile" style="position:relative;display:flex;align-items:center;gap:8px">
   <div id="topGuest" style="display:flex;gap:8px">
@@ -75,9 +80,9 @@ footer{text-align:center;padding:22px;padding-bottom:70px;font-size:12px;opacity
 <p class="slogan">❄ НЕ Е СЪЗДАДЕН В ОФИС.<br>СЪЗДАДЕН Е В СТУД.</p>
 <h2>HELLCOIN е децентрализирана крипто валута, създадена за хора, които разбират, че стойността не се създава от институциите, а от мрежата, която я поддържа.</h2>
 <p>Можеш да я копаеш — с твоя компютър, с твоя труд, с твоята машина. Всеки изкопан HELLCOIN е доказателство, че си част от мрежата, а не просто наблюдател.<br><br>Можеш да я съхраняваш — сигурно, в твоя собствен портфейл. Това е валута, която не принадлежи на компания. Тя принадлежи на мрежата от хора, които я копаят, съхраняват и използват всеки ден!</p>
-<div class="live"><div>Цена <br><b>$0.12</b></div><div>24ч <br><b class="up">+0.7%</b></div><div>Market Cap <br><b>$1,000,000*</b></div><div>Volume 24ч <br><b>$0.12</b></div></div>
-<p style="font-size:11px;opacity:.7">* Реални стойности след листинг на борса!</p>
-<div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap"><button class="btn btn-gold" onclick="document.getElementById('buy').scrollIntoView()">Купи HELLCOIN →</button><button class="btn btn-ghost" onclick="document.getElementById('token').scrollIntoView()">Виж Whitepaper</button></div>
+<div class="live"><div>Цена HELL<br><b>$0.12</b></div><div>24ч HELL<br><b class="up">+0.7%</b></div><div>₿ Bitcoin <span class="pulse"></span><br><b id="btcHeroPrice">Зарежда...</b></div><div>BTC 24ч<br><b id="btcHeroChange">—</b></div></div>
+<p style="font-size:11px;opacity:.7">* HELL: Реални стойности след листинг на борса! • BTC: Реална цена на живо от 【entity-CoinGecko¦canonical_name=CoinGecko】</p>
+<div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap"><button class="btn btn-gold" onclick="document.getElementById('buy').scrollIntoView()">Купи HELLCOIN →</button><button class="btn btn-ghost" onclick="document.getElementById('btc').scrollIntoView()">Виж Bitcoin на живо →</button></div>
 </div><div><div class="coin3d"><div><b>H</b><small>HELLCOIN</small><div style="font-size:12px;color:#4a2a00">1,000,000,000 HELL</div></div></div><p style="text-align:center;margin-top:10px;color:#aee8ff">Златна монета • Ледена защита • 100% за хората</p></div></section>
 <div class="grid3"><div class="mini"><h3>💰 Общо предлагане</h3><p style="font-size:20px;font-weight:900">1,000,000,000 HELL</p></div><div class="mini"><h3>👥 Притежатели</h3><p style="font-size:20px;font-weight:900" id="holders">1</p><p>Расте с всеки нов акаунт</p></div><div class="mini"><h3>⚡ Транзакции</h3><p style="font-size:20px;font-weight:900" id="txs">1</p><p>Блокове + покупки</p></div></div>
 <section id="about"><h2 class="sec">За <span>HELLCOIN</span></h2><div class="card"><p><b>Нов поглед към дигиталните финанси.</b><br><br>Hellcoin е криптопроект, насочен към развитието на децентрализираните технологии и създаването на модерна дигитална финансова екосистема.<br><br>В основата на проекта стоят прозрачността, сигурността, технологичните иновации и дългосрочната визия.<br><br>Нашата цел е да изградим проект с ясна идентичност, устойчиво развитие и реална стойност.! Проектът е изграден върху идеята, че бъдещето на финансите принадлежи на хората, които го създават. Затова Hellcoin поставя общността в центъра на своето развитие. Всеки притежател е част от нещо по-голямо — от движение, което вярва в децентрализацията не като мода, а като принцип.<br><br><b>20 000 000 blocks.</b></p></div>
@@ -89,8 +94,31 @@ footer{text-align:center;padding:22px;padding-bottom:70px;font-size:12px;opacity
 <button class="btn btn-ghost" style="width:100%;margin-top:10px" onclick="alert('Whitepaper: HELLCOIN е Proof-of-Work + общност. 1 млрд. монети, 0% такса, отворен код.')">📄 Свали Whitepaper (скоро)</button></div>
 <div class="card" id="buy"><h3>Купи HELLCOIN — Калкулатор</h3><p style="font-size:12px;opacity:.8">Реална покупка след листинг.</p><label>Плащаш</label><input id="pay" type="number" value="100" oninput="calc()"><select id="cur" onchange="calc()"><option value="USD">USD $</option><option value="EUR">EUR €</option><option value="BGN">BGN лв</option></select><label>Получаваш HELL</label><input id="get" readonly><p id="calcTxt" style="font-size:13px;margin-top:8px"></p><button class="btn btn-gold" style="width:100%" onclick="document.getElementById('auth').scrollIntoView()">Регистрирай се и купи →</button></div>
 </div></section>
+
+<!-- BITCOIN НА ЖИВО -->
+<section id="btc"><h2 class="sec">₿ Bitcoin <span>на живо • Реална цена</span> <span class="pulse"></span></h2>
+<div class="card" style="border-color:#ff8c00">
+<div class="grid4" style="margin-bottom:12px">
+<div class="mini"><h3>₿ BTC Цена</h3><p id="btcPrice" style="font-size:22px;font-weight:900;color:#ff8c00">Зарежда...</p><p id="btcUpdated" style="font-size:11px">Обновява се...</p></div>
+<div class="mini"><h3>📈 24ч Промяна</h3><p id="btcChange24" style="font-size:22px;font-weight:900">—</p><p>Последни 24 часа</p></div>
+<div class="mini"><h3>🔺 Най-висока 24ч</h3><p id="btcHigh24" style="font-size:18px;font-weight:900">—</p><p>Най-ниска: <b id="btcLow24">—</b></p></div>
+<div class="mini"><h3>💰 Market Cap</h3><p id="btcCap" style="font-size:18px;font-weight:900">—</p><p>Обем 24ч: <b id="btcVol">—</b></p></div>
+</div>
+<div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;align-items:center">
+<button class="tab-btc on" onclick="setBtcRange(this,'1')">1H</button>
+<button class="tab-btc" onclick="setBtcRange(this,'1')">24H</button>
+<button class="tab-btc" onclick="setBtcRange(this,'7')">7D</button>
+<button class="tab-btc" onclick="setBtcRange(this,'30')">1M</button>
+<button class="tab-btc" onclick="setBtcRange(this,'365')">1Y</button>
+<button class="btn btn-ghost" style="padding:8px 12px;font-size:12px" onclick="loadBtc(true)">🔄 Обнови сега</button>
+<span style="font-size:12px;opacity:.7">Източник: 【entity-CoinGecko¦canonical_name=CoinGecko】 • Авто-обновяване на всеки 30 сек.</span>
+</div>
+<canvas id="btcChart" width="1000" height="260"></canvas>
+<p style="font-size:13px;margin-top:8px">BTC Цена сега: <b class="orange" id="btcPrice2">—</b> • 1 BTC = <b class="gold" id="btcToHell">—</b> HELL (при $0.12) • Последно обновяване: <span id="btcLastUpdate">—</span></p>
+</div></section>
+
 <section id="roadmap"><h2 class="sec">Пътна карта <span>Roadmap</span></h2><div class="grid3"><div class="mini"><h3>ФАЗА 1 ✅</h3><p>Стартиране, сайт, общност. Тук сме сега!</p></div><div class="mini"><h3>ФАЗА 2 🚀</h3><p>Листинг в борси, 10 000 притежатели</p></div><div class="mini"><h3>ФАЗА 3 📱</h3><p>Приложение, NFT, Staking</p></div><div class="mini"><h3>ФАЗА 4 🌍</h3><p>Глобално разширение</p></div></div></section>
-<h2 class="sec">Графика на цената <span>на живо*</span></h2><div class="card"><div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap"><button class="tab on" onclick="setRange(this,'1H')">1H</button><button class="tab" onclick="setRange(this,'24H')">24H</button><button class="tab" onclick="setRange(this,'7D')">7D</button><button class="tab" onclick="setRange(this,'1M')">1M</button><button class="tab" onclick="setRange(this,'1Y')">1Y</button><span style="font-size:12px;opacity:.7;margin-left:8px">* DEMO графика до листинг.</span></div><canvas id="chart" width="1000" height="220"></canvas><p style="font-size:13px;margin-top:8px">Цена сега: <b class="gold">$0.12</b> • Промяна: <b class="up">+0.7%</b></p></div>
+<h2 class="sec">Графика на цената HELL <span>на живо*</span></h2><div class="card"><div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap"><button class="tab on" onclick="setRange(this,'1H')">1H</button><button class="tab" onclick="setRange(this,'24H')">24H</button><button class="tab" onclick="setRange(this,'7D')">7D</button><button class="tab" onclick="setRange(this,'1M')">1M</button><button class="tab" onclick="setRange(this,'1Y')">1Y</button><span style="font-size:12px;opacity:.7;margin-left:8px">* DEMO графика до листинг на HELL.</span></div><canvas id="chart" width="1000" height="220"></canvas><p style="font-size:13px;margin-top:8px">HELL Цена сега: <b class="gold">$0.12</b> • Промяна: <b class="up">+0.7%</b></p></div>
 <section id="news"><h2 class="sec">Крипто Новини <span>от Америка • на живо</span></h2><p style="font-size:13px;opacity:.8">Обновява се автоматично на всеки 10 минути.</p><button class="btn btn-ghost" onclick="loadNews()">🔄 Обнови новините сега</button><div class="grid3" id="newsBox" style="margin-top:12px"></div></section>
 <div class="card" id="auth"><h2 class="sec" style="margin:0">Регистрация / Вход</h2>
 <div id="regBox"><input id="rName" placeholder="Име"><input id="rEmail" placeholder="Имейл"><input id="rPass" type="password" placeholder="Парола (мин. 6 символа)"><input id="rPass2" type="password" placeholder="Потвърди парола"><button class="btn btn-gold" style="width:100%" onclick="register()">Създай акаунт →</button><p style="font-size:13px;margin-top:8px">Имаш акаунт? <a href="javascript:showLogin()">Вход →</a></p></div>
@@ -111,9 +139,63 @@ footer{text-align:center;padding:22px;padding-bottom:70px;font-size:12px;opacity
 let currentUser=null, mining=false, tries=0;
 const PRICE=0.12;
 const MINER_CLOSED=true;
+let btcDays='1', btcPrices=[];
+function fmt(n){return n>=1e12?(n/1e12).toFixed(2)+' T$':n>=1e9?(n/1e9).toFixed(2)+' B$':n>=1e6?(n/1e6).toFixed(2)+' M$':n.toLocaleString();}
 function calc(){let p=parseFloat(document.getElementById('pay').value||0);let c=document.getElementById('cur').value;let rate=c==='USD'?1:c==='EUR'?1.08:0.55;let hell=(p*rate)/PRICE;document.getElementById('get').value=hell.toLocaleString()+' HELL';document.getElementById('calcTxt').innerText=p+' '+c+' = '+hell.toLocaleString()+' HELL при цена $'+PRICE;}
 function setRange(el,r){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));el.classList.add('on');drawChart();}
 function drawChart(){let c=document.getElementById('chart'),ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);ctx.strokeStyle='#ffd700';ctx.lineWidth=3;ctx.beginPath();let y=180;ctx.moveTo(0,y);for(let x=0;x<=1000;x+=20){y=180-Math.sin(x/120)*40-Math.random()*15;ctx.lineTo(x,y);}ctx.stroke();}
+// --- BITCOIN НА ЖИВО - РЕАЛНИ ДАННИ ОТ COINGECKO ---
+async function loadBtc(manual){
+  try{
+    let r=await fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=bitcoin&price_change_percentage=24h');
+    let j=await r.json(); let b=j[0]; if(!b) throw new Error('no btc');
+    let price=b.current_price, chg=b.price_change_percentage_24h||0;
+    let priceTxt='$'+price.toLocaleString('en-US',{maximumFractionDigits:2});
+    let chgTxt=(chg>=0?'+':'')+chg.toFixed(2)+'%';
+    document.getElementById('btcTopPrice').innerText=priceTxt;
+    let tc=document.getElementById('btcTopChange'); tc.innerText=chgTxt; tc.className=chg>=0?'up':'down';
+    document.getElementById('btcHeroPrice').innerText=priceTxt;
+    let hc=document.getElementById('btcHeroChange'); hc.innerText=chgTxt; hc.className=chg>=0?'up':'down';
+    document.getElementById('btcPrice').innerText=priceTxt;
+    document.getElementById('btcPrice2').innerText=priceTxt;
+    let c24=document.getElementById('btcChange24'); c24.innerText=chgTxt; c24.className=chg>=0?'up':'down'; c24.style.fontSize='22px'; c24.style.fontWeight='900';
+    document.getElementById('btcHigh24').innerText='$'+b.high_24h.toLocaleString();
+    document.getElementById('btcLow24').innerText='$'+b.low_24h.toLocaleString();
+    document.getElementById('btcCap').innerText='$'+fmt(b.market_cap);
+    document.getElementById('btcVol').innerText='$'+fmt(b.total_volume);
+    document.getElementById('btcToHell').innerText=Math.round(price/PRICE).toLocaleString();
+    let now=new Date().toLocaleTimeString('bg-BG');
+    document.getElementById('btcUpdated').innerText='Обновено: '+now;
+    document.getElementById('btcLastUpdate').innerText=now;
+  }catch(e){ document.getElementById('btcUpdated').innerText='Грешка при зареждане — опитваме пак след 30 сек.'; }
+  loadBtcChart();
+}
+async function loadBtcChart(){
+  let c=document.getElementById('btcChart'); if(!c) return; let ctx=c.getContext('2d');
+  try{
+    let r=await fetch('https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=usd&days='+btcDays);
+    let j=await r.json(); btcPrices=j.prices.map(p=>p[1]);
+    drawBtcChart();
+  }catch(e){ ctx.fillStyle='#fff'; ctx.font='16px Arial'; ctx.fillText('Не можа да зареди чарта — провери интернет...',20,40); }
+}
+function drawBtcChart(){
+  let c=document.getElementById('btcChart'),ctx=c.getContext('2d'); ctx.clearRect(0,0,c.width,c.height);
+  if(!btcPrices.length) return;
+  let min=Math.min(...btcPrices), max=Math.max(...btcPrices), range=max-min||1;
+  let W=c.width,H=c.height, pad=20;
+  // мрежа
+  ctx.strokeStyle='rgba(255,255,255,.08)'; ctx.lineWidth=1;
+  for(let i=1;i<4;i++){ let y=pad+i*(H-pad*2)/4; ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+  // линия
+  ctx.strokeStyle='#ff8c00'; ctx.lineWidth=3; ctx.beginPath();
+  btcPrices.forEach((p,i)=>{ let x=i/(btcPrices.length-1)*W; let y=H-pad-((p-min)/range)*(H-pad*2); if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y); });
+  ctx.stroke();
+  // последна точка
+  let lastY=H-pad-((btcPrices[btcPrices.length-1]-min)/range)*(H-pad*2);
+  ctx.fillStyle='#ff8c00'; ctx.beginPath(); ctx.arc(W-4,lastY,6,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='#fff'; ctx.font='bold 13px Arial'; ctx.fillText('Max $'+max.toLocaleString(),10,18); ctx.fillText('Min $'+min.toLocaleString(),10,H-6);
+}
+function setBtcRange(el,days){ document.querySelectorAll('.tab-btc').forEach(t=>t.classList.remove('on')); el.classList.add('on'); btcDays=days; loadBtcChart(); }
 function setLang(v){localStorage.setItem('hell_lang',v);var combo=document.querySelector('.goog-te-combo');if(combo){combo.value=v;combo.dispatchEvent(new Event('change'));return;}document.cookie='googtrans=/bg/'+v+';path=/;';if(v==='bg'){document.cookie='googtrans=;expires=Thu, 01 Jan 1970 00:00:00 UTC;path=/;';}location.reload();}
 async function loadNews(){let box=document.getElementById('newsBox');box.innerHTML='<p>Зарежда новини...</p>';let fb=[{t:'Bitcoin отново над $100K — какво следва?',d:'CoinDesk • днес',img:'https://images.unsplash.com/photo-1518546305927-5a555bb7020d?w=600',u:'https://www.coindesk.com/'},{t:'Крипто пазарът расте — HELLCOIN се готви за листинг',d:'HELLCOIN News • днес',img:'https://images.unsplash.com/photo-1621761191319-c6fb62004040?w=600',u:'#'},{t:'САЩ обсъждат нови правила за крипто',d:'CoinTelegraph • днес',img:'https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=600',u:'https://cointelegraph.com/'}];try{let r=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent('https://www.coindesk.com/arc/outboundfeeds/rss/'));let j=await r.json();box.innerHTML=j.items.slice(0,3).map(i=>'<div class="news-card"><img src="'+(i.thumbnail||fb[0].img)+'"><div><b>'+i.title+'</b><p>'+new Date(i.pubDate).toLocaleDateString('bg-BG')+' • CoinDesk</p><a href="'+i.link+'" target="_blank">Прочети повече →</a></div></div>').join('');}catch(e){box.innerHTML=fb.map(n=>'<div class="news-card"><img src="'+n.img+'"><div><b>'+n.t+'</b><p>'+n.d+'</p><a href="'+n.u+'" target="_blank">Прочети повече →</a></div></div>').join('');}}
 function showLogin(){document.getElementById('regBox').classList.add('hidden');document.getElementById('loginBox').classList.remove('hidden');}
@@ -126,7 +208,7 @@ function showProfile(){if(!currentUser) return;document.getElementById('regBox')
 async function sha256(t){let b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('');}
 async function startMining(){alert('🔒 Копачката е ВРЕМЕННО ЗАТВОРЕНА! Ще бъде отворена отново скоро.');document.getElementById('mineStatus').innerText='🔒 Временно затворена...';return;}
 function stopMining(){mining=false;document.getElementById('mineStatus').innerText='🔒 Временно затворена...';}
-window.onload=()=>{calc();drawChart();loadNews();setInterval(loadNews,600000);};
+window.onload=()=>{calc();drawChart();loadNews();loadBtc();setInterval(loadNews,600000);setInterval(loadBtc,30000);};
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
