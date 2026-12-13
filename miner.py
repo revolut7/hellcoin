@@ -1,18 +1,21 @@
 import time
 import requests
-import threading
 import os
+import threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from datetime import datetime, timezone
 
 FIREBASE_URL = "https://hellcoin-a5db7-default-rtdb.firebaseio.com/live/miner.json"
 
+block = 2058
+balance = 2058.0
+
+# --- Това е за Render - отваря порт, за да стане Live ---
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         self.send_response(200)
-        self.send_header("Content-type", "text/plain")
         self.end_headers()
-        self.wfile.write(b"HELLCOIN MINER RUNNING")
+        self.wfile.write(b"HELLCOIN MINER LIVE")
     def log_message(self, format, *args):
         return
 
@@ -21,14 +24,15 @@ def run_server():
     HTTPServer(("0.0.0.0", port), Handler).serve_forever()
 
 threading.Thread(target=run_server, daemon=True).start()
-
-block = 2058
-balance = 2058.0
+# --- Край на Render частта ---
 
 print("HELLCOIN MINER STARTED - LIVE TO SITE")
+print("Mining 1 block every 10 minutes...")
 
 while True:
-    print(f"Mining block {block}... Balance: {balance} HELL")
+    balance += 1.0
+    print(f"Mining block {block}...")
+    print(f"Balance: {balance} HLC")
     payload = {
         "block": block,
         "balance": round(balance, 2),
@@ -39,7 +43,7 @@ while True:
         r = requests.put(FIREBASE_URL, json=payload, timeout=10)
         print(f"SENT TO SITE: Block {block} - Status {r.status_code}")
     except Exception as e:
-        print(f"ERROR: {e}")
+        print(f"ERROR SENDING: {e}")
+    print("----------------------------------")
     block += 1
-    balance += 1.0
     time.sleep(600)
