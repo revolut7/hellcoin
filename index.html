@@ -264,7 +264,15 @@ async function updateLiveMiner(){
     const r = await fetch('https://hellcoin-a5db7-default-rtdb.firebaseio.com/live/miner.json');
     const d = await r.json();
     if(!d || !d.block) return;
-    if(_lastBlockSeen===null){ _lastBlockSeen=d.block; _countdown=210; }
+    let t = d.updatedAt || d.last_update || d.timestamp || d.time;
+    let upd = t ? new Date(t) : new Date();
+    if(isNaN(upd.getTime())) upd = new Date();
+    window._lastMinerTime = upd;
+    if(_lastBlockSeen===null){
+      _lastBlockSeen=d.block;
+      let passed = Math.floor((new Date() - upd)/1000);
+      _countdown = Math.max(0, 210 - passed);
+    }
     else if(d.block!==_lastBlockSeen){ _lastBlockSeen=d.block; _countdown=210; }
     document.getElementById('live-blocks').innerText = Number(d.block).toLocaleString('bg-BG');
     document.getElementById('live-block').innerText = d.block;
@@ -275,10 +283,6 @@ async function updateLiveMiner(){
     let hb=document.getElementById('hero-block'); if(hb) hb.innerText=d.block;
     let hbal=document.getElementById('hero-balance'); if(hbal) hbal.innerText=Number(d.balance||0).toLocaleString('bg-BG');
     let hm=document.getElementById('hero-mined'); if(hm) hm.innerText=Number(d.block).toLocaleString('bg-BG')+' / 20M';
-    let t = d.updatedAt || d.last_update || d.timestamp || d.time;
-    let upd = t ? new Date(t) : new Date();
-    if(isNaN(upd.getTime())) upd = new Date();
-    window._lastMinerTime = upd;
     refreshLiveTime(false);
     let pct = Math.min(100, (d.block/20000000)*100);
     document.getElementById('live-progress').style.width = pct + '%';
