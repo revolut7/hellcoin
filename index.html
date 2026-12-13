@@ -164,7 +164,20 @@ const PRICE=0.12;
 const MINER_CLOSED=true;
 let btcDays='1', btcPrices=[];
 let _newsItems=[], _lastNewsCheck=new Date();
-let _countdown=210, _lastBlockSeen=null;
+let _countdown=210, _lastBlockSeen=null, _blockStartTime=null;
+function getBlockStart(block){
+  try{
+    let key='hell_block_'+block;
+    let saved=localStorage.getItem(key);
+    if(saved){
+      let t=parseInt(saved);
+      if(!isNaN(t) && t>0 && Date.now()-t < 600000) return t;
+    }
+    let now=Date.now();
+    localStorage.setItem(key, String(now));
+    return now;
+  }catch(e){ return Date.now(); }
+}
 function fmt(n){return n>=1e12?(n/1e12).toFixed(2)+' T$':n>=1e9?(n/1e9).toFixed(2)+' B$':n>=1e6?(n/1e6).toFixed(2)+' M$':n.toLocaleString();}
 function calc(){let p=parseFloat(document.getElementById('pay').value||0);let c=document.getElementById('cur').value;let rate=c==='USD'?1:c==='EUR'?1.08:0.55;let hell=(p*rate)/PRICE;document.getElementById('get').value=hell.toLocaleString()+' HELL';document.getElementById('calcTxt').innerText=p+' '+c+' = '+hell.toLocaleString()+' HELL при цена $'+PRICE;}
 async function loadBtc(manual){
@@ -270,10 +283,15 @@ async function updateLiveMiner(){
     window._lastMinerTime = upd;
     if(_lastBlockSeen===null){
       _lastBlockSeen=d.block;
-      let passed = Math.floor((new Date() - upd)/1000);
-      _countdown = Math.max(0, 210 - passed);
+      _blockStartTime=getBlockStart(d.block);
+      let passed=Math.floor((Date.now()-_blockStartTime)/1000);
+      _countdown=Math.max(0, 210-passed);
     }
-    else if(d.block!==_lastBlockSeen){ _lastBlockSeen=d.block; _countdown=210; }
+    else if(d.block!==_lastBlockSeen){
+      _lastBlockSeen=d.block;
+      _blockStartTime=getBlockStart(d.block);
+      _countdown=210;
+    }
     document.getElementById('live-blocks').innerText = Number(d.block).toLocaleString('bg-BG');
     document.getElementById('live-block').innerText = d.block;
     document.getElementById('live-balance').innerText = Number(d.balance||0).toLocaleString('bg-BG');
@@ -301,7 +319,12 @@ function refreshLiveTime(tick=true){
     el.innerText = upd.toLocaleTimeString('bg-BG',{hour:'2-digit',minute:'2-digit',second:'2-digit'}) + ' • ' + upd.toLocaleDateString('bg-BG');
     if(ago) ago.innerText = sec < 5 ? 'току-що • в реално време' : 'преди ' + sec + ' сек • в реално време';
   }
-  if(tick && _countdown>0) _countdown--;
+  if(_blockStartTime){
+    let passed=Math.floor((Date.now()-_blockStartTime)/1000);
+    let calc=Math.max(0, 210-passed);
+    if(calc < _countdown) _countdown=calc;
+  }
+  else if(tick && _countdown>0) _countdown--;
   let hn=document.getElementById('hero-next'); if(hn){ if(_countdown<=0) hn.innerText='всеки момент...'; else { let m=Math.floor(_countdown/60); let ss=_countdown%60; hn.innerText=(m>0? m+' мин ':'')+ss+' сек'; } }
 }
 setInterval(()=>refreshLiveTime(true), 1000);
