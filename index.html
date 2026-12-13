@@ -35,6 +35,13 @@ canvas{width:100%;height:220px;background:#041020;border-radius:12px}
 .faq{border:1px solid #1e3a5f;border-radius:10px;margin:8px 0;overflow:hidden}.faq b{display:block;padding:12px;background:#0a2a4a;cursor:pointer}.faq p{display:none;padding:12px;font-size:14px;line-height:1.6;opacity:.9}.faq.open p{display:block}
 .social{display:flex;gap:10px;flex-wrap:wrap}.social a{background:#0a2a4a;border:1px solid #2a5a8a;padding:10px 14px;border-radius:20px;font-weight:800}
 footer{text-align:center;padding:22px;padding-bottom:70px;font-size:12px;opacity:.85;line-height:1.6}
+.hell-footer{max-width:1100px;margin:0 auto;padding:30px 16px 70px;text-align:center;position:relative;z-index:2}
+.hell-footer .footer-coin{width:56px;height:56px;margin:0 auto 10px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff8c0,#ffb400 45%,#7a4d00);display:grid;place-items:center;font-size:26px;font-weight:900;color:#000;border:3px solid #fff3a0;box-shadow:0 0 22px #ffb400}
+.hell-footer .footer-by{font-size:13px;letter-spacing:3px;color:#aee8ff;text-transform:uppercase;margin-bottom:4px}
+.hell-footer .footer-name{font-size:32px;font-weight:900;letter-spacing:4px;background:linear-gradient(180deg,#fff3a0,#ffd700 50%,#ff8c00);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 24px rgba(255,180,0,.35);line-height:1.1}
+.hell-footer .footer-line{width:120px;height:2px;background:linear-gradient(90deg,transparent,#ffd700,transparent);margin:12px auto}
+.hell-footer .footer-copy{font-size:13px;color:#fff;opacity:.85}
+.hell-footer .footer-disc{font-size:12px;color:#aee8ff;margin-top:8px}
 .hidden{display:none}.row{display:flex;justify-content:space-between;margin:6px 0}.gold{color:#ffd700;font-weight:900}.orange{color:#ff8c00;font-weight:900}
 .pulse{width:8px;height:8px;border-radius:50%;background:#00ff88;display:inline-block;animation:pulse 1.5s infinite}@keyframes pulse{0%{opacity:1}50%{opacity:.3}100%{opacity:1}}
 .blocks-goal{background:linear-gradient(135deg,#0a2a4a 0%,#122f5a 50%,#0a1e3a 100%);border:2px solid #ffd700;border-radius:18px;padding:22px 18px;text-align:center;margin-top:18px;box-shadow:0 0 30px rgba(255,215,0,.25);position:relative;overflow:hidden}
@@ -51,7 +58,7 @@ footer{text-align:center;padding:22px;padding-bottom:70px;font-size:12px;opacity
 .locked::after{content:"ВРЕМЕННО ЗАТВОРЕНА";position:absolute;top:14px;right:-38px;background:#ff4444;color:#fff;font-weight:900;font-size:12px;padding:6px 40px;transform:rotate(35deg);z-index:5}
 .live-box{background:rgba(0,0,0,.35);border:1px solid #00d4ff;border-radius:12px;padding:12px;margin-top:14px;text-align:left;font-size:13px;line-height:1.6}
 .live-box b{color:#ffd700}
-@media(max-width:760px){.hero{grid-template-columns:1fr}.hero h1{font-size:44px}.grid3,.grid2{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}nav{display:none}.coin3d{width:200px;height:200px}.live{grid-template-columns:1fr 1fr}.blocks-goal .big{font-size:36px}}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero h1{font-size:44px}.grid3,.grid2{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}nav{display:none}.coin3d{width:200px;height:200px}.live{grid-template-columns:1fr 1fr}.blocks-goal .big{font-size:36px}.hell-footer .footer-name{font-size:26px;letter-spacing:2px}}
 </style></head><body>
 <div id="google_translate_element"></div>
 <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
@@ -157,7 +164,14 @@ footer{text-align:center;padding:22px;padding-bottom:70px;font-size:12px;opacity
 <div class="faq"><b onclick="this.parentElement.classList.toggle('open')">❓ Безопасно ли е? +</b><p>Кодът е отворен, блоковете са публични. Но крипто инвестициите носят риск — инвестирай само колкото можеш да си позволиш да загубиш.</p></div></section>
 <section id="contact"><h2 class="sec">Общност <span>HELLCOIN</span></h2><div class="social"><a href="#" onclick="return false">📱 Telegram</a><a href="#" onclick="return false">𝕏 X / Twitter</a><a href="#" onclick="return false">💬 Discord</a><a href="#" onclick="return false">📸 Instagram</a><a href="#" onclick="return false">🎵 TikTok</a></div></section>
 </div>
-<footer>By: Christian © 2026 HELLCOIN. Всички права запазени.<br><b>Disclaimer:</b><br>HELLCOIN няма шеф!</footer>
+<footer class="hell-footer">
+<div class="footer-coin">H</div>
+<div class="footer-by">❄ Designed By ❄</div>
+<div class="footer-name">CHRISTIAN</div>
+<div class="footer-line"></div>
+<div class="footer-copy">© 2026 HELLCOIN • Всички права запазени.</div>
+<div class="footer-disc"><b>Disclaimer:</b><br>HELLCOIN няма шеф!</div>
+</footer>
 <script>
 let currentUser=null, mining=false, tries=0;
 const PRICE=0.12;
@@ -166,19 +180,6 @@ const MINER_CLOSED=true;
 let btcDays='1', btcPrices=[];
 let _newsItems=[], _lastNewsCheck=new Date();
 let _countdown=BLOCK_TIME, _lastBlockSeen=null, _blockStartTime=null;
-function getBlockStart(block){
-  try{
-    let key='hell_block_'+block;
-    let saved=localStorage.getItem(key);
-    if(saved){
-      let t=parseInt(saved);
-      if(!isNaN(t) && t>0 && Date.now()-t < 900000) return t;
-    }
-    let now=Date.now();
-    localStorage.setItem(key, String(now));
-    return now;
-  }catch(e){ return Date.now(); }
-}
 function fmt(n){return n>=1e12?(n/1e12).toFixed(2)+' T$':n>=1e9?(n/1e9).toFixed(2)+' B$':n>=1e6?(n/1e6).toFixed(2)+' M$':n.toLocaleString();}
 function calc(){let p=parseFloat(document.getElementById('pay').value||0);let c=document.getElementById('cur').value;let rate=c==='USD'?1:c==='EUR'?1.08:0.55;let hell=(p*rate)/PRICE;document.getElementById('get').value=hell.toLocaleString()+' HELL';document.getElementById('calcTxt').innerText=p+' '+c+' = '+hell.toLocaleString()+' HELL при цена $'+PRICE;}
 async function loadBtc(manual){
@@ -275,23 +276,18 @@ async function startMining(){alert('🔒 Копачката е ВРЕМЕННО 
 function stopMining(){mining=false;document.getElementById('mineStatus').innerText='🔒 Временно затворена...';}
 async function updateLiveMiner(){
   try{
-    const r = await fetch('https://hellcoin-a5db7-default-rtdb.firebaseio.com/live/miner.json');
+    const r = await fetch('https://hellcoin-a5db7-default-rtdb.firebaseio.com/live/miner.json?cb='+Date.now());
     const d = await r.json();
     if(!d || !d.block) return;
     let t = d.updatedAt || d.last_update || d.timestamp || d.time;
     let upd = t ? new Date(t) : new Date();
     if(isNaN(upd.getTime())) upd = new Date();
     window._lastMinerTime = upd;
-    if(_lastBlockSeen===null){
+    _blockStartTime = upd.getTime();
+    if(_lastBlockSeen===null || d.block!==_lastBlockSeen){
       _lastBlockSeen=d.block;
-      _blockStartTime=getBlockStart(d.block);
       let passed=Math.floor((Date.now()-_blockStartTime)/1000);
       _countdown=Math.max(0, BLOCK_TIME-passed);
-    }
-    else if(d.block!==_lastBlockSeen){
-      _lastBlockSeen=d.block;
-      _blockStartTime=getBlockStart(d.block);
-      _countdown=BLOCK_TIME;
     }
     document.getElementById('live-blocks').innerText = Number(d.block).toLocaleString('bg-BG');
     document.getElementById('live-block').innerText = d.block;
@@ -322,15 +318,15 @@ function refreshLiveTime(tick=true){
   }
   if(_blockStartTime){
     let passed=Math.floor((Date.now()-_blockStartTime)/1000);
-    let calc=Math.max(0, BLOCK_TIME-passed);
-    if(calc < _countdown) _countdown=calc;
+    _countdown=Math.max(0, BLOCK_TIME-passed);
+    if(passed > 630){ updateLiveMiner(); }
   }
   else if(tick && _countdown>0) _countdown--;
   let hn=document.getElementById('hero-next'); if(hn){ if(_countdown<=0) hn.innerText='всеки момент...'; else { let m=Math.floor(_countdown/60); let ss=String(_countdown%60).padStart(2,'0'); hn.innerText=(m>0? m+' мин ':'')+ss+' сек'; } }
 }
 setInterval(()=>refreshLiveTime(true), 1000);
 setInterval(refreshNewsAgo, 1000);
-window.onload=()=>{calc();loadNews();loadBtc();updateLiveMiner();setInterval(loadNews,60000);setInterval(loadBtc,30000);setInterval(updateLiveMiner,5000);};
+window.onload=()=>{calc();loadNews();loadBtc();updateLiveMiner();setInterval(loadNews,60000);setInterval(loadBtc,30000);setInterval(updateLiveMiner,3000);};
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
