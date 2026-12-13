@@ -11,7 +11,6 @@ header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-betwe
 .logo small{display:block;font-size:9px;letter-spacing:2px;color:#8fd8ff;font-weight:700}
 nav{display:flex;gap:12px;flex-wrap:wrap}nav a{color:#fff;font-size:13px;font-weight:700}
 .price-pill{background:#0a2a4a;border:1px solid #ffd700;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:800}
-.price-pill.btc{border-color:#ff8c00;background:#1a1200}
 .btn{border:none;padding:10px 16px;border-radius:10px;font-weight:900}.btn-gold{background:#ffd700;color:#000}.btn-ghost{background:transparent;color:#fff;border:1px solid #4aa3ff}
 select{padding:8px;border-radius:8px;background:#0a2a4a;color:#fff;border:1px solid #2a5a8a}
 .wrap{max-width:1100px;margin:0 auto;padding:16px;position:relative;z-index:2}
@@ -60,7 +59,6 @@ footer{text-align:center;padding:22px;padding-bottom:70px;font-size:12px;opacity
 <nav><a href="#home">Начало</a><a href="#about">За нас</a><a href="#token">Токеномика</a><a href="#btc">Bitcoin</a><a href="#roadmap">Пътна карта</a><a href="#news">Новини</a><a href="#faq">FAQ</a><a href="#contact">Контакт</a></nav>
 <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
 <span class="price-pill">HELL <b>$0.12</b> <span class="up">+0.7%</span></span>
-<span class="price-pill btc">₿ BTC <b id="btcTopPrice">Зарежда...</b> <span id="btcTopChange" class="up"></span> <span class="pulse"></span></span>
 <select id="lang" onchange="setLang(this.value)"><option value="bg">🇧🇬 Български</option><option value="en">🇺🇸 English</option><option value="de">🇩🇪 Deutsch</option><option value="tr">🇹🇷 Türkçe</option><option value="ru">🇷🇺 Русский</option></select>
 <div id="topProfile" style="position:relative;display:flex;align-items:center;gap:8px">
   <div id="topGuest" style="display:flex;gap:8px">
@@ -88,13 +86,12 @@ footer{text-align:center;padding:22px;padding-bottom:70px;font-size:12px;opacity
 <p class="slogan">❄ НЕ Е СЪЗДАДЕН В ОФИС.<br>СЪЗДАДЕН Е В СТУД.</p>
 <h2>HELLCOIN е децентрализирана крипто валута, създадена за хора, които разбират, че стойността не се създава от институциите, а от мрежата, която я поддържа.</h2>
 <p>Можеш да я копаеш — с твоя компютър, с твоя труд, с твоята машина. Всеки изкопан HELLCOIN е доказателство, че си част от мрежата, а не просто наблюдател.<br><br>Можеш да я съхраняваш — сигурно, в твоя собствен портфейл. Това е валута, която не принадлежи на компания. Тя принадлежи на мрежата от хора, които я копаят, съхраняват и използват всеки ден!</p>
-<div class="live"><div>Цена HELL<br><b>$0.12</b></div><div>24ч HELL<br><b class="up">+0.7%</b></div><div>₿ Bitcoin <span class="pulse"></span><br><b id="btcHeroPrice">Зарежда...</b></div><div>BTC 24ч<br><b id="btcHeroChange">—</b></div></div>
-<p style="font-size:11px;opacity:.7">* HELL: Реални стойности след листинг на борса! • BTC: Реална цена на живо от CoinGecko</p>
+<div class="live"><div>Цена HELL<br><b>$0.12</b></div><div>24ч HELL<br><b class="up">+0.7%</b></div><div>Market Cap<br><b>$1,000,000*</b></div><div>Volume 24ч<br><b>$0.12</b></div></div>
+<p style="font-size:11px;opacity:.7">* Реални стойности след листинг на борса!</p>
 <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap"><button class="btn btn-gold" onclick="document.getElementById('buy').scrollIntoView()">Купи HELLCOIN →</button><button class="btn btn-ghost" onclick="document.getElementById('btc').scrollIntoView()">Виж Bitcoin на живо →</button></div>
 </div><div><div class="coin3d"><div><b>H</b><small>HELLCOIN</small><div style="font-size:12px;color:#4a2a00">1,000,000,000 HELL</div></div></div><p style="text-align:center;margin-top:10px;color:#aee8ff">Златна монета • Ледена защита • 100% за хората</p></div></section>
 <div class="grid3"><div class="mini"><h3>💰 Общо предлагане</h3><p style="font-size:20px;font-weight:900">1,000,000,000 HELL</p></div><div class="mini"><h3>👥 Притежатели</h3><p style="font-size:20px;font-weight:900" id="holders">1</p><p>Расте с всеки нов акаунт</p></div><div class="mini"><h3>⚡ Транзакции</h3><p style="font-size:20px;font-weight:900" id="txs">1</p><p>Блокове + покупки</p></div></div>
 <section id="about"><h2 class="sec">За <span>HELLCOIN</span></h2><div class="card"><p><b>Нов поглед към дигиталните финанси.</b><br><br>Hellcoin е криптопроект, насочен към развитието на децентрализираните технологии и създаването на модерна дигитална финансова екосистема.<br><br>В основата на проекта стоят прозрачността, сигурността, технологичните иновации и дългосрочната визия.<br><br>Нашата цел е да изградим проект с ясна идентичност, устойчиво развитие и реална стойност.! Проектът е изграден върху идеята, че бъдещето на финансите принадлежи на хората, които го създават. Затова Hellcoin поставя общността в центъра на своето развитие. Всеки притежател е част от нещо по-голямо — от движение, което вярва в децентрализацията не като мода, а като принцип.</p>
-<!-- ДИЗАЙН: 20 000 000 BLOCKS -->
 <div class="blocks-goal">
 <div style="font-size:28px">⛓️</div>
 <div class="big">20 000 000</div>
@@ -113,7 +110,7 @@ footer{text-align:center;padding:22px;padding-bottom:70px;font-size:12px;opacity
 <div class="card" id="buy"><h3>Купи HELLCOIN — Калкулатор</h3><p style="font-size:12px;opacity:.8">Реална покупка след листинг.</p><label>Плащаш</label><input id="pay" type="number" value="100" oninput="calc()"><select id="cur" onchange="calc()"><option value="USD">USD $</option><option value="EUR">EUR €</option><option value="BGN">BGN лв</option></select><label>Получаваш HELL</label><input id="get" readonly><p id="calcTxt" style="font-size:13px;margin-top:8px"></p><button class="btn btn-gold" style="width:100%" onclick="document.getElementById('auth').scrollIntoView()">Регистрирай се и купи →</button></div>
 </div></section>
 
-<!-- BITCOIN НА ЖИВО - ЕДИНСТВЕНАТА ГРАФИКА -->
+<!-- BITCOIN НА ЖИВО - САМО ОТДОЛУ -->
 <section id="btc"><h2 class="sec">₿ Bitcoin <span>на живо • Реална цена</span> <span class="pulse"></span></h2>
 <div class="card" style="border-color:#ff8c00">
 <div class="grid4" style="margin-bottom:12px">
@@ -166,10 +163,6 @@ async function loadBtc(manual){
     let price=b.current_price, chg=b.price_change_percentage_24h||0;
     let priceTxt='$'+price.toLocaleString('en-US',{maximumFractionDigits:2});
     let chgTxt=(chg>=0?'+':'')+chg.toFixed(2)+'%';
-    document.getElementById('btcTopPrice').innerText=priceTxt;
-    let tc=document.getElementById('btcTopChange'); tc.innerText=chgTxt; tc.className=chg>=0?'up':'down';
-    document.getElementById('btcHeroPrice').innerText=priceTxt;
-    let hc=document.getElementById('btcHeroChange'); hc.innerText=chgTxt; hc.className=chg>=0?'up':'down';
     document.getElementById('btcPrice').innerText=priceTxt;
     document.getElementById('btcPrice2').innerText=priceTxt;
     let c24=document.getElementById('btcChange24'); c24.innerText=chgTxt; c24.className=chg>=0?'up':'down'; c24.style.fontSize='22px'; c24.style.fontWeight='900';
