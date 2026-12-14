@@ -455,8 +455,8 @@ window.onload=()=>{refreshPack(); let savedW=localStorage.getItem('hell_miner_wa
 <!-- ===== SUPABASE - ЕДНА БАЗА - ЗАМЕСТВА FIREBASE ===== -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL = "https://ekbkoonwhfwpworjoouq.supabase.co";
-const SUPABASE_KEY = "sb_publishable_qI_cImHhkqxr5DdWDC8U5g_l1iSaXLB";
+const SUPABASE_URL = https://ebkoonswhwlpworjoouq.supabase.co;
+const SUPABASE_KEY = sb_publishable_qI_cImHhkqxr5DdWDC8U5g_l1iSaXLB;
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 async function loadProfile(uid, email){
   let { data } = await supabaseClient.from('profiles').select('*').eq('id', uid).single();
