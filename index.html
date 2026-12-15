@@ -174,8 +174,48 @@ async function loadBtcChart(){ let c=document.getElementById('btcChart'); if(!c)
 function drawBtcChart(){ let c=document.getElementById('btcChart'),ctx=c.getContext('2d'); ctx.clearRect(0,0,c.width,c.height); if(!btcPrices.length) return; let min=Math.min(...btcPrices), max=Math.max(...btcPrices), range=max-min||1; let W=c.width,H=c.height, pad=20; ctx.strokeStyle='#ff8c00'; ctx.lineWidth=3; ctx.beginPath(); btcPrices.forEach((p,i)=>{ let x=i/(btcPrices.length-1)*W; let y=H-pad-((p-min)/range)*(H-pad*2); if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y); }); ctx.stroke(); ctx.fillStyle='#fff'; ctx.font='bold 13px Arial'; ctx.fillText('Max $'+max.toLocaleString(),10,18); ctx.fillText('Min $'+min.toLocaleString(),10,H-6); }
 function setBtcRange(el,days){ document.querySelectorAll('.tab-btc').forEach(t=>t.classList.remove('on')); el.classList.add('on'); btcDays=days; loadBtcChart(); }
 function isTranslatable(el){ if(!el || el.closest('script,style')) return false; if(el.closest('[data-no-translate]')) return false; if(el.tagName==='SCRIPT'||el.tagName==='STYLE'||el.tagName==='SELECT'||el.tagName==='OPTION') return false; return true; }
-function collectTranslatables(){ let out=[]; document.querySelectorAll('body *').forEach(el=>{ if(!isTranslatable(el)) return; if(el.children.length===0 && el.textContent && el.textContent.trim()){ if(!el.dataset.origText) el.dataset.origText=el.textContent; out.push(el); } }); document.querySelectorAll('input[placeholder]').forEach(i=>{ if(!i.dataset.origPh) i.dataset.origPh=i.placeholder; out.push(i); }); return out; }
-function restoreBg(){ document.querySelectorAll('body *').forEach(el=>{ if(el.dataset && el.dataset.origText) el.textContent=el.dataset.origText; }); document.querySelectorAll('input[placeholder]').forEach(i=>{ if(i.dataset && i.dataset.origPh) i.placeholder=i.dataset.origPh; }); document.documentElement.lang='bg'; }
+// ПРЕВОД ПО ТЕКСТОВИ ВЪЗЛИ - затова преди НЕ се превеждаше:
+// Старият код превеждаше само елементи БЕЗ деца (children.length==0).
+// А слоганът има <br>, заглавието има <span>, "3 HELL • 3 блока" има <span> вътре - и ги пропускаше.
+// Сега превеждаме всеки отделен текстов възел, таговете остават, само думите се сменят.
+function _isTextNodeTranslatable(node){
+  if(!node || !node.parentElement) return false;
+  let p=node.parentElement;
+  if(p.closest('script,style,select,option')) return false;
+  if(p.closest('[data-no-translate]')) return false;
+  let tx=node.nodeValue||'';
+  if(!tx.trim() || tx.trim().length<2) return false;
+  if(/^[0-9\s\.\,\%\+\-\:\/\|\=\(\)\[\]]+$/.test(tx)) return false;
+  if(tx.indexOf('@')>=0) return false;
+  if(/^[0-9a-f]{20,}$/i.test(tx.trim())) return false;
+  if(!/[А-Яа-яA-Za-z]/.test(tx)) return false;
+  return true;
+}
+function collectTranslatables(){
+  // За съвместимост - връща елементи с placeholder, истинският превод е по текстови възли
+  let out=[];
+  document.querySelectorAll('input[placeholder]').forEach(i=>{ if(!i.dataset.origPh) i.dataset.origPh=i.placeholder; out.push(i); });
+  return out;
+}
+function _collectTextNodes(){
+  let nodes=[];
+  let walker=document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+  let n;
+  while(n=walker.nextNode()){
+    if(!_isTextNodeTranslatable(n)) continue;
+    if(n._origText===undefined) n._origText=n.nodeValue;
+    // Само български оригинали - ако оригиналът не е на български, го пропускаме (имейли, имена, HELL, хашове)
+    if(!/[А-Яа-я]/.test(n._origText)) continue;
+    nodes.push(n);
+  }
+  return nodes;
+}
+function restoreBg(){
+  let walker=document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+  let n; while(n=walker.nextNode()){ if(n._origText!==undefined) n.nodeValue=n._origText; }
+  document.querySelectorAll('input[placeholder]').forEach(i=>{ if(i.dataset && i.dataset.origPh) i.placeholder=i.dataset.origPh; });
+  document.documentElement.lang='bg';
+}
 let _langRunId=0; let _pendingLang=null;
 async function setLang(lang){
   currentLang=lang; localStorage.setItem('hell_lang',lang);
@@ -184,20 +224,25 @@ async function setLang(lang){
   if(translating){ _pendingLang=lang; return; }
   translating=true; let myRun=++_langRunId;
   try{
-    let els=collectTranslatables();
-    for(let i=0;i<els.length;i+=5){
+    // 1) Текстови възли - всичко, включително слоган с <br>, заглавия със <span>, "3 блока"
+    let nodes=_collectTextNodes();
+    for(let i=0;i<nodes.length;i+=5){
       if(myRun!==_langRunId) return;
-      let chunk=els.slice(i,i+5);
-      let texts=chunk.map(el=>el.dataset.origText?el.dataset.origText.trim():(el.dataset.origPh||'').trim());
-      let toTranslate=[], idxMap=[];
-      texts.forEach((tx,idx)=>{ if(tx&&!/^[0-9\s\.\,\%\+\-\:\/]+$/.test(tx)&&tx.indexOf('@')<0&&tx.length>1){toTranslate.push(tx);idxMap.push(idx);} });
-      if(!toTranslate.length) continue;
+      let chunk=nodes.slice(i,i+5);
+      let texts=chunk.map(n=>n._origText.trim());
       try{
-        let translated=await translateChunk(toTranslate,lang);
+        let translated=await translateChunk(texts,lang);
         if(myRun!==_langRunId) return;
-        idxMap.forEach((origIdx,k)=>{ let el=chunk[origIdx]; let tr=translated[k]; if(!tr) return; if(el.dataset.origText!==undefined) el.textContent=tr; else if(el.dataset.origPh!==undefined) el.placeholder=tr; });
+        chunk.forEach((n,k)=>{ if(translated[k]) n.nodeValue=translated[k]; });
       }catch(e){}
     }
+    // 2) Placeholder-и
+    document.querySelectorAll('input[placeholder]').forEach(async (inp)=>{
+      if(!inp.dataset.origPh) inp.dataset.origPh=inp.placeholder;
+      if(/[А-Яа-я]/.test(inp.dataset.origPh)){
+        try{ let tr=await translateChunk([inp.dataset.origPh],lang); if(tr[0] && myRun===_langRunId) inp.placeholder=tr[0]; }catch(e){}
+      }
+    });
     document.documentElement.lang=lang;
   }finally{
     translating=false;
