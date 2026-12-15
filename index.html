@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="bg">
-<head><style>
+<html lang="bg"><head><style>
 @font-face {
   font-family: "Optimistic";
   font-style: normal;
@@ -21,9 +20,7 @@
 :where(code, pre, kbd, samp) {
   font-family: "Optimistic Mono", ui-monospace, monospace;
 }
-</style>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+</style><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HELLCOIN — Децентрализирана крипто валута</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Inter,Arial,sans-serif}html{scroll-behavior:smooth}
@@ -69,445 +66,66 @@ canvas{width:100%;height:220px;background:#041020;border-radius:12px}
 .progress-txt{display:flex;justify-content:space-between;font-size:12px;color:#aee8ff}
 .live-box{background:rgba(0,0,0,.35);border:1px solid #00d4ff;border-radius:12px;padding:12px;margin-top:14px;text-align:left;font-size:13px;line-height:1.6}.live-box b{color:#ffd700}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.hero h1{font-size:44px}.grid3,.grid2{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}nav{display:none}.coin3d{width:200px;height:200px}.live{grid-template-columns:1fr 1fr}.blocks-goal .big{font-size:36px}}
-</style>
-</head>
-<body>
-<div class="snow">
-</div>
+</style></head><body>
+<div class="snow"></div>
 <header>
-<div class="logo">
-<div class="coin-mini">H</div>HELLCOIN<small>ARCTIC COLD • HELL</small>
-</div>
-<nav>
-<a href="#home">Начало</a>
-<a href="#about">За нас</a>
-<a href="#token">Токеномика</a>
-<a href="#btc">Bitcoin</a>
-<a href="#roadmap">Пътна карта</a>
-<a href="#news">Новини</a>
-<a href="#faq">FAQ</a>
-<a href="#contact">Контакт</a>
-</nav>
+<div class="logo"><div class="coin-mini">H</div>HELLCOIN<small>ARCTIC COLD • HELL</small></div>
+<nav><a href="#home">Начало</a><a href="#about">За нас</a><a href="#token">Токеномика</a><a href="#btc">Bitcoin</a><a href="#roadmap">Пътна карта</a><a href="#news">Новини</a><a href="#faq">FAQ</a><a href="#contact">Контакт</a></nav>
 <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-<span class="price-pill">HELL <b>$0.12</b>
-<span class="up">+0.7%</span>
-</span>
-<select id="langSelect" onchange="setLang(this.value)" style="background:#0a1a2e;color:#fff;border:1px solid #00d4ff;border-radius:20px;padding:7px 10px;font-size:13px;font-weight:700;cursor:pointer">
-<option value="bg">🇧🇬 Български</option>
-<option value="en">🇬🇧 English</option>
-<option value="de">🇩🇪 Deutsch</option>
-<option value="fr">🇫🇷 Français</option>
-<option value="es">🇪🇸 Español</option>
-<option value="it">🇮🇹 Italiano</option>
-<option value="ru">🇷🇺 Русский</option>
-<option value="tr">🇹🇷 Türkçe</option>
-<option value="el">🇬🇷 Ελληνικά</option>
-<option value="ro">🇷🇴 Română</option>
-<option value="sr">🇷🇸 Српски</option>
-<option value="uk">🇺🇦 Українська</option>
-<option value="pl">🇵🇱 Polski</option>
-<option value="pt">🇵🇹 Português</option>
-<option value="nl">🇳🇱 Nederlands</option>
-<option value="ar">🇸🇦 العربية</option>
-<option value="zh">🇨🇳 中文</option>
-<option value="hi">🇮🇳 हिन्दी</option>
-</select>
+<span class="price-pill">HELL <b>$0.12</b> <span class="up">+0.7%</span></span>
+<select id="langSelect" onchange="setLang(this.value)" style="background:#0a1a2e;color:#fff;border:1px solid #00d4ff;border-radius:20px;padding:7px 10px;font-size:13px;font-weight:700;cursor:pointer"><option value="bg">🇧🇬 Български</option><option value="en">🇬🇧 English</option><option value="de">🇩🇪 Deutsch</option><option value="fr">🇫🇷 Français</option><option value="es">🇪🇸 Español</option><option value="it">🇮🇹 Italiano</option><option value="ru">🇷🇺 Русский</option><option value="tr">🇹🇷 Türkçe</option><option value="el">🇬🇷 Ελληνικά</option><option value="ro">🇷🇴 Română</option><option value="sr">🇷🇸 Српски</option><option value="uk">🇺🇦 Українська</option><option value="pl">🇵🇱 Polski</option><option value="pt">🇵🇹 Português</option><option value="nl">🇳🇱 Nederlands</option><option value="ar">🇸🇦 العربية</option><option value="zh">🇨🇳 中文</option><option value="hi">🇮🇳 हिन्दी</option></select>
 <div id="topProfile" style="display:flex;align-items:center;gap:8px">
-<div id="topGuest" style="display:flex;gap:8px">
-<button class="btn btn-ghost" onclick="document.getElementById('auth').scrollIntoView()">Вход</button>
-<button class="btn btn-gold" onclick="document.getElementById('auth').scrollIntoView()">Регистрация</button>
-</div>
-<div id="topUser" class="hidden" style="align-items:center;gap:8px">
-<button onclick="toggleProfileMenu()" style="background:#0a2a4a;border:2px solid #ffd700;width:42px;height:42px;border-radius:50%;font-size:20px">👤</button>
-<span id="topUserName" style="font-weight:900;font-size:13px">Гост</span>
-<span style="background:#0a2a4a;border:1px solid #ffd700;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:800">💰 <b id="topWalletBal" style="color:#00ff88">0 HELL</b> • <b id="topWalletBlocks" style="color:#ffd700">0</b> блока</span>
-<div id="profileMenu" class="hidden" style="position:absolute;top:50px;right:0;background:#0e2440;border:1px solid #ffd700;border-radius:14px;padding:12px;width:210px;z-index:99">
-<p>👋 <b id="menuName">Гост</b>
-</p>
-<p id="menuAddr" style="font-size:11px;opacity:.8;word-break:break-all">HELL-...</p>
-<p>Баланс: <b class="gold" id="menuBal">0 HELL</b>
-</p>
-<button class="btn btn-gold" style="width:100%;margin-bottom:6px" onclick="document.getElementById('auth').scrollIntoView();toggleProfileMenu()">Моят Профил</button>
-<button class="btn btn-ghost" style="width:100%;margin-bottom:6px" onclick="document.getElementById('mine').scrollIntoView();toggleProfileMenu()">⛏️ Копачка</button>
-<button class="btn" style="width:100%;background:#ff4444;color:#fff" onclick="logout()">Изход</button>
-</div>
-</div>
-</div>
-</div>
-</header>
+  <div id="topGuest" style="display:flex;gap:8px"><button class="btn btn-ghost" onclick="document.getElementById('auth').scrollIntoView()">Вход</button><button class="btn btn-gold" onclick="document.getElementById('auth').scrollIntoView()">Регистрация</button></div>
+  <div id="topUser" class="hidden" style="align-items:center;gap:8px"><button onclick="toggleProfileMenu()" style="background:#0a2a4a;border:2px solid #ffd700;width:42px;height:42px;border-radius:50%;font-size:20px">👤</button><span id="topUserName" style="font-weight:900;font-size:13px">Гост</span><span style="background:#0a2a4a;border:1px solid #ffd700;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:800">💰 <b id="topWalletBal" style="color:#00ff88">0 HELL</b> • <b id="topWalletBlocks" style="color:#ffd700">0</b> блока</span>
+  <div id="profileMenu" class="hidden" style="position:absolute;top:50px;right:0;background:#0e2440;border:1px solid #ffd700;border-radius:14px;padding:12px;width:210px;z-index:99"><p>👋 <b id="menuName">Гост</b></p><p id="menuAddr" style="font-size:11px;opacity:.8;word-break:break-all">HELL-...</p><p>Баланс: <b class="gold" id="menuBal">0 HELL</b></p><button class="btn btn-gold" style="width:100%;margin-bottom:6px" onclick="document.getElementById('auth').scrollIntoView();toggleProfileMenu()">Моят Профил</button><button class="btn btn-ghost" style="width:100%;margin-bottom:6px" onclick="document.getElementById('mine').scrollIntoView();toggleProfileMenu()">⛏️ Копачка</button><button class="btn" style="width:100%;background:#ff4444;color:#fff" onclick="logout()">Изход</button></div></div>
+</div></div></header>
 <div class="wrap">
-<section class="hero" id="home">
-<div>
-<h1>HELL<span>COIN</span>
-</h1>
+<section class="hero" id="home"><div>
+<h1>HELL<span>COIN</span></h1>
 <p class="slogan">❄ НЕ Е СЪЗДАДЕН В ОФИС.<br>СЪЗДАДЕН Е В СТУД.</p>
 <h2>HELLCOIN е децентрализирана крипто валута, създадена за хора, които разбират, че стойността не се създава от институциите, а от мрежата, която я поддържа.</h2>
-<p>Можеш да я копаеш — с твоя компютър, с твоя труд, с твоята машина. Всеки изкопан HELLCOIN е доказателство, че си част от мрежата, а не просто наблюдател.<br>
-<br>Можеш да я съхраняваш — сигурно, в твоя собствен портфейл. Това е валута, която не принадлежи на компания. Тя принадлежи на мрежата от хора, които я копаят, съхраняват и използват всеки ден!</p>
-<div class="live">
-<div>Блок на живо<br>
-<b id="hero-block">0</b>
-</div>
-<div>Баланс<br>
-<b id="hero-balance">0</b> HELL</div>
-<div>Изкопани<br>
-<b id="hero-mined">0 / 20M</b>
-</div>
-<div>Следващ блок<br>
-<b id="hero-next" style="color:#00ff88">Блок 1</b>
-</div>
-</div>
+<p>Можеш да я копаеш — с твоя компютър, с твоя труд, с твоята машина. Всеки изкопан HELLCOIN е доказателство, че си част от мрежата, а не просто наблюдател.<br><br>Можеш да я съхраняваш — сигурно, в твоя собствен портфейл. Това е валута, която не принадлежи на компания. Тя принадлежи на мрежата от хора, които я копаят, съхраняват и използват всеки ден!</p>
+<div class="live"><div>Блок на живо<br><b id="hero-block">0</b></div><div>Баланс<br><b id="hero-balance">0</b> HELL</div><div>Изкопани<br><b id="hero-mined">0 / 20M</b></div><div>Следващ блок<br><b id="hero-next" style="color:#00ff88">Блок 1</b></div></div>
 <p style="font-size:11px;opacity:.7">● На живо САМО от истинската верига — Genesis Блок 0 • Койните отиват в твоя профил само ако блокът е в истинската верига</p>
-<div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
-<button class="btn btn-gold" onclick="document.getElementById('buy').scrollIntoView()">HELLCOIN $0.12 →</button>
-<button class="btn btn-ghost" onclick="document.getElementById('btc').scrollIntoView()">Виж Bitcoin на живо →</button>
-</div>
-</div>
-<div>
-<div class="coin3d">
-<div>
-<b>H</b>
-<small>HELLCOIN</small>
-<div style="font-size:12px;color:#4a2a00">20,000,000 HELL</div>
-</div>
-</div>
-<p style="text-align:center;margin-top:10px;color:#aee8ff">Златна монета • Ледена защита • 100% за хората</p>
-</div>
-</section>
-<div class="grid3">
-<div class="mini">
-<h3>💰 Общо предлагане</h3>
-<p style="font-size:20px;font-weight:900">20,000,000 HELL</p>
-</div>
-<div class="mini">
-<h3>👥 Притежатели</h3>
-<p style="font-size:20px;font-weight:900" id="holders">0</p>
-<p>Расте с всеки нов акаунт</p>
-</div>
-<div class="mini">
-<h3>⚡ Транзакции</h3>
-<p style="font-size:20px;font-weight:900" id="txs">0</p>
-<p>Блокове + покупки</p>
-</div>
-</div>
-<div class="card" id="auth">
-<h2 class="sec" style="margin:0">Регистрация / Вход</h2>
-<div id="regBox">
-<input id="rName" placeholder="Име">
-<input id="rEmail" placeholder="Имейл">
-<input id="rPass" type="password" placeholder="Парола (мин. 6 символа)">
-<input id="rPass2" type="password" placeholder="Потвърди парола">
-<button class="btn btn-gold" style="width:100%" onclick="register()">Създай акаунт →</button>
-<p style="font-size:13px;margin-top:8px">Имаш акаунт? <a href="javascript:showLogin()">Вход →</a>
-</p>
-</div>
-<div id="loginBox" class="hidden">
-<input id="lEmail" placeholder="Имейл">
-<input id="lPass" type="password" placeholder="Парола">
-<button class="btn btn-gold" style="width:100%" onclick="login()">Вход →</button>
-<p style="font-size:13px;margin-top:8px">Нямаш? <a href="javascript:showReg()">Регистрация →</a>
-</p>
-<p style="font-size:12px;margin-top:6px">
-<a href="javascript:resetPass()">Забравих паролата →</a>
-</p>
-</div>
-<div id="profileBox" class="hidden">
-<p>Здравей, <b id="pName">
-</b> 👋</p>
-<div class="row">
-<span>Портфейл адрес:</span>
-<b id="pAddr">
-</b>
-</div>
-<div class="row">
-<span>Баланс HELLCOIN:</span>
-<b class="gold" id="pBal">0 HELL</b>
-</div>
-<div class="row">
-<span>Изкопани блокове:</span>
-<b id="pBlocks">0</b>
-</div>
-<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
-<button class="btn btn-gold" onclick="alert('Покупката ще е активна след листинг! Сега можеш да копаеш!')">Купи HELL</button>
-<button class="btn btn-ghost" onclick="alert('Продажбата ще е активна след листинг!')">Продай</button>
-<button class="btn" style="background:#ff4444;color:#fff" onclick="logout()">Изход</button>
-</div>
-</div>
-<p id="authMsg" style="font-weight:bold;font-size:13px;color:#ffd700;min-height:20px">
-</p>
-</div>
-<div class="card" id="mine">
-<h3>⛏️ Копачка HELLCOIN ✅</h3>
-<p style="color:#00ff88;font-weight:900">✅ Копачката е ОТВОРЕНА - Койните отиват в твоя профил!</p>
-<p style="font-size:13px;opacity:.85;margin-top:6px">1. Влез с акаунта си горе. 2. Имейлът ти е автоматично портфейлът. 3. Натисни КОПАЙ. Всеки блок = +1 HELL в профила ти — САМО ако е в истинската верига.</p>
-<p style="font-size:12px;opacity:.85;margin:10px 0 2px">⛓️ <b>Истинска верига</b>
-<span id="chainStatus">
-</span>
-</p>
-<div id="chainDBList" style="background:#041020;border:1px solid #00d4ff;border-radius:10px;padding:10px;font-size:12px;line-height:1.6;margin:8px 0;word-break:break-all;max-height:220px;overflow-y:auto">Зарежда веригата от базата...</div>
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0">
-<button class="btn btn-ghost" style="padding:8px 12px;font-size:12px" onclick="loadChainFromDB()">🔄 Обнови веригата</button>
-<button class="btn btn-ghost" style="padding:8px 12px;font-size:12px" onclick="downloadChain()">⬇ Свали веригата (файл)</button>
-<button class="btn btn-ghost" style="padding:8px 12px;font-size:12px" onclick="document.getElementById('chainFile').click()">⬆ Качи верига (файл)</button>
-<input type="file" id="chainFile" accept=".json" class="hidden" onchange="importChainFile(this)">
-<button class="btn" style="padding:8px 12px;font-size:12px;background:#ff4444;color:#fff" onclick="resetAllToGenesis()">🗑 НУЛИРАЙ ВСИЧКО ДО GENESIS</button>
-</div>
+<div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap"><button class="btn btn-gold" onclick="document.getElementById('buy').scrollIntoView()">HELLCOIN $0.12 →</button><button class="btn btn-ghost" onclick="document.getElementById('btc').scrollIntoView()">Виж Bitcoin на живо →</button></div>
+</div><div><div class="coin3d"><div><b>H</b><small>HELLCOIN</small><div style="font-size:12px;color:#4a2a00">20,000,000 HELL</div></div></div><p style="text-align:center;margin-top:10px;color:#aee8ff">Златна монета • Ледена защита • 100% за хората</p></div></section>
+<div class="grid3"><div class="mini"><h3>💰 Общо предлагане</h3><p style="font-size:20px;font-weight:900">20,000,000 HELL</p></div><div class="mini"><h3>👥 Притежатели</h3><p style="font-size:20px;font-weight:900" id="holders">0</p><p>Расте с всеки нов акаунт</p></div><div class="mini"><h3>⚡ Транзакции</h3><p style="font-size:20px;font-weight:900" id="txs">0</p><p>Блокове + покупки</p></div></div>
+<div class="card" id="auth"><h2 class="sec" style="margin:0">Регистрация / Вход</h2>
+<div id="regBox"><input id="rName" placeholder="Име"><input id="rEmail" placeholder="Имейл"><input id="rPass" type="password" placeholder="Парола (мин. 6 символа)"><input id="rPass2" type="password" placeholder="Потвърди парола"><button class="btn btn-gold" style="width:100%" onclick="register()">Създай акаунт →</button><p style="font-size:13px;margin-top:8px">Имаш акаунт? <a href="javascript:showLogin()">Вход →</a></p></div>
+<div id="loginBox" class="hidden"><input id="lEmail" placeholder="Имейл"><input id="lPass" type="password" placeholder="Парола"><button class="btn btn-gold" style="width:100%" onclick="login()">Вход →</button><p style="font-size:13px;margin-top:8px">Нямаш? <a href="javascript:showReg()">Регистрация →</a></p><p style="font-size:12px;margin-top:6px"><a href="javascript:resetPass()">Забравих паролата →</a></p></div>
+<div id="profileBox" class="hidden"><p>Здравей, <b id="pName"></b> 👋</p><div class="row"><span>Портфейл адрес:</span><b id="pAddr"></b></div><div class="row"><span>Баланс HELLCOIN:</span><b class="gold" id="pBal">0 HELL</b></div><div class="row"><span>Изкопани блокове:</span><b id="pBlocks">0</b></div><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn btn-gold" onclick="alert('Покупката ще е активна след листинг! Сега можеш да копаеш!')">Купи HELL</button><button class="btn btn-ghost" onclick="alert('Продажбата ще е активна след листинг!')">Продай</button><button class="btn" style="background:#ff4444;color:#fff" onclick="logout()">Изход</button></div></div>
+<p id="authMsg" style="font-weight:bold;font-size:13px;color:#ffd700;min-height:20px"></p></div>
+<div class="card" id="mine"><h3>⛏️ Копачка HELLCOIN ✅</h3><p style="color:#00ff88;font-weight:900">✅ Копачката е ОТВОРЕНА - Койните отиват в твоя профил!</p><p style="font-size:13px;opacity:.85;margin-top:6px">1. Влез с акаунта си горе. 2. Имейлът ти е автоматично портфейлът. 3. Натисни КОПАЙ. Всеки блок = +1 HELL в профила ти — САМО ако е в истинската верига.</p>
+<p style="font-size:12px;opacity:.85;margin:10px 0 2px">⛓️ <b>Истинска верига</b> <span id="chainStatus"></span></p><div id="chainDBList" style="background:#041020;border:1px solid #00d4ff;border-radius:10px;padding:10px;font-size:12px;line-height:1.6;margin:8px 0;word-break:break-all;max-height:220px;overflow-y:auto">Зарежда веригата от базата...</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0"><button class="btn btn-ghost" style="padding:8px 12px;font-size:12px" onclick="loadChainFromDB()">🔄 Обнови веригата</button><button class="btn btn-ghost" style="padding:8px 12px;font-size:12px" onclick="downloadChain()">⬇ Свали веригата (файл)</button><button class="btn btn-ghost" style="padding:8px 12px;font-size:12px" onclick="document.getElementById('chainFile').click()">⬆ Качи верига (файл)</button><input type="file" id="chainFile" accept=".json" class="hidden" onchange="importChainFile(this)"><button class="btn" style="padding:8px 12px;font-size:12px;background:#ff4444;color:#fff" onclick="resetAllToGenesis()">🗑 НУЛИРАЙ ВСИЧКО ДО GENESIS</button></div>
 <p style="font-size:12px;opacity:.8">НУЛИРАЙ трие ВСИЧКО и оставя само Блок 0 Genesis. Всички акаунти стават 0 HELL / 0 блока. Натисни го САМО веднъж в началото.</p>
-<p style="font-size:12px;opacity:.85;margin:10px 0 2px">⛏️ <b>Моите блокове (само от истинската верига)</b>
-</p>
-<div id="myBlocksList" style="background:#041020;border:1px solid #ffd700;border-radius:10px;padding:10px;font-size:12px;line-height:1.6;margin:8px 0;word-break:break-all;max-height:160px;overflow-y:auto">—</div>
-<p style="font-size:12px;opacity:.85;margin:10px 0 2px">🔴 <b>LIVE - Кой копае</b>
-<span id="liveMinersUpdated" style="opacity:.8">
-</span>
-</p>
-<div id="liveMinersList" style="background:#041020;border:1px solid #00ff88;border-radius:10px;padding:10px;font-size:12px;line-height:1.8;margin:8px 0;max-height:180px;overflow-y:auto">—</div>
-<p style="font-size:12px;margin:2px 0 10px">Общо: <b id="liveTotalMined" style="color:#00ff88">—</b> • Миньори: <b id="liveHolders" style="color:#ffd700">—</b>
-</p>
-<div class="row">
-<span>Блок:</span>
-<b id="blockNum">1</b>
-</div>
-<div class="row">
-<span>Опити:</span>
-<b id="tries">0</b>
-</div>
+<p style="font-size:12px;opacity:.85;margin:10px 0 2px">⛏️ <b>Моите блокове (само от истинската верига)</b></p><div id="myBlocksList" style="background:#041020;border:1px solid #ffd700;border-radius:10px;padding:10px;font-size:12px;line-height:1.6;margin:8px 0;word-break:break-all;max-height:160px;overflow-y:auto">—</div>
+<p style="font-size:12px;opacity:.85;margin:10px 0 2px">🔴 <b>LIVE - Кой копае</b> <span id="liveMinersUpdated" style="opacity:.8"></span></p><div id="liveMinersList" style="background:#041020;border:1px solid #00ff88;border-radius:10px;padding:10px;font-size:12px;line-height:1.8;margin:8px 0;max-height:180px;overflow-y:auto">—</div><p style="font-size:12px;margin:2px 0 10px">Общо: <b id="liveTotalMined" style="color:#00ff88">—</b> • Миньори: <b id="liveHolders" style="color:#ffd700">—</b></p>
+<div class="row"><span>Блок:</span><b id="blockNum">1</b></div><div class="row"><span>Опити:</span><b id="tries">0</b></div>
 <input id="minerWallet" readonly placeholder="Имейл" style="background:#041020;color:#00ff88;font-weight:700;cursor:not-allowed;border-color:#00d4ff">
-<button class="btn btn-gold" id="startBtn" onclick="startMining()">⛏️ КОПАЙ БЛОК 1</button>
-<button class="btn" style="background:#ff4444;color:#fff" onclick="stopMining()">⏹ СТОП</button>
-<p id="mineStatus">Готов - натисни КОПАЙ</p>
-<p id="mineStatus2" style="font-size:13px;margin-top:6px">
-</p>
-<div id="foundBlock" style="display:none;margin-top:10px;background:#00331a;border:1px solid #00ff88;padding:12px;border-radius:10px">
-<b style="color:#00ff88">🔥 БЛОК НАМЕРЕН! +1 HELL в твоя профил!</b>
-<br>
-<span id="foundText" style="word-break:break-all;font-size:13px">
-</span>
+<button class="btn btn-gold" id="startBtn" onclick="startMining()">⛏️ КОПАЙ БЛОК 1</button> <button class="btn" style="background:#ff4444;color:#fff" onclick="stopMining()">⏹ СТОП</button><p id="mineStatus">Готов - натисни КОПАЙ</p><p id="mineStatus2" style="font-size:13px;margin-top:6px"></p>
+<div id="foundBlock" style="display:none;margin-top:10px;background:#00331a;border:1px solid #00ff88;padding:12px;border-radius:10px"><b style="color:#00ff88">🔥 БЛОК НАМЕРЕН! +1 HELL в твоя профил!</b><br><span id="foundText" style="word-break:break-all;font-size:13px"></span></div>
 </div>
+<div class="grid3"><div class="mini"><h3>🌍 Децентрализация</h3><p style="text-align:center;line-height:1.7">Никой не контролира HELLCOIN.<br>Нито банка, нито фонд.<br>Мрежата е от хората.</p></div><div class="mini"><h3>🔒 Сигурност</h3><p style="text-align:center;line-height:1.7">SHA-256 защита.<br>Публични блокове.<br>Отворен код.<br>Всеки може да провери всеки блок.</p></div><div class="mini"><h3>⚡ Скорост</h3><p style="text-align:center;line-height:1.7">Бързи транзакции, ниски такси,<br>копаене от телефон —<br>без скъпа техника.</p></div></div>
+<section id="about"><h2 class="sec">За <span>HELLCOIN</span></h2><div class="card"><p><b>Нов поглед към дигиталните финанси.</b><br><br>Hellcoin е криптопроект, насочен към развитието на децентрализираните технологии и създаването на модерна дигитална финансова екосистема.<br><br>В основата на проекта стоят прозрачността, сигурността, технологичните иновации и дългосрочната визия.<br><br>Нашата цел е да изградим проект с ясна идентичност, устойчиво развитие и реална стойност! Проектът е изграден върху идеята, че бъдещето на финансите принадлежи на хората, които го създават. Затова Hellcoin поставя общността в центъра на своето развитие. Всеки притежател е част от нещо по-голямо — от движение, което вярва в децентрализацията не като мода, а като принцип.</p>
+<div class="blocks-goal"><div style="font-size:28px">⛓️</div><div class="big">20 000 000</div><div class="lbl">BLOCKS</div><div class="sub">🎯 Цел на мрежата HELLCOIN<br>Всеки блок = доказателство, че мрежата работи. Изграждаме я заедно.</div><div class="progress"><i id="live-progress"></i></div><div class="progress-txt"><span>Изкопани: <b style="color:#ffd700" id="live-blocks">0</b></span><span>Цел: <b style="color:#ffd700">20 000 000</b></span></div>
+<div class="live-box" id="live-miner-box" style="padding:16px"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px"><span>⛏️ <b>LIVE MINER — ИСТИНСКА ВЕРИГА</b></span><span id="live-status" style="color:#00ff88;font-weight:900">● ОТВОРЕНА</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px"><div style="background:#041020;border:1px solid #1e3a5f;border-radius:10px;padding:10px;text-align:center">Блок<br><b id="live-block" style="font-size:22px">0</b></div><div style="background:#041020;border:1px solid #1e3a5f;border-radius:10px;padding:10px;text-align:center">Баланс<br><b id="live-balance" style="font-size:22px">0</b> HELL</div></div><div style="background:#041020;border:1px solid #00d4ff;border-radius:10px;padding:10px;text-align:center">🔄 Последно обновяване<br><b id="live-updated" style="color:#00ff88;font-size:16px">—</b><br><span id="live-ago" style="font-size:11px;opacity:.7">в реално време</span></div><div style="font-size:11px;opacity:.7;text-align:center;margin-top:8px">Genesis: 000004145e315a2d7b87a2a26490094b9fad7ba0adfa096ff4777a8b22f18c4e<br>Копачката копае 1 блок = 1 HELL в профила.</div></div></div></div></section>
+<section id="token"><h2 class="sec">Токеномика <span>HELL</span></h2><div class="grid2">
+<div class="card"><h3>Разпределение</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px"><div class="mini">40%<br>Публична продажба</div><div class="mini">20%<br>Ликвидност</div><div class="mini">15%<br>Екип</div><div class="mini">15%<br>Маркетинг</div><div class="mini">10%<br>Резерв</div><div class="mini">0%<br>Такса покупка / продажба</div></div><p style="font-size:13px;margin-top:10px"><b>Данъци: 0% покупка / 0% продажба.</b> Без скрити такси.<br>Общо: 22,000,000 HELL.</p><button class="btn btn-ghost" style="width:100%;margin-top:10px" onclick="alert('Whitepaper: HELLCOIN е Proof-of-Work + общност. 22,000,000 монети, 0% такса, отворен код.')">📄 Свали Whitepaper (скоро)</button></div>
+<div class="card" id="buy"><h3>Купи HELLCOIN — Калкулатор</h3><p style="font-size:12px;opacity:.8">Реална покупка след листинг.</p><label>Плащаш</label><input id="pay" type="number" value="100" oninput="calc()"><select id="cur" onchange="calc()"><option value="USD">USD $</option><option value="EUR">EUR €</option><option value="BGN">BGN лв</option></select><label>Получаваш HELL</label><input id="get" readonly><p id="calcTxt" style="font-size:13px;margin-top:8px"></p><button class="btn btn-gold" style="width:100%" onclick="document.getElementById('auth').scrollIntoView()">Регистрирай се и купи →</button></div>
+</div></section>
+<section id="btc"><h2 class="sec">₿ Bitcoin <span>на живо • Реална цена</span> <span class="pulse"></span></h2><div class="card" style="border-color:#ff8c00"><div class="grid4" style="margin-bottom:12px"><div class="mini"><h3>₿ BTC Цена</h3><p id="btcPrice" style="font-size:22px;font-weight:900;color:#ff8c00">Зарежда...</p><p id="btcUpdated" style="font-size:11px">Обновява се...</p></div><div class="mini"><h3>📈 24ч Промяна</h3><p id="btcChange24" style="font-size:22px;font-weight:900">—</p><p>Последни 24 часа</p></div><div class="mini"><h3>🔺 Най-висока 24ч</h3><p id="btcHigh24" style="font-size:18px;font-weight:900">—</p><p>Най-ниска: <b id="btcLow24">—</b></p></div><div class="mini"><h3>💰 Market Cap</h3><p id="btcCap" style="font-size:18px;font-weight:900">—</p><p>Обем 24ч: <b id="btcVol">—</b></p></div></div><div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;align-items:center"><button class="tab-btc on" onclick="setBtcRange(this,'1')">1H</button><button class="tab-btc" onclick="setBtcRange(this,'1')">24H</button><button class="tab-btc" onclick="setBtcRange(this,'7')">7D</button><button class="tab-btc" onclick="setBtcRange(this,'30')">1M</button><button class="tab-btc" onclick="setBtcRange(this,'365')">1Y</button><button class="btn btn-ghost" style="padding:8px 12px;font-size:12px" onclick="loadBtc(true)">🔄 Обнови сега</button><span style="font-size:12px;opacity:.7">Източник: CoinGecko • Авто-обновяване на всеки 30 сек.</span></div><canvas id="btcChart" width="1000" height="260"></canvas><p style="font-size:13px;margin-top:8px">BTC Цена сега: <b class="orange" id="btcPrice2">—</b> • 1 BTC = <b class="gold" id="btcToHell">—</b> HELL (при $0.12) • Последно обновяване: <span id="btcLastUpdate">—</span></p></div></section>
+<section id="roadmap"><h2 class="sec">Пътна карта <span>Roadmap</span></h2><div class="grid3"><div class="mini"><h3>ФАЗА 1 ✅</h3><p>Стартиране, сайт, общност. Тук сме сега!</p></div><div class="mini"><h3>ФАЗА 2 🚀</h3><p>Листинг в борси, 10 000 притежатели</p></div><div class="mini"><h3>ФАЗА 3 📱</h3><p>Приложение, NFT, Staking</p></div><div class="mini"><h3>ФАЗА 4 🌍</h3><p>Глобално разширение</p></div></div></section>
+<section id="news"><h2 class="sec">Най-важни Крипто Новини <span>• на живо</span> <span class="pulse"></span></h2><p style="font-size:13px;opacity:.8">Новини от днес • <span id="newsUpdated" style="color:#00ff88;font-weight:900">Зарежда...</span> • <span id="newsAgo" style="opacity:.8"></span></p><button class="btn btn-ghost" onclick="loadNews()">🔄 Обнови новините сега</button><div class="grid3" id="newsBox" style="margin-top:12px"></div></section>
+<section id="faq"><h2 class="sec">Често задавани <span>въпроси</span></h2>
+<div class="faq"><b onclick="this.parentElement.classList.toggle('open')">❓ Какво е HELLCOIN? +</b><p>HELLCOIN (HELL) е крипто валута, създадена за обикновените хора. 22,000,000 монети, 0% такса, отворен код, Proof-of-Work.</p></div>
+<div class="faq"><b onclick="this.parentElement.classList.toggle('open')">❓ Как се копае? +</b><p>Влез в профила си, имейлът ти автоматично е портфейлът в копачката и натисни КОПАЙ. Всеки намерен блок = +1 HELL в профила ти. Веригата започва от истинския Genesis Блок 0.</p></div>
+<div class="faq"><b onclick="this.parentElement.classList.toggle('open')">❓ Къде отиват койните? +</b><p>Директно в твоя профил. Отвориш ли сайта от друг телефон със същия имейл, пак си ги виждаш.</p></div>
+<div class="faq"><b onclick="this.parentElement.classList.toggle('open')">❓ Къде да съхранявам? +</b><p>В твоя HELL портфейл в сайта, а след листинг — в хардуерен портфейл. Никога не споделяй паролата си!</p></div>
+<div class="faq"><b onclick="this.parentElement.classList.toggle('open')">❓ Безопасно ли е? +</b><p>Кодът е отворен, блоковете са публични. Но крипто инвестициите носят риск — инвестирай само колкото можеш да си позволиш да загубиш.</p></div></section>
+<section id="contact"><h2 class="sec">Общност <span>HELLCOIN</span></h2><div class="social"><a href="#" onclick="return false">📱 Telegram</a><a href="#" onclick="return false">𝕏 X / Twitter</a><a href="#" onclick="return false">💬 Discord</a><a href="#" onclick="return false">📸 Instagram</a><a href="#" onclick="return false">🎵 TikTok</a></div></section>
 </div>
-<div class="grid3">
-<div class="mini">
-<h3>🌍 Децентрализация</h3>
-<p style="text-align:center;line-height:1.7">Никой не контролира HELLCOIN.<br>Нито банка, нито фонд.<br>Мрежата е от хората.</p>
-</div>
-<div class="mini">
-<h3>🔒 Сигурност</h3>
-<p style="text-align:center;line-height:1.7">SHA-256 защита.<br>Публични блокове.<br>Отворен код.<br>Всеки може да провери всеки блок.</p>
-</div>
-<div class="mini">
-<h3>⚡ Скорост</h3>
-<p style="text-align:center;line-height:1.7">Бързи транзакции, ниски такси,<br>копаене от телефон —<br>без скъпа техника.</p>
-</div>
-</div>
-<section id="about">
-<h2 class="sec">За <span>HELLCOIN</span>
-</h2>
-<div class="card">
-<p>
-<b>Нов поглед към дигиталните финанси.</b>
-<br>
-<br>Hellcoin е криптопроект, насочен към развитието на децентрализираните технологии и създаването на модерна дигитална финансова екосистема.<br>
-<br>В основата на проекта стоят прозрачността, сигурността, технологичните иновации и дългосрочната визия.<br>
-<br>Нашата цел е да изградим проект с ясна идентичност, устойчиво развитие и реална стойност! Проектът е изграден върху идеята, че бъдещето на финансите принадлежи на хората, които го създават. Затова Hellcoin поставя общността в центъра на своето развитие. Всеки притежател е част от нещо по-голямо — от движение, което вярва в децентрализацията не като мода, а като принцип.</p>
-<div class="blocks-goal">
-<div style="font-size:28px">⛓️</div>
-<div class="big">20 000 000</div>
-<div class="lbl">BLOCKS</div>
-<div class="sub">🎯 Цел на мрежата HELLCOIN<br>Всеки блок = доказателство, че мрежата работи. Изграждаме я заедно.</div>
-<div class="progress">
-<i id="live-progress">
-</i>
-</div>
-<div class="progress-txt">
-<span>Изкопани: <b style="color:#ffd700" id="live-blocks">0</b>
-</span>
-<span>Цел: <b style="color:#ffd700">20 000 000</b>
-</span>
-</div>
-<div class="live-box" id="live-miner-box" style="padding:16px">
-<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
-<span>⛏️ <b>LIVE MINER — ИСТИНСКА ВЕРИГА</b>
-</span>
-<span id="live-status" style="color:#00ff88;font-weight:900">● ОТВОРЕНА</span>
-</div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
-<div style="background:#041020;border:1px solid #1e3a5f;border-radius:10px;padding:10px;text-align:center">Блок<br>
-<b id="live-block" style="font-size:22px">0</b>
-</div>
-<div style="background:#041020;border:1px solid #1e3a5f;border-radius:10px;padding:10px;text-align:center">Баланс<br>
-<b id="live-balance" style="font-size:22px">0</b> HELL</div>
-</div>
-<div style="background:#041020;border:1px solid #00d4ff;border-radius:10px;padding:10px;text-align:center">🔄 Последно обновяване<br>
-<b id="live-updated" style="color:#00ff88;font-size:16px">—</b>
-<br>
-<span id="live-ago" style="font-size:11px;opacity:.7">в реално време</span>
-</div>
-<div style="font-size:11px;opacity:.7;text-align:center;margin-top:8px">Genesis: 000004145e315a2d7b87a2a26490094b9fad7ba0adfa096ff4777a8b22f18c4e<br>Копачката копае 1 блок = 1 HELL в профила.</div>
-</div>
-</div>
-</div>
-</section>
-<section id="token">
-<h2 class="sec">Токеномика <span>HELL</span>
-</h2>
-<div class="grid2">
-<div class="card">
-<h3>Разпределение</h3>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
-<div class="mini">40%<br>Публична продажба</div>
-<div class="mini">20%<br>Ликвидност</div>
-<div class="mini">15%<br>Екип</div>
-<div class="mini">15%<br>Маркетинг</div>
-<div class="mini">10%<br>Резерв</div>
-<div class="mini">0%<br>Такса покупка / продажба</div>
-</div>
-<p style="font-size:13px;margin-top:10px">
-<b>Данъци: 0% покупка / 0% продажба.</b> Без скрити такси.<br>Общо: 22,000,000 HELL.</p>
-<button class="btn btn-ghost" style="width:100%;margin-top:10px" onclick="alert('Whitepaper: HELLCOIN е Proof-of-Work + общност. 22,000,000 монети, 0% такса, отворен код.')">📄 Свали Whitepaper (скоро)</button>
-</div>
-<div class="card" id="buy">
-<h3>Купи HELLCOIN — Калкулатор</h3>
-<p style="font-size:12px;opacity:.8">Реална покупка след листинг.</p>
-<label>Плащаш</label>
-<input id="pay" type="number" value="100" oninput="calc()">
-<select id="cur" onchange="calc()">
-<option value="USD">USD $</option>
-<option value="EUR">EUR €</option>
-<option value="BGN">BGN лв</option>
-</select>
-<label>Получаваш HELL</label>
-<input id="get" readonly>
-<p id="calcTxt" style="font-size:13px;margin-top:8px">
-</p>
-<button class="btn btn-gold" style="width:100%" onclick="document.getElementById('auth').scrollIntoView()">Регистрирай се и купи →</button>
-</div>
-</div>
-</section>
-<section id="btc">
-<h2 class="sec">₿ Bitcoin <span>на живо • Реална цена</span>
-<span class="pulse">
-</span>
-</h2>
-<div class="card" style="border-color:#ff8c00">
-<div class="grid4" style="margin-bottom:12px">
-<div class="mini">
-<h3>₿ BTC Цена</h3>
-<p id="btcPrice" style="font-size:22px;font-weight:900;color:#ff8c00">Зарежда...</p>
-<p id="btcUpdated" style="font-size:11px">Обновява се...</p>
-</div>
-<div class="mini">
-<h3>📈 24ч Промяна</h3>
-<p id="btcChange24" style="font-size:22px;font-weight:900">—</p>
-<p>Последни 24 часа</p>
-</div>
-<div class="mini">
-<h3>🔺 Най-висока 24ч</h3>
-<p id="btcHigh24" style="font-size:18px;font-weight:900">—</p>
-<p>Най-ниска: <b id="btcLow24">—</b>
-</p>
-</div>
-<div class="mini">
-<h3>💰 Market Cap</h3>
-<p id="btcCap" style="font-size:18px;font-weight:900">—</p>
-<p>Обем 24ч: <b id="btcVol">—</b>
-</p>
-</div>
-</div>
-<div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;align-items:center">
-<button class="tab-btc on" onclick="setBtcRange(this,'1')">1H</button>
-<button class="tab-btc" onclick="setBtcRange(this,'1')">24H</button>
-<button class="tab-btc" onclick="setBtcRange(this,'7')">7D</button>
-<button class="tab-btc" onclick="setBtcRange(this,'30')">1M</button>
-<button class="tab-btc" onclick="setBtcRange(this,'365')">1Y</button>
-<button class="btn btn-ghost" style="padding:8px 12px;font-size:12px" onclick="loadBtc(true)">🔄 Обнови сега</button>
-<span style="font-size:12px;opacity:.7">Източник: CoinGecko • Авто-обновяване на всеки 30 сек.</span>
-</div>
-<canvas id="btcChart" width="1000" height="260">
-</canvas>
-<p style="font-size:13px;margin-top:8px">BTC Цена сега: <b class="orange" id="btcPrice2">—</b> • 1 BTC = <b class="gold" id="btcToHell">—</b> HELL (при $0.12) • Последно обновяване: <span id="btcLastUpdate">—</span>
-</p>
-</div>
-</section>
-<section id="roadmap">
-<h2 class="sec">Пътна карта <span>Roadmap</span>
-</h2>
-<div class="grid3">
-<div class="mini">
-<h3>ФАЗА 1 ✅</h3>
-<p>Стартиране, сайт, общност. Тук сме сега!</p>
-</div>
-<div class="mini">
-<h3>ФАЗА 2 🚀</h3>
-<p>Листинг в борси, 10 000 притежатели</p>
-</div>
-<div class="mini">
-<h3>ФАЗА 3 📱</h3>
-<p>Приложение, NFT, Staking</p>
-</div>
-<div class="mini">
-<h3>ФАЗА 4 🌍</h3>
-<p>Глобално разширение</p>
-</div>
-</div>
-</section>
-<section id="news">
-<h2 class="sec">Най-важни Крипто Новини <span>• на живо</span>
-<span class="pulse">
-</span>
-</h2>
-<p style="font-size:13px;opacity:.8">Новини от днес • <span id="newsUpdated" style="color:#00ff88;font-weight:900">Зарежда...</span> • <span id="newsAgo" style="opacity:.8">
-</span>
-</p>
-<button class="btn btn-ghost" onclick="loadNews()">🔄 Обнови новините сега</button>
-<div class="grid3" id="newsBox" style="margin-top:12px">
-</div>
-</section>
-<section id="faq">
-<h2 class="sec">Често задавани <span>въпроси</span>
-</h2>
-<div class="faq">
-<b onclick="this.parentElement.classList.toggle('open')">❓ Какво е HELLCOIN? +</b>
-<p>HELLCOIN (HELL) е крипто валута, създадена за обикновените хора. 22,000,000 монети, 0% такса, отворен код, Proof-of-Work.</p>
-</div>
-<div class="faq">
-<b onclick="this.parentElement.classList.toggle('open')">❓ Как се копае? +</b>
-<p>Влез в профила си, имейлът ти автоматично е портфейлът в копачката и натисни КОПАЙ. Всеки намерен блок = +1 HELL в профила ти. Веригата започва от истинския Genesis Блок 0.</p>
-</div>
-<div class="faq">
-<b onclick="this.parentElement.classList.toggle('open')">❓ Къде отиват койните? +</b>
-<p>Директно в твоя профил. Отвориш ли сайта от друг телефон със същия имейл, пак си ги виждаш.</p>
-</div>
-<div class="faq">
-<b onclick="this.parentElement.classList.toggle('open')">❓ Къде да съхранявам? +</b>
-<p>В твоя HELL портфейл в сайта, а след листинг — в хардуерен портфейл. Никога не споделяй паролата си!</p>
-</div>
-<div class="faq">
-<b onclick="this.parentElement.classList.toggle('open')">❓ Безопасно ли е? +</b>
-<p>Кодът е отворен, блоковете са публични. Но крипто инвестициите носят риск — инвестирай само колкото можеш да си позволиш да загубиш.</p>
-</div>
-</section>
-<section id="contact">
-<h2 class="sec">Общност <span>HELLCOIN</span>
-</h2>
-<div class="social">
-<a href="#" onclick="return false">📱 Telegram</a>
-<a href="#" onclick="return false">𝕏 X / Twitter</a>
-<a href="#" onclick="return false">💬 Discord</a>
-<a href="#" onclick="return false">📸 Instagram</a>
-<a href="#" onclick="return false">🎵 TikTok</a>
-</div>
-</section>
-</div>
-<footer class="hell-footer">
-<div class="footer-coin">H</div>
-<div class="footer-by">❄ Designed By ❄</div>
-<div class="footer-name">CHRISTIAN</div>
-<div class="footer-line">
-</div>
-<div class="footer-copy">© 2026 HELLCOIN • Всички права запазени.</div>
-<div class="footer-disc">
-<b>Disclaimer:</b>
-<br>HELLCOIN няма шеф!</div>
-</footer>
+<footer class="hell-footer"><div class="footer-coin">H</div><div class="footer-by">❄ Designed By ❄</div><div class="footer-name">CHRISTIAN</div><div class="footer-line"></div><div class="footer-copy">© 2026 HELLCOIN • Всички права запазени.</div><div class="footer-disc"><b>Disclaimer:</b><br>HELLCOIN няма шеф!</div></footer>
 <script>
 let currentUser=null, mining=false, tries=0;
 const PRICE=0.12;
@@ -531,14 +149,7 @@ async function translateChunk(texts,target){ let q=texts.map(s=>encodeURICompone
 async function setLang(lang){ currentLang=lang; localStorage.setItem('hell_lang',lang); let sel=document.getElementById('langSelect'); if(sel) sel.value=lang; if(lang==='bg'){restoreBg();return;} if(translating) return; translating=true; try{ let els=collectTranslatables(); for(let i=0;i<els.length;i+=15){ let chunk=els.slice(i,i+15); let texts=chunk.map(el=>el.dataset.origText?el.dataset.origText.trim():(el.dataset.origPh||'').trim()); let toTranslate=[], idxMap=[]; texts.forEach((tx,idx)=>{ if(tx&&!/^[0-9\s\.\,\%\+\-\:\/]+$/.test(tx)&&tx.indexOf('@')<0&&tx.length>1){toTranslate.push(tx);idxMap.push(idx);} }); if(!toTranslate.length) continue; try{ let translated=await translateChunk(toTranslate,lang); idxMap.forEach((origIdx,k)=>{ let el=chunk[origIdx]; let tr=translated[k]; if(!tr) return; if(el.dataset.origText!==undefined) el.textContent=tr; else if(el.dataset.origPh!==undefined) el.placeholder=tr; }); }catch(e){} await new Promise(r=>setTimeout(r,80)); } document.documentElement.lang=lang; }finally{translating=false;} }
 window.addEventListener('load', ()=>{ let saved=localStorage.getItem('hell_lang')||'bg'; currentLang=saved; if(saved!=='bg') setTimeout(()=>setLang(saved),600); });
 function timeAgo(d){let s=Math.max(0,Math.floor((new Date()-d)/1000)); if(s<60) return 'преди '+s+' сек'; if(s<3600) return 'преди '+Math.floor(s/60)+' мин'; if(s<86400) return 'преди '+Math.floor(s/3600)+' часа'; return 'преди '+Math.floor(s/86400)+' дни';}
-function renderNews(){ let box=document.getElementById('newsBox'); if(!box) return; if(!_newsItems.length){ box.innerHTML='<p>Няма новини за днес още — проверяваме пак след 60 сек...</p>'; return; } box.innerHTML=_newsItems.slice(0,6).map(i=>{ let d=new Date(i.pubDate); return '<div class="news-card">
-<img src="'+(i.thumbnail||i.enclosure?.link||'https://images.unsplash.com/photo-1518546305927-5a555bb7020d?w=600')+'">
-<div>
-<b>'+i.title+'</b>
-<p>🕒 '+timeAgo(d)+' • '+d.toLocaleTimeString('bg-BG',{hour:'2-digit',minute:'2-digit'})+' • '+i._src+'</p>
-<a href="'+i.link+'" target="_blank">Прочети повече →</a>
-</div>
-</div>'; }).join(''); }
+function renderNews(){ let box=document.getElementById('newsBox'); if(!box) return; if(!_newsItems.length){ box.innerHTML='<p>Няма новини за днес още — проверяваме пак след 60 сек...</p>'; return; } box.innerHTML=_newsItems.slice(0,6).map(i=>{ let d=new Date(i.pubDate); return '<div class="news-card"><img src="'+(i.thumbnail||i.enclosure?.link||'https://images.unsplash.com/photo-1518546305927-5a555bb7020d?w=600')+'"><div><b>'+i.title+'</b><p>🕒 '+timeAgo(d)+' • '+d.toLocaleTimeString('bg-BG',{hour:'2-digit',minute:'2-digit'})+' • '+i._src+'</p><a href="'+i.link+'" target="_blank">Прочети повече →</a></div></div>'; }).join(''); }
 function refreshNewsAgo(){ let el=document.getElementById('newsUpdated'); let ago=document.getElementById('newsAgo'); if(el) el.innerText='Обновено в: '+_lastNewsCheck.toLocaleTimeString('bg-BG',{hour:'2-digit',minute:'2-digit',second:'2-digit'}); if(ago) ago.innerText='• проверка преди '+timeAgo(_lastNewsCheck); renderNews(); }
 async function loadNews(){ let box=document.getElementById('newsBox'); if(!box) return; box.innerHTML='<p>Зарежда новините от днес...</p>'; let feeds=['https://www.coindesk.com/arc/outboundfeeds/rss/','https://cointelegraph.com/rss','https://decrypt.co/feed']; let all=[]; for(let f of feeds){ try{ let r=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(f)+'&cb='+Date.now()); let j=await r.json(); if(j.items) all=all.concat(j.items.map(i=>({...i,_src:j.feed?j.feed.title:'Crypto'}))); }catch(e){} } let now=new Date(); let day=now.getDay(); let start=new Date(now); start.setHours(0,0,0,0); if(day===0) start.setDate(start.getDate()-2); if(day===6) start.setDate(start.getDate()-1); let todayOnly=all.filter(i=>new Date(i.pubDate)>=start); let use=todayOnly.length?todayOnly:all; use.sort((a,b)=>new Date(b.pubDate)-new Date(a.pubDate)); _newsItems=use; _lastNewsCheck=new Date(); refreshNewsAgo(); }
 function showLogin(){document.getElementById('regBox').classList.add('hidden');document.getElementById('loginBox').classList.remove('hidden');}
@@ -556,8 +167,7 @@ function renderDBChain(){
   if(!_dbChainCache.length){ box.innerHTML='Още няма блокове в базата. Genesis ще се създаде сам.'; if(st) st.innerText=''; return; }
   let v=verifyChain(_dbChainCache.slice());
   if(st) st.innerHTML=(v.indexOf('OK')===0)?'<b style="color:#00ff88">✅ '+v+'</b>':'<b style="color:#ff4444">'+v+'</b>';
-  box.innerHTML=_dbChainCache.map(b=>'Блок '+b.n+': <span style="color:#ffaa00">'+b.hash+'</span>
-<span style="opacity:.7">| Миньор: '+b.miner+' | Prev: '+(b.prev||'—').toString().substring(0,16)+'... | +1 HELL</span>').join('<br>');
+  box.innerHTML=_dbChainCache.map(b=>'Блок '+b.n+': <span style="color:#ffaa00">'+b.hash+'</span> <span style="opacity:.7">| Миньор: '+b.miner+' | Prev: '+(b.prev||'—').toString().substring(0,16)+'... | +1 HELL</span>').join('<br>');
   box.scrollTop=box.scrollHeight;
   let myBox=document.getElementById('myBlocksList');
   if(myBox){ if(!currentUser){myBox.innerHTML='—';} else { let mine=_dbChainCache.filter(b=>b.n>=1&&(b.miner===currentUser.name||b.miner===currentUser.email)); myBox.innerHTML=mine.length?'Изкопал си <b style="color:#00ff88">'+mine.length+'</b> блока.<br>'+mine.map(b=>'Блок '+b.n+': <span style="color:#ffaa00">'+b.hash+'</span> | +1 HELL').join('<br>'):'Още нямаш изкопан блок в истинската верига.'; } }
@@ -601,8 +211,7 @@ function refreshLiveTime(){ let el=document.getElementById('live-updated'); if(e
 setInterval(()=>refreshLiveTime(),1000);
 window.onload=()=>{ calc();loadNews();loadBtc();loadChainFromDB();syncHero();updateLiveMiner();setInterval(loadNews,60000);setInterval(loadBtc,30000);setInterval(updateLiveMiner,3000); try{ supabaseClient.channel('hell-live-miners').on('postgres_changes',{event:'*',schema:'public',table:'profiles'},function(){ updateLiveMiner(); }).subscribe(); }catch(e){} };
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
-</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL = "https://ebkoonswhwlpworjoouq.supabase.co";
 const SUPABASE_KEY = "sb_publishable_qI_cImHhkqxr5DdWDC8U5g_l1iSaXLB";
@@ -620,5 +229,4 @@ document.addEventListener('DOMContentLoaded', ()=>{ fillAllFields(); autoLoginOn
 setTimeout(()=>{ fillAllFields(); if(!currentUser) autoLoginOnRefresh(); }, 800);
 document.addEventListener('click', ()=>{ if(!currentUser) fillAllFields(); });
 </script>
-<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body>
-</html>
+<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body></html>
