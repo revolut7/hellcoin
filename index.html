@@ -21,6 +21,27 @@
   font-family: "Optimistic Mono", ui-monospace, monospace;
 }
 </style><style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style><style>
 @font-face { font-family: "Optimistic"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2"); }
 @font-face { font-family: "Optimistic Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2"); }
 :where(html) { font-family: "Optimistic", system-ui, sans-serif; }
@@ -125,6 +146,9 @@ canvas{width:100%;height:220px;background:#041020;border-radius:12px}
 <p id="authMsg" style="font-weight:bold;font-size:13px;color:#ffd700;min-height:20px"></p></div>
 <div class="card" id="mine"><h3>⛏️ Копачка HELLCOIN ✅</h3><p id="lockMsg" style="color:#00ff88;font-weight:900">✅ Копачката е ОТВОРЕНА - Койните отиват в твоя профил!</p><p style="font-size:13px;opacity:.85;margin-top:6px">1. Влез с акаунта си горе. 2. Имейлът ти е автоматично портфейлът. 3. Натисни КОПАЙ. Всеки блок = +1 HELL в профила ти.</p>
 <p style="font-size:12px;opacity:.85;margin:6px 0 2px">📜 Всички блокове - плъзни лентичката надолу / нагоре, за да видиш старите блокове:</p><div id="chainList" style="background:#041020;border:1px solid #00d4ff;border-radius:10px;padding:10px;font-size:12px;line-height:1.6;margin:8px 0;word-break:break-all;max-height:220px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#00d4ff #041020"></div>
+<!-- ===== ДОБАВЕНО: ИСТИНСКА ВЕРИГА В БАЗАТА (hell_blocks) — НЕ ПИПА ТВОЯ СПИСЪК ГОРЕ ===== -->
+<p style="font-size:12px;opacity:.85;margin:10px 0 2px">⛓️ <b>Истинска верига</b> <span id="chainStatus" style="opacity:.8"></span></p><div id="chainDBList" style="background:#041020;border:1px solid #00d4ff;border-radius:10px;padding:10px;font-size:12px;line-height:1.6;margin:8px 0;word-break:break-all;max-height:220px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#00d4ff #041020">Зарежда веригата от базата...</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0"><button class="btn btn-ghost" style="padding:8px 12px;font-size:12px" onclick="loadChainFromDB()">🔄 Обнови веригата</button><button class="btn btn-ghost" style="padding:8px 12px;font-size:12px" onclick="downloadChain()">⬇ Свали веригата (файл)</button><button class="btn btn-ghost" style="padding:8px 12px;font-size:12px" onclick="document.getElementById('chainFile').click()">⬆ Качи верига (файл)</button><input type="file" id="chainFile" accept=".json" class="hidden" onchange="importChainFile(this)"></div>
 <p style="font-size:12px;opacity:.85;margin:10px 0 2px">⛏️ <b>Моите блокове</b></p><div id="myBlocksList" style="background:#041020;border:1px solid #ffd700;border-radius:10px;padding:10px;font-size:12px;line-height:1.6;margin:8px 0;word-break:break-all;max-height:160px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#ffd700 #041020">—</div>
 <p style="font-size:12px;opacity:.85;margin:10px 0 2px">🔴 <b>LIVE - Кой копае</b> <span id="liveMinersUpdated" style="opacity:.8"></span></p><div id="liveMinersList" style="background:#041020;border:1px solid #00ff88;border-radius:10px;padding:10px;font-size:12px;line-height:1.8;margin:8px 0;max-height:180px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#00ff88 #041020">—</div><p style="font-size:12px;margin:2px 0 10px">Общо: <b id="liveTotalMined" style="color:#00ff88">—</b> • Миньори: <b id="liveHolders" style="color:#ffd700">—</b></p>
 <div class="row"><span>Блок:</span><b id="blockNum">2</b></div><div class="row"><span>Опити:</span><b id="tries">0</b></div>
@@ -439,6 +463,94 @@ function saveBlockToChain(n, hash, prev, miner){
   localStorage.setItem('hell_chain_blocks', JSON.stringify(chain));
   return chain;
 }
+
+// ===== ДОБАВЕНО: ИСТИНСКА ВЕРИГА В БАЗАТА hell_blocks — САМО НОВ КОД, НИЩО ТВОЕ НЕ Е ПИПНАТО =====
+// Всеки блок се записва в таблица hell_blocks в Supabase: номер, хаш, предишен хаш, миньор, nonce, време.
+// Така веригата НЕ зависи от телефона/браузъра — ако сайтът падне, блоковете са в базата.
+// Плюс: Свали веригата (файл hellcoin-chain.json) и Качи верига (файл) — копие, което възстановява всичко.
+let _dbChainCache = [];
+function verifyChain(blocks){
+  if(!blocks || !blocks.length) return 'празна верига';
+  blocks.sort(function(a,b){ return a.n-b.n; });
+  if(blocks[0].n!==0) return 'ГРЕШКА: първият блок трябва да е 0 (Genesis)';
+  for(let i=0;i<blocks.length;i++){
+    let b = blocks[i];
+    if(b.n!==i) return 'ГРЕШКА: липсва блок '+i;
+    if(i===0){ if(b.hash!==GENESIS_HASH) return 'ГРЕШКА: Genesis хашът не съвпада'; }
+    else { if(b.prev!==blocks[i-1].hash) return 'ГРЕШКА: блок '+b.n+' не е свързан с предишния!'; }
+  }
+  return 'OK — '+blocks.length+' блока, всички свързани ✅';
+}
+function renderDBChain(){
+  let box=document.getElementById('chainDBList'); if(!box) return;
+  let st=document.getElementById('chainStatus');
+  if(!_dbChainCache.length){ box.innerHTML='Още няма блокове в базата. Genesis ще се създаде сам при първото зареждане.'; if(st) st.innerText=''; return; }
+  let v = verifyChain(_dbChainCache.slice());
+  if(st) st.innerHTML = (v.indexOf('OK')===0) ? '<b style="color:#00ff88">✅ '+v+'</b>' : '<b style="color:#ff4444">'+v+'</b>';
+  box.innerHTML = _dbChainCache.map(function(b){
+    let minerName = displayMinerName(b.miner);
+    return 'Блок '+b.n+': <span data-no-translate style="color:#ffaa00">'+(b.hash||'—')+'</span> <span style="opacity:.7">| Миньор: <span data-no-translate>'+minerName+'</span> | Prev: <span data-no-translate>'+(b.prev||'—').toString().substring(0,16)+'...</span> | +1 HELL</span>';
+  }).join('<br>');
+  box.scrollTop = box.scrollHeight;
+}
+async function loadChainFromDB(){
+  if(typeof supabaseClient==='undefined') return;
+  try{
+    let r = await supabaseClient.from('hell_blocks').select('*').order('n',{ascending:true});
+    if(r.error) throw r.error;
+    let rows = r.data||[];
+    if(!rows.length){
+      // Празна база = първо стартиране: създаваме САМО Genesis Блок 0. Блок 1 НЕ го измисляме — той идва от твоя SQL или от копаене.
+      await supabaseClient.from('hell_blocks').insert({n:0, hash:GENESIS_HASH, prev:'—', miner:'Genesis', nonce:0, created_at:new Date().toISOString()});
+      let r2 = await supabaseClient.from('hell_blocks').select('*').order('n',{ascending:true});
+      rows = r2.data||[];
+    }
+    _dbChainCache = rows;
+    renderDBChain();
+  }catch(e){
+    let box=document.getElementById('chainDBList'); if(box) box.innerHTML='Не можа да зареди веригата от базата: '+(e.message||e)+'<br>Първо създай таблица hell_blocks в Supabase (SQL долу в чата).';
+  }
+}
+async function saveBlockToDB(n, hash, prev, miner, nonce){
+  if(typeof supabaseClient==='undefined') return;
+  try{
+    let ex = await supabaseClient.from('hell_blocks').select('n').eq('n', n).single();
+    if(ex && ex.data) return; // блокът вече е в базата — не го записваме два пъти
+    await supabaseClient.from('hell_blocks').insert({n:n, hash:hash, prev:prev, miner:miner||'—', nonce:nonce||0, created_at:new Date().toISOString()});
+    await loadChainFromDB();
+  }catch(e){}
+}
+async function downloadChain(){
+  if(typeof supabaseClient==='undefined') return;
+  try{
+    let r = await supabaseClient.from('hell_blocks').select('*').order('n',{ascending:true});
+    let rows = r.data||_dbChainCache;
+    let blob = new Blob([JSON.stringify({coin:'HELLCOIN', genesis:GENESIS_HASH, blocks:rows}, null, 2)], {type:'application/json'});
+    let a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'hellcoin-chain.json'; a.click();
+    URL.revokeObjectURL(a.href);
+    let st=document.getElementById('chainStatus'); if(st) st.innerHTML='<b style="color:#00ff88">✅ Веригата е свалена като файл! Пази го — с него възстановяваш всичко.</b>';
+  }catch(e){}
+}
+async function importChainFile(input){
+  if(typeof supabaseClient==='undefined') return;
+  try{
+    let file = input.files[0]; if(!file) return;
+    let text = await file.text();
+    let data = JSON.parse(text);
+    let blocks = data.blocks || data;
+    if(!Array.isArray(blocks) || !blocks.length){ alert('Файлът няма блокове!'); return; }
+    let v = verifyChain(blocks.slice());
+    if(v.indexOf('OK')!==0){ alert('Файлът е повреден: '+v); return; }
+    let added = 0;
+    for(let b of blocks){
+      let ex = await supabaseClient.from('hell_blocks').select('n').eq('n', b.n).single();
+      if(!ex.data){ await supabaseClient.from('hell_blocks').insert({n:b.n, hash:b.hash, prev:b.prev, miner:b.miner||'—', nonce:b.nonce||0, created_at:b.created_at||new Date().toISOString()}); added++; }
+    }
+    await loadChainFromDB();
+    alert('Готово! Възстановени '+added+' нови блока. Общо във веригата: '+blocks.length);
+  }catch(e){ alert('Грешка при качване: '+(e.message||e)); }
+  input.value='';
+}
 function syncHero(){ if(currentUser) showTopProfile(); syncMinerWallet(); renderChain(); let lastMined = curIndex - 1; let totalMined = (window._liveTotalMined!==undefined) ? window._liveTotalMined : Math.max(0, curIndex - 1); let hb=document.getElementById('hero-block'); if(hb) hb.innerText=lastMined; let hbal=document.getElementById('hero-balance'); if(hbal) hbal.innerText=(currentUser?currentUser.balance:myBal); let hm=document.getElementById('hero-mined'); if(hm) hm.innerText=totalMined+' / 20M'; let hn=document.getElementById('hero-next'); if(hn) hn.innerText='Блок '+curIndex; let lb=document.getElementById('live-block'); if(lb) lb.innerText=lastMined; let lbal=document.getElementById('live-balance'); if(lbal) lbal.innerText=(currentUser?currentUser.balance:myBal); let lblocks=document.getElementById('live-blocks'); if(lblocks) lblocks.innerText=totalMined; let bn=document.getElementById('blockNum'); if(bn) bn.innerText=curIndex; let ci=document.getElementById('curIndex'); if(ci) ci.innerText=curIndex; let ph=document.getElementById('prevHash'); if(ph) ph.innerText=curPrev; let mb=document.getElementById('myBalance2'); if(mb) mb.innerText=(currentUser?currentUser.balance:myBal)+' HELL'; let pr=document.getElementById('live-progress'); if(pr) pr.style.width=Math.min(100,(totalMined/20000000)*100)+'%'; let st=document.getElementById('startBtn'); if(st && !mining) st.innerText='⛏️ КОПАЙ БЛОК '+curIndex; let upd=document.getElementById('live-updated'); if(upd) upd.innerText=new Date().toLocaleTimeString('bg-BG',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+' • '+new Date().toLocaleDateString('bg-BG'); let holders=document.getElementById('holders'); if(holders && currentUser) holders.innerText=String(window._liveHolders || 1); let txs=document.getElementById('txs'); if(txs) txs.innerText=totalMined; let pBal=document.getElementById('pBal'); if(pBal && currentUser) pBal.innerText=myBal+' HELL'; let pBlocks=document.getElementById('pBlocks'); if(pBlocks && currentUser) pBlocks.innerText=currentUser.blocks; }
 let _livePrev={}, _liveFirst=true;
 async function updateLiveMiner(){
@@ -489,7 +601,7 @@ async function updateLiveMiner(){
 async function sha256(t){let b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('');}
 async function startMining(){ if(mining) return; if(!currentUser || !currentUser.email){ document.getElementById('mineStatus').innerText='⛔ Първо влез с профила си горе!'; alert('Първо влез с профила си горе!'); return; } let w=currentUser.email; let minerName=(currentUser.name||'').trim() || currentUser.email.split('@')[0]; document.getElementById('minerWallet').value=w; localStorage.setItem('hell_miner_wallet',w); mining=true; document.getElementById('mineStatus').innerText='КОПАЕ... Койните ще отидат в профила на '+(currentUser?currentUser.name:'гост'); document.getElementById('startBtn').innerText='КОПАЕ...'; let nonce=0, ts=Math.floor(Date.now()/1000), msgTxt="BLOK "+curIndex+" - HELLCOIN zapochva"; while(mining){ let h=await sha256(""+curIndex+curPrev+msgTxt+ts+nonce); tries++; document.getElementById('tries').innerText=tries; let mn=document.getElementById('mineNonce'); if(mn) mn.innerText=nonce; let lh=document.getElementById('lastHash'); if(lh) lh.innerText=h; if(h.startsWith('0000')){ mining=false;
   try{ if(currentUser && currentUser.uid){ let fr = await supabaseClient.from('profiles').select('balance,mined_total').eq('id', currentUser.uid).single(); if(fr && fr.data){ myBal = Math.max(myBal, fr.data.balance||0); currentUser.balance = Math.max(currentUser.balance||0, fr.data.balance||0); currentUser.blocks = Math.max(currentUser.blocks||0, fr.data.mined_total||0); } } }catch(e){}
-  myBal+=1; localStorage.setItem('hell_balance',myBal); if(currentUser){ currentUser.balance=myBal; currentUser.blocks=(currentUser.blocks||0)+1; let pb=document.getElementById('pBlocks'); if(pb) pb.innerText=currentUser.blocks; syncProfileBalance(); } localStorage.setItem('hell_balance',myBal); localStorage.setItem('hell_chain_index',curIndex+1); localStorage.setItem('hell_chain_prev',h); localStorage.setItem('hell_mined_total',curIndex+1); document.getElementById('mineStatus').innerText='НАМЕРЕН! Блок '+curIndex+' +1 HELL в профила ти!'; document.getElementById('mineStatus2').innerText='Блок '+curIndex+' намерен! +1 HELL за '+minerName+' — записано в профила, във веригата и в МОИТЕ БЛОКОВЕ! Баланс: '+myBal+' HELL'; let box=document.getElementById('foundBlock'); box.style.display='block'; document.getElementById('foundText').innerHTML="Блок: "+curIndex+"<br>Hash: "+h+"<br>Prev: "+curPrev+"<br>Nonce: "+nonce+"<br>Миньор: "+minerName+"<br>Баланс: "+myBal+" HELL — ЗАПАЗЕНО в профила и браузъра"; saveBlockToChain(curIndex, h, curPrev, minerName); saveMyBlock(curIndex, h); curPrev=h; curIndex++; localStorage.setItem('hell_chain_index',curIndex); localStorage.setItem('hell_chain_prev',curPrev); renderChain(); renderMyBlocks(); syncHero();
+  myBal+=1; localStorage.setItem('hell_balance',myBal); if(currentUser){ currentUser.balance=myBal; currentUser.blocks=(currentUser.blocks||0)+1; let pb=document.getElementById('pBlocks'); if(pb) pb.innerText=currentUser.blocks; syncProfileBalance(); } localStorage.setItem('hell_balance',myBal); localStorage.setItem('hell_chain_index',curIndex+1); localStorage.setItem('hell_chain_prev',h); localStorage.setItem('hell_mined_total',curIndex+1); document.getElementById('mineStatus').innerText='НАМЕРЕН! Блок '+curIndex+' +1 HELL в профила ти!'; document.getElementById('mineStatus2').innerText='Блок '+curIndex+' намерен! +1 HELL за '+minerName+' — записано в профила, във веригата и в МОИТЕ БЛОКОВЕ! Баланс: '+myBal+' HELL'; let box=document.getElementById('foundBlock'); box.style.display='block'; document.getElementById('foundText').innerHTML="Блок: "+curIndex+"<br>Hash: "+h+"<br>Prev: "+curPrev+"<br>Nonce: "+nonce+"<br>Миньор: "+minerName+"<br>Баланс: "+myBal+" HELL — ЗАПАЗЕНО в профила и браузъра"; saveBlockToChain(curIndex, h, curPrev, minerName); saveMyBlock(curIndex, h); saveBlockToDB(curIndex, h, curPrev, minerName, nonce); curPrev=h; curIndex++; localStorage.setItem('hell_chain_index',curIndex); localStorage.setItem('hell_chain_prev',curPrev); renderChain(); renderMyBlocks(); syncHero();
       // ПРОВЕРКА: запиши в базата и ПРОВЕРИ дали наистина е стигнало - ако не е, опитай пак
       try{
         if(window._fbSave) await window._fbSave();
@@ -506,7 +618,7 @@ async function startMining(){ if(mining) return; if(!currentUser || !currentUser
 function stopMining(){mining=false;localStorage.setItem('hell_balance',myBal);localStorage.setItem('hell_chain_index',curIndex);localStorage.setItem('hell_chain_prev',curPrev);document.getElementById('mineStatus').innerText='Пауза — запазено! Баланс: '+myBal+' HELL. Натисни КОПАЙ пак за продължение.';syncHero();}
 function refreshLiveTime(tick=true){ let el=document.getElementById('live-updated'); if(el){let now=new Date(); el.innerText=now.toLocaleTimeString('bg-BG',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+' • '+now.toLocaleDateString('bg-BG');} }
 setInterval(()=>refreshLiveTime(true),1000);
-window.onload=()=>{ let mwInit=document.getElementById('minerWallet'); if(mwInit) mwInit.value=''; let mw2=document.getElementById('minerWallet'); if(mw2){ mw2.addEventListener('keydown', (e)=>{ e.preventDefault(); }); mw2.addEventListener('paste', (e)=>{ e.preventDefault(); }); } let sv=parseInt(localStorage.getItem('hell_mine_tries')||'0'); if(sv){tries=sv; let tr=document.getElementById('tries'); if(tr) tr.innerText=tries;} calc();loadNews();loadBtc();renderChain();syncHero();updateLiveMiner();setInterval(loadNews,60000);setInterval(loadBtc,30000);setInterval(updateLiveMiner,3000); try{ supabaseClient.channel('hell-live-miners').on('postgres_changes',{event:'*',schema:'public',table:'profiles'},function(){ updateLiveMiner(); }).subscribe(); }catch(e){} };
+window.onload=()=>{ let mwInit=document.getElementById('minerWallet'); if(mwInit) mwInit.value=''; let mw2=document.getElementById('minerWallet'); if(mw2){ mw2.addEventListener('keydown', (e)=>{ e.preventDefault(); }); mw2.addEventListener('paste', (e)=>{ e.preventDefault(); }); } let sv=parseInt(localStorage.getItem('hell_mine_tries')||'0'); if(sv){tries=sv; let tr=document.getElementById('tries'); if(tr) tr.innerText=tries;} calc();loadNews();loadBtc();renderChain();loadChainFromDB();syncHero();updateLiveMiner();setInterval(loadNews,60000);setInterval(loadBtc,30000);setInterval(updateLiveMiner,3000); try{ supabaseClient.channel('hell-live-miners').on('postgres_changes',{event:'*',schema:'public',table:'profiles'},function(){ updateLiveMiner(); }).subscribe(); }catch(e){} };
 </script>
 <!-- ===== SUPABASE + AUTO-LOGIN ПРИ ВСЯКО ОБНОВЯВАНЕ ===== -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
