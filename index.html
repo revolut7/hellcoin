@@ -250,9 +250,9 @@ canvas{width:100%;height:220px;background:#041020;border-radius:12px}
 <button class="btn btn-ghost" style="padding:8px 12px;font-size:12px" onclick="downloadChain()">⬇ Свали веригата (файл)</button>
 <button class="btn btn-ghost" style="padding:8px 12px;font-size:12px" onclick="document.getElementById('chainFile').click()">⬆ Качи верига (файл)</button>
 <input type="file" id="chainFile" accept=".json" class="hidden" onchange="importChainFile(this)">
-
+<button class="btn" style="padding:8px 12px;font-size:12px;background:#ff4444;color:#fff" onclick="resetAllToGenesis()">🗑 НУЛИРАЙ ВСИЧКО ДО GENESIS</button>
 </div>
-
+<p style="font-size:12px;opacity:.8">НУЛИРАЙ трие ВСИЧКО и оставя само Блок 0 Genesis. Всички акаунти стават 0 HELL / 0 блока. Натисни го САМО веднъж в началото.</p>
 <p style="font-size:12px;opacity:.85;margin:10px 0 2px">⛏️ <b>Моите блокове (само от истинската верига)</b>
 </p>
 <div id="myBlocksList" style="background:#041020;border:1px solid #ffd700;border-radius:10px;padding:10px;font-size:12px;line-height:1.6;margin:8px 0;word-break:break-all;max-height:160px;overflow-y:auto">—</div>
@@ -578,7 +578,20 @@ async function saveBlockToDB(n,hash,prev,miner,nonce){
 }
 async function downloadChain(){ let r=await supabaseClient.from('hell_blocks').select('*').order('n',{ascending:true}); let blob=new Blob([JSON.stringify({coin:'HELLCOIN',genesis:GENESIS_HASH,blocks:r.data||_dbChainCache},null,2)],{type:'application/json'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='hellcoin-chain.json'; a.click(); URL.revokeObjectURL(a.href); }
 async function importChainFile(input){ try{ let file=input.files[0]; if(!file) return; let data=JSON.parse(await file.text()); let blocks=data.blocks||data; let v=verifyChain(blocks.slice()); if(v.indexOf('OK')!==0){alert('Файлът е повреден: '+v);return;} for(let b of blocks){ let ex=await supabaseClient.from('hell_blocks').select('n').eq('n',b.n).single(); if(!ex.data) await supabaseClient.from('hell_blocks').insert({n:b.n,hash:b.hash,prev:b.prev,miner:b.miner||'—',nonce:b.nonce||0,created_at:b.created_at||new Date().toISOString()}); } await loadChainFromDB(); alert('Готово! Възстановени: '+blocks.length); }catch(e){alert('Грешка: '+(e.message||e));} input.value=''; }
-
+async function resetAllToGenesis(){
+  if(!confirm('СИГУРЕН ЛИ СИ? Трие ВСИЧКИ блокове и ВСИЧКИ баланси и оставя само Genesis Блок 0. Всички започват от 0!')) return;
+  if(!confirm('Потвърди пак: ВСИЧКО става 0?')) return;
+  try{
+    await supabaseClient.from('hell_blocks').delete().neq('n',-999);
+    await supabaseClient.from('hell_blocks').insert({n:0,hash:GENESIS_HASH,prev:'—',miner:'Genesis',nonce:0,created_at:new Date().toISOString()});
+    await supabaseClient.from('profiles').update({balance:0,mined_total:0}).neq('id','00000000-0000-0000-0000-000000000000');
+    let ke=localStorage.getItem('hell_saved_email'), kp=localStorage.getItem('hell_saved_pass'), kn=localStorage.getItem('hell_saved_name'), kl=localStorage.getItem('hell_lang');
+    localStorage.clear(); sessionStorage.clear();
+    if(ke) localStorage.setItem('hell_saved_email',ke); if(kp) localStorage.setItem('hell_saved_pass',kp); if(kn) localStorage.setItem('hell_saved_name',kn); if(kl) localStorage.setItem('hell_lang',kl);
+    mining=false; tries=0; _dbChainCache=[]; curIndex=1; curPrev=GENESIS_HASH; if(currentUser){currentUser.balance=0;currentUser.blocks=0;}
+    await loadChainFromDB(); await updateLiveMiner(); syncHero(); alert('Готово! Всичко е от 0. Само Genesis остана.'); location.reload();
+  }catch(e){ alert('Грешка: '+(e.message||e)); }
+}
 function syncHero(){ let totalMined=Math.max(0,_dbChainCache.length-1); let lastMined=_dbChainCache.length?_dbChainCache[_dbChainCache.length-1].n:0; let bal=currentUser?currentUser.balance:0; let set=(id,v)=>{let el=document.getElementById(id); if(el) el.innerText=v;}; set('hero-block',lastMined); set('hero-balance',bal); set('hero-mined',totalMined+' / 20M'); set('hero-next','Блок '+curIndex); set('blockNum',curIndex); set('live-block',lastMined); set('live-balance',bal); set('live-blocks',totalMined); set('txs',totalMined); let pr=document.getElementById('live-progress'); if(pr) pr.style.width=Math.min(100,(totalMined/20000000)*100)+'%'; let st=document.getElementById('startBtn'); if(st&&!mining) st.innerText='⛏️ КОПАЙ БЛОК '+curIndex; let upd=document.getElementById('live-updated'); if(upd) upd.innerText=new Date().toLocaleTimeString('bg-BG',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+' • '+new Date().toLocaleDateString('bg-BG'); if(currentUser) showTopProfile(); let pBal=document.getElementById('pBal'); if(pBal&&currentUser) pBal.innerText=bal+' HELL'; let pBlocks=document.getElementById('pBlocks'); if(pBlocks&&currentUser) pBlocks.innerText=currentUser.blocks; }
 async function updateLiveMiner(){ try{ let r=await supabaseClient.from('profiles').select('username,email,balance,mined_total').order('mined_total',{ascending:false}).limit(20); let rows=(r&&r.data)||[]; if(currentUser){ let me=rows.find(x=>x.username===currentUser.name||x.email===currentUser.email); if(me){ currentUser.balance=me.balance||0; currentUser.blocks=me.mined_total||0; } } let h=document.getElementById('holders'); if(h) h.innerText=String(rows.length); let lt=document.getElementById('liveTotalMined'); if(lt) lt.innerText=rows.reduce((s,x)=>s+(x.mined_total||0),0)+' блока'; let lh=document.getElementById('liveHolders'); if(lh) lh.innerText=String(rows.length); let box=document.getElementById('liveMinersList'); if(box) box.innerHTML=rows.length?rows.map(x=>{let isMe=currentUser&&(x.username===currentUser.name||x.email===currentUser.email); return '<div>'+(isMe?'👉 <b>ТИ:</b> ':'')+'<b>'+(x.username||x.email)+'</b> — <b style="color:#ffd700">'+(x.mined_total||0)+' блока</b> • '+(x.balance||0)+' HELL</div>';}).join(''):'—'; let upd=document.getElementById('liveMinersUpdated'); if(upd) upd.innerText=new Date().toLocaleTimeString('bg-BG'); syncHero(); renderDBChain(); }catch(e){} }
 async function sha256(t){let b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('');}
