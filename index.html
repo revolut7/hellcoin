@@ -174,6 +174,28 @@ async function loadBtcChart(){ let c=document.getElementById('btcChart'); if(!c)
 function drawBtcChart(){ let c=document.getElementById('btcChart'),ctx=c.getContext('2d'); ctx.clearRect(0,0,c.width,c.height); if(!btcPrices.length) return; let min=Math.min(...btcPrices), max=Math.max(...btcPrices), range=max-min||1; let W=c.width,H=c.height, pad=20; ctx.strokeStyle='#ff8c00'; ctx.lineWidth=3; ctx.beginPath(); btcPrices.forEach((p,i)=>{ let x=i/(btcPrices.length-1)*W; let y=H-pad-((p-min)/range)*(H-pad*2); if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y); }); ctx.stroke(); ctx.fillStyle='#fff'; ctx.font='bold 13px Arial'; ctx.fillText('Max $'+max.toLocaleString(),10,18); ctx.fillText('Min $'+min.toLocaleString(),10,H-6); }
 function setBtcRange(el,days){ document.querySelectorAll('.tab-btc').forEach(t=>t.classList.remove('on')); el.classList.add('on'); btcDays=days; loadBtcChart(); }
 function isTranslatable(el){ if(!el || el.closest('script,style')) return false; if(el.closest('[data-no-translate]')) return false; if(el.tagName==='SCRIPT'||el.tagName==='STYLE'||el.tagName==='SELECT'||el.tagName==='OPTION') return false; return true; }
+// Вграден речник за най-важните надписи - работи дори ако Google блокира
+const HELL_DICT = {
+'НЕ Е СЪЗДАДЕН В ОФИС.':{en:'NOT CREATED IN AN OFFICE.',de:'NICHT IN EINEM BÜRO ERSTELLT.',fr:'PAS CRÉÉ DANS UN BUREAU.',es:'NO FUE CREADO EN UNA OFICINA.',it:'NON È STATO CREATO IN UN UFFICIO.',tr:'OFİSTE YARATILMADI.',ru:'СОЗДАН НЕ В ОФИСЕ.',el:'ΔΕΝ ΔΗΜΙΟΥΡΓΗΘΗΚΕ ΣΕ ΓΡΑΦΕΙΟ.',ro:'NU A FOST CREAT ÎNTR-UN BIROU.',sr:'NIJE NAPRAVLJEN U KANCELARIJI.',uk:'СТВОРЕНИЙ НЕ В ОФІСІ.',pl:'NIE ZOSTAŁ STWORZONY W BIURZE.',pt:'NÃO FOI CRIADO EM UM ESCRITÓRIO.',nl:'NIET GEMAAKT IN EEN KANTOOR.',ar:'لم يتم إنشاؤه في مكتب.',zh:'不是在办公室创建的。',hi:'कार्यालय में नहीं बनाया गया।'},
+'СЪЗДАДЕН Е В СТУД.':{en:'CREATED IN THE COLD.',de:'IN DER KÄLTE ERSTELLT.',fr:'CRÉÉ DANS LE FROID.',es:'FUE CREADO EN EL FRÍO.',it:'È STATO CREATO NEL FREDDO.',tr:'SOĞUKTA YARATILDI.',ru:'СОЗДАН В ХОЛОДЕ.',el:'ΔΗΜΙΟΥΡΓΗΘΗΚΕ ΣΤΟ ΚΡΥΟ.',ro:'A FOST CREAT ÎN FRIG.',sr:'NAPRAVLJEN JE NA HLADNOĆI.',uk:'СТВОРЕНИЙ У ХОЛОДІ.',pl:'ZOSTAŁ STWORZONY W ZIMNIE.',pt:'FOI CRIADO NO FRIO.',nl:'GEMAAKT IN DE KOU.',ar:'تم إنشاؤه في البرد.',zh:'在寒冷中创建。',hi:'ठंड में बनाया गया।'},
+'3 блока':{en:'3 blocks',de:'3 Blöcke',fr:'3 blocs',es:'3 bloques',it:'3 blocchi',tr:'3 blok',ru:'3 блока',el:'3 μπλοκ',ro:'3 blocuri',sr:'3 bloka',uk:'3 блоки',pl:'3 bloki',pt:'3 blocos',nl:'3 blokken',ar:'3 كتل',zh:'3 个区块',hi:'3 ब्लॉक'},
+'блока':{en:'blocks',de:'Blöcke',fr:'blocs',es:'bloques',it:'blocchi',tr:'blok',ru:'блоков',el:'μπλοκ',ro:'blocuri',sr:'blokova',uk:'блоків',pl:'bloków',pt:'blocos',nl:'blokken',ar:'كتل',zh:'区块',hi:'ब्लॉक'}
+};
+async function translateChunk(texts,target){
+  let out=[];
+  for(let s of texts){
+    let key=s.trim();
+    if(HELL_DICT[key] && HELL_DICT[key][target]){ out.push(HELL_DICT[key][target]); continue; }
+    try{
+      let url='https://translate.googleapis.com/translate_a/single?client=gtx&sl=bg&tl='+target+'&dt=t&q='+encodeURIComponent(s);
+      let res=await fetch(url); let data=await res.json();
+      let joined=''; if(data&&data[0]) data[0].forEach(part=>{ joined+=part[0]||''; });
+      out.push(joined||s);
+    }catch(e){ out.push(s); }
+    await new Promise(r=>setTimeout(r,30));
+  }
+  return out;
+}
 // ПРЕВОД ПО ТЕКСТОВИ ВЪЗЛИ - затова преди НЕ се превеждаше:
 // Старият код превеждаше само елементи БЕЗ деца (children.length==0).
 // А слоганът има <br>, заглавието има <span>, "3 HELL • 3 блока" има <span> вътре - и ги пропускаше.
