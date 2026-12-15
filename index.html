@@ -218,11 +218,87 @@ async function saveBlockToDB(n,hash,prev,miner,nonce){
   await supabaseClient.from('hell_blocks').insert({n:n,hash:hash,prev:prev,miner:miner,nonce:nonce,created_at:new Date().toISOString()}); await loadChainFromDB(); return true;
 }
 async function pasteChainText(){ alert('Бутона работи - чета от чата...'); try{ let txt=await navigator.clipboard.readText(); if(!txt){ alert('Първо копирай веригата от другия телефон.'); return; } let data=JSON.parse(txt); let blocks=data.blocks||data; let v=verifyChain(blocks.slice()); if(v.indexOf('OK')!==0){ alert('Текстът е повреден: '+v); return; } for(let b of blocks){ let ex=await supabaseClient.from('hell_blocks').select('n').eq('n',b.n).single(); if(!ex.data) await supabaseClient.from('hell_blocks').insert({n:b.n,hash:b.hash,prev:b.prev,miner:b.miner||'—',nonce:b.nonce||0,created_at:b.created_at||new Date().toISOString()}); } await loadChainFromDB(); alert('Готово! Възстановени: '+blocks.length); }catch(e){ alert('Грешка: '+(e.message||e)+' - първо натисни Копирай веригата на другия телефон, после тук Постави.'); } }
-async function saveSafe(){ try{ await loadChainFromDB(); let name=(window.currentUser && (window.currentUser.username||window.currentUser.email))||localStorage.getItem('hell_user')||'гост'; let all=window._dbChainCache||[]; let mine=all.filter(b=> (b.miner||'')==name); let date=new Date().toLocaleString('bg-BG'); let lines=[]; lines.push('========================================'); lines.push('HELLCOIN - СЕЙФ / ДОКАЗАТЕЛСТВО'); lines.push('========================================'); lines.push('Потребител: '+name); lines.push('Дата и час: '+date); lines.push('Общо блокове в мрежата: '+all.length); lines.push('Твои изкопани блокове: '+mine.length); lines.push('Твои HELL: '+mine.length+' HELL');
-let maxN=all.length?Math.max.apply(null, all.map(b=>b.n)):0;
-let nums=all.map(b=>b.n); let missing=[]; for(let i=0;i<=maxN;i++){ if(nums.indexOf(i)===-1) missing.push(i); }
-if(missing.length){ lines.push('ВНИМАНИЕ: ЛИПСВАТ БЛОКОВЕ: '+missing.join(', ')); lines.push('Веригата е непълна! Възстанови я с Постави верига от чат / Импортирай, преди да копаеш наново.'); if(missing.indexOf(1)!==-1) lines.push('Липсва Блок 1 - твоят първи блок. Той не е изгубен завинаги - върни го от последния си СЕЙФ файл.'); } else { lines.push('Проверка: Няма липсващи блокове. Веригата е пълна.'); } lines.push('1 блок = 1 HELL'); lines.push('ВАЖНО: Този файл винаги показва ОБЩИЯ брой.'); lines.push('Ако вчера си имал 5, днес копаеш още 3, тук ще пише 8.'); lines.push('Винаги пази ПОСЛЕДНИЯ файл - той е актуалния.'); lines.push('----------------------------------------'); lines.push('ТВОИТЕ БЛОКОВЕ:'); mine.forEach(b=>{ lines.push('Блок '+b.n+' | Hash: '+(b.hash||'')+' | Prev: '+(b.prev||'')+' | Дата: '+(b.created_at||'')); }); lines.push('----------------------------------------'); lines.push('Това е доказателство черно на бяло.'); lines.push('Дори сайта да спре, с този файл доказваш койните си.'); lines.push('Запази го - не го трий.'); let txt=lines.join('\n'); try{ await navigator.clipboard.writeText(txt); }catch(e){} let blob=new Blob([txt],{type:'text/plain;charset=utf-8'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='hellcoin-seif-'+name+'.txt'; a.click(); URL.revokeObjectURL(a.href); alert('СЕЙФ ЗАПАЗЕН!\n\n'+name+' - имаш '+mine.length+' блока = '+mine.length+' HELL\nФайлът е свален и копиран. Това е ОБЩИЯ брой - ако вчера си имал 5 и днес още 3, тук пише 8.\nИзпрати си го на себе си в чат, за да не го загубиш.'); }catch(e){ alert('Грешка в сейфа: '+(e.message||e)); } }
-window.addEventListener('beforeunload', function(e){ if(window.currentUser){ e.preventDefault(); e.returnValue='Не си натиснал СЕЙФ! Натисни 🔒 СЕЙФ - Запази си койните преди да затвориш.'; } });
+async function saveSafe(){
+  try{
+    // 1) Име - от много места, не само currentUser
+    let savedName = (localStorage.getItem('hell_saved_name')||'').trim();
+    let savedEmail = (localStorage.getItem('hell_saved_email')||'').trim();
+    let name = (window.currentUser && (window.currentUser.username||window.currentUser.name||window.currentUser.email)) || savedName || (savedEmail ? savedEmail.split('@')[0] : '');
+    // 1b) Ако пак няма - от надписа ТИ: в LIVE MINERS на екрана
+    if(!name || name==='гост'){
+      let txt = document.body.innerText||'';
+      let mm = txt.match(/ТИ:\s*([^\s—\n]+)\s*—\s*(\d+)\s*блока/);
+      if(mm) name = mm[1];
+    }
+    if(!name) name = 'гост';
+    // 2) Верига - първо от базата, ако кеша е празен - директно от Supabase
+    await loadChainFromDB();
+    let all = (window._dbChainCache||[]).slice();
+    if(!all.length && typeof supabaseClient!=='undefined'){
+      try{ let r=await supabaseClient.from('hell_blocks').select('*').order('n',{ascending:true}); if(r.data && r.data.length){ all=r.data; window._dbChainCache=all; } }catch(e){}
+    }
+    // 2b) Ако пак е празна - от LIVE MINERS / шапката на екрана, които вече са правилни
+    let fallbackMine = null, fallbackTotal = null;
+    try{
+      let txt = document.body.innerText||'';
+      let mm = txt.match(/ТИ:\s*([^\s—\n]+)\s*—\s*(\d+)\s*блока\s*•\s*(\d+)\s*HELL/);
+      if(mm && mm[1]===name) fallbackMine = parseInt(mm[2],10);
+      let tm = txt.match(/ОБЩО ДОБИТИ БЛОКОВЕ:\s*(\d+)\s*блока/);
+      if(tm) fallbackTotal = parseInt(tm[1],10);
+      if(fallbackMine===null){
+        let hm = txt.match(new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s*—\\s*(\\d+)\\s*блока'));
+        if(hm) fallbackMine = parseInt(hm[1],10);
+      }
+    }catch(e){}
+    if(!all.length && fallbackMine===null){
+      alert('Веригата още не е заредила! Първо натисни Синхронизирай мрежата, изчакай 3 секунди да се появят блоковете, и тогава пак СЕЙФ. Не запазвам файл с 0.');
+      return;
+    }
+    let mine = all.filter(b=> (b.miner||'')===name);
+    let mineCount = mine.length;
+    if(!all.length && fallbackMine!==null) mineCount = fallbackMine;
+    // Ако кеша е празен, но LIVE MINERS показва бройка - вярвай на екрана, не на празния кеш
+    if(all.length && fallbackMine!==null && fallbackMine!==mineCount){
+      // Вземи по-голямата - екрана е в реално време
+      if(fallbackMine>mineCount) mineCount = fallbackMine;
+    }
+    let totalBlocks = all.length || fallbackTotal || 0;
+    let date = new Date().toLocaleString('bg-BG');
+    let lines=[];
+    lines.push('========================================');
+    lines.push('HELLCOIN - СЕЙФ / ДОКАЗАТЕЛСТВО');
+    lines.push('========================================');
+    lines.push('Потребител: '+name);
+    lines.push('Дата и час: '+date);
+    lines.push('Общо блокове в мрежата: '+totalBlocks);
+    lines.push('Твои изкопани блокове: '+mineCount);
+    lines.push('Твои HELL: '+mineCount+' HELL');
+    lines.push('1 блок = 1 HELL');
+    lines.push('ВАЖНО: Този файл винаги показва ОБЩИЯ брой.');
+    lines.push('Ако вчера си имал 5, днес копаеш още 3, тук ще пише 8.');
+    lines.push('Винаги пази ПОСЛЕДНИЯ файл - той е актуалния.');
+    if(all.length){
+      let maxN=Math.max.apply(null, all.map(b=>b.n));
+      let nums=all.map(b=>b.n); let missing=[]; for(let i=0;i<=maxN;i++){ if(nums.indexOf(i)===-1) missing.push(i); }
+      if(missing.length){ lines.push('ВНИМАНИЕ: ЛИПСВАТ БЛОКОВЕ: '+missing.join(', ')); lines.push('Веригата е непълна! Възстанови я с Постави верига от чат / Импортирай, преди да копаеш наново.'); if(missing.indexOf(1)!==-1) lines.push('Липсва Блок 1 - твоят първи блок. Той не е изгубен завинаги - върни го от последния си СЕЙФ файл.'); }
+      else { lines.push('Проверка: Няма липсващи блокове. Веригата е пълна.'); }
+    }
+    lines.push('----------------------------------------');
+    lines.push('ТВОИТЕ БЛОКОВЕ:');
+    mine.forEach(b=>{ lines.push('Блок '+b.n+' | Hash: '+(b.hash||'')+' | Prev: '+(b.prev||'')+' | Дата: '+(b.created_at||'')); });
+    if(!mine.length && fallbackMine) lines.push('Блокове по LIVE MINERS на екрана: '+fallbackMine+' - веригата в базата не се зареди, бройката е от екрана в реално време.');
+    lines.push('----------------------------------------');
+    lines.push('Това е доказателство черно на бяло.');
+    lines.push('Дори сайта да спре, с този файл доказваш койните си.');
+    lines.push('Запази го - не го трий.');
+    let txt=lines.join('\n');
+    try{ await navigator.clipboard.writeText(txt); }catch(e){}
+    let blob=new Blob([txt],{type:'text/plain;charset=utf-8'});
+    let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='hellcoin-seif-'+name+'.txt'; a.click(); URL.revokeObjectURL(a.href);
+    alert('СЕЙФ ЗАПАЗЕН!\n\n'+name+' - имаш '+mineCount+' блока = '+mineCount+' HELL\nФайлът е свален и копиран. Това е ОБЩИЯ брой - ако вчера си имал 5 и днес още 3, тук пише 8.\nИзпрати си го на себе си в чат, за да не го загубиш.');
+  }catch(e){ alert('Грешка в сейфа: '+(e.message||e)); }
+}
+window.addEventListener('beforeunload', function(e){ if(window.currentUser){ e.preventDefault(); e.returnValue='Не си натиснал СЕЙФ! Натисни СЕЙФ - Запази си койните преди да затвориш.'; } });
 async function copyChainText(){ alert('Бутона работи - копирам веригата...'); try{ let r=await supabaseClient.from('hell_blocks').select('*').order('n',{ascending:true}); let txt=JSON.stringify({coin:'HELLCOIN',genesis:GENESIS_HASH,blocks:r.data||_dbChainCache}); await navigator.clipboard.writeText(txt); alert('Копирано! Сега го постави в чат на себе си - WhatsApp / Messenger, и от твоя телефон го копирай и импортирай.'); }catch(e){ let ta=document.createElement('textarea'); ta.value=JSON.stringify({coin:'HELLCOIN',genesis:GENESIS_HASH,blocks:_dbChainCache||[]}); document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); alert('Копирано! Постави го в чат на себе си.'); } }
 async function downloadChain(){ alert('Бутона работи - тегля файла...'); let r=await supabaseClient.from('hell_blocks').select('*').order('n',{ascending:true}); let blob=new Blob([JSON.stringify({coin:'HELLCOIN',genesis:GENESIS_HASH,blocks:r.data||_dbChainCache},null,2)],{type:'application/json'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='hellcoin-chain.json'; a.click(); URL.revokeObjectURL(a.href); }
 async function importChainFile(input){ try{ let file=input.files[0]; if(!file) return; let data=JSON.parse(await file.text()); let blocks=data.blocks||data; let v=verifyChain(blocks.slice()); if(v.indexOf('OK')!==0){alert('Файлът е повреден: '+v);return;} for(let b of blocks){ let ex=await supabaseClient.from('hell_blocks').select('n').eq('n',b.n).single(); if(!ex.data) await supabaseClient.from('hell_blocks').insert({n:b.n,hash:b.hash,prev:b.prev,miner:b.miner||'—',nonce:b.nonce||0,created_at:b.created_at||new Date().toISOString()}); } await loadChainFromDB(); alert('Готово! Възстановени: '+blocks.length); }catch(e){alert('Грешка: '+(e.message||e));} input.value=''; }
