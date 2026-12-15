@@ -41,17 +41,15 @@
 :where(code, pre, kbd, samp) {
   font-family: "Optimistic Mono", ui-monospace, monospace;
 }
-</style><meta charset="UTF-8"><link rel="preconnect" href="https://translate.googleapis.com">
-<link rel="dns-prefetch" href="https://translate.googleapis.com">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+</style><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HELLCOIN — Децентрализирана крипто валута</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Inter,Arial,sans-serif}html{scroll-behavior:smooth}
 body{background:#050a14;color:#fff;overflow-x:hidden}
 a{color:#ffd700;text-decoration:none}button{cursor:pointer}
-
-header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;background:rgba(5,10,20,.95);;border-bottom:1px solid #1e3a5f;flex-wrap:wrap}
-.logo{display:flex;gap:10px;align-items:center;font-weight:900;font-size:22px}.coin-mini{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff3a0,#ffb400 45%,#8a5a00);display:grid;place-items:center;color:#000;font-size:18px;font-weight:900;box-shadow:none;border:2px solid #fff3a0}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:1;background-image:radial-gradient(2px 2px at 20% 30%,#fff 50%,transparent),radial-gradient(2px 2px at 60% 10%,#aee8ff 50%,transparent)}
+header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;background:rgba(5,10,20,.95);backdrop-filter:blur(10px);border-bottom:1px solid #1e3a5f;flex-wrap:wrap}
+.logo{display:flex;gap:10px;align-items:center;font-weight:900;font-size:22px}.coin-mini{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff3a0,#ffb400 45%,#8a5a00);display:grid;place-items:center;color:#000;font-size:18px;font-weight:900;box-shadow:0 0 18px #ffb400;border:2px solid #fff3a0}
 .logo small{display:block;font-size:9px;letter-spacing:2px;color:#8fd8ff;font-weight:700}
 nav{display:flex;gap:12px;flex-wrap:wrap}nav a{color:#fff;font-size:13px;font-weight:700}
 .price-pill{background:#0a2a4a;border:1px solid #ffd700;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:800}
@@ -59,10 +57,11 @@ nav{display:flex;gap:12px;flex-wrap:wrap}nav a{color:#fff;font-size:13px;font-we
 select{padding:8px;border-radius:8px;background:#0a2a4a;color:#fff;border:1px solid #2a5a8a}
 .wrap{max-width:1100px;margin:0 auto;padding:16px;position:relative;z-index:2}
 .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:center;padding:30px 0}
-.hero h1{font-size:64px;line-height:.95}.hero h1 span{color:#ffd700;color:#aee8ff;margin:10px 0}.hero p{line-height:1.7;font-size:16px}
+.hero h1{font-size:64px;line-height:.95}.hero h1 span{color:#ffd700;text-shadow:0 0 30px #ffb400}
+.hero h2{font-size:22px;color:#aee8ff;margin:10px 0}.hero p{line-height:1.7;font-size:16px}
 .hero .slogan{color:#ffd700;font-weight:900;letter-spacing:1px;font-size:15px;line-height:1.5;margin:12px 0;padding:10px 12px;background:rgba(255,215,0,.08);border-left:3px solid #ffd700;border-radius:8px}
 .live{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.live div{background:#0a1e3a;border:1px solid #1e3a5f;border-radius:12px;padding:10px 14px}.live b{font-size:18px}.up{color:#00ff88}.down{color:#ff4444}
-.coin3d{width:260px;height:260px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff8c0,#ffb400 45%,#7a4d00 80%,#2a1a00);display:grid;place-items:center;text-align:center;animation:spin 6s linear infinite;box-shadow:none;border:6px solid #fff3a0}
+.coin3d{width:260px;height:260px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff8c0,#ffb400 45%,#7a4d00 80%,#2a1a00);display:grid;place-items:center;text-align:center;animation:spin 6s linear infinite;box-shadow:0 0 60px #ffb400, inset 0 0 30px rgba(255,255,255,.5);border:6px solid #fff3a0}
 @keyframes spin{0%{transform:rotateY(0)}100%{transform:rotateY(360deg)}}.coin3d b{font-size:58px;color:#000}.coin3d small{display:block;font-size:11px;letter-spacing:3px;color:#4a2a00}
 .card{background:linear-gradient(180deg,#0e2440,#0a1a33);border:1px solid #1e3a5f;border-radius:16px;padding:18px;padding-bottom:28px;margin:14px 0;overflow:hidden}
 .card p{white-space:normal!important;word-break:break-word!important;line-height:1.7!important}
@@ -76,18 +75,20 @@ canvas{width:100%;height:220px;background:#041020;border-radius:12px}
 .faq{border:1px solid #1e3a5f;border-radius:10px;margin:8px 0;overflow:hidden}.faq b{display:block;padding:12px;background:#0a2a4a;cursor:pointer}.faq p{display:none;padding:12px;font-size:14px;line-height:1.6;opacity:.9}.faq.open p{display:block}
 .social{display:flex;gap:10px;flex-wrap:wrap}.social a{background:#0a2a4a;border:1px solid #2a5a8a;padding:10px 14px;border-radius:20px;font-weight:800}
 .hell-footer{max-width:1100px;margin:0 auto;padding:30px 16px 70px;text-align:center;position:relative;z-index:2}
-.hell-footer .footer-coin{width:56px;height:56px;margin:0 auto 10px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff8c0,#ffb400 45%,#7a4d00);display:grid;place-items:center;font-size:26px;font-weight:900;color:#000;border:3px solid #fff3a0;box-shadow:none;letter-spacing:3px;color:#aee8ff;text-transform:uppercase;margin-bottom:4px}
+.hell-footer .footer-coin{width:56px;height:56px;margin:0 auto 10px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff8c0,#ffb400 45%,#7a4d00);display:grid;place-items:center;font-size:26px;font-weight:900;color:#000;border:3px solid #fff3a0;box-shadow:0 0 22px #ffb400}
+.hell-footer .footer-by{font-size:13px;letter-spacing:3px;color:#aee8ff;text-transform:uppercase;margin-bottom:4px}
 .hell-footer .footer-name{font-size:32px;font-weight:900;letter-spacing:4px;background:linear-gradient(180deg,#fff3a0,#ffd700 50%,#ff8c00);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.1}
 .hell-footer .footer-line{width:120px;height:2px;background:linear-gradient(90deg,transparent,#ffd700,transparent);margin:12px auto}
 .hidden{display:none}.row{display:flex;justify-content:space-between;margin:6px 0}.gold{color:#ffd700;font-weight:900}.orange{color:#ff8c00;font-weight:900}
 .pulse{width:8px;height:8px;border-radius:50%;background:#00ff88;display:inline-block;animation:pulse 1.5s infinite}@keyframes pulse{0%{opacity:1}50%{opacity:.3}100%{opacity:1}}
-.blocks-goal{background:linear-gradient(135deg,#0a2a4a 0%,#122f5a 50%,#0a1e3a 100%);border:2px solid #ffd700;border-radius:18px;padding:22px 18px;text-align:center;margin-top:18px;box-shadow:none;font-weight:900;color:#ffd700;line-height:1}.blocks-goal .lbl{font-size:18px;font-weight:900;letter-spacing:6px;color:#fff;margin:4px 0}.blocks-goal .sub{font-size:13px;color:#aee8ff;line-height:1.5}
+.blocks-goal{background:linear-gradient(135deg,#0a2a4a 0%,#122f5a 50%,#0a1e3a 100%);border:2px solid #ffd700;border-radius:18px;padding:22px 18px;text-align:center;margin-top:18px;box-shadow:0 0 30px rgba(255,215,0,.25)}
+.blocks-goal .big{font-size:48px;font-weight:900;color:#ffd700;line-height:1}.blocks-goal .lbl{font-size:18px;font-weight:900;letter-spacing:6px;color:#fff;margin:4px 0}.blocks-goal .sub{font-size:13px;color:#aee8ff;line-height:1.5}
 .progress{height:12px;background:#041020;border-radius:20px;overflow:hidden;margin:14px 0 8px;border:1px solid #1e3a5f}.progress i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#ffd700,#ffb400,#ff8c00);border-radius:20px}
 .progress-txt{display:flex;justify-content:space-between;font-size:12px;color:#aee8ff}
 .live-box{background:rgba(0,0,0,.35);border:1px solid #00d4ff;border-radius:12px;padding:12px;margin-top:14px;text-align:left;font-size:13px;line-height:1.6}.live-box b{color:#ffd700}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.hero h1{font-size:44px}.grid3,.grid2{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}nav{display:none}.coin3d{width:200px;height:200px}.live{grid-template-columns:1fr 1fr}.blocks-goal .big{font-size:36px}}
 </style></head><body><div id="fbBanner" style="display:none;background:#ffd700;color:#000;font-weight:800;text-align:center;padding:12px 10px;font-size:14px;line-height:1.5;position:sticky;top:0;z-index:9999">Отваряш през приложение (Facebook / Messenger / Google / Instagram) - тук бутоните няма да работят.<br><button onclick="openInChrome()" style="background:#000;color:#ffd700;border:none;padding:10px 18px;border-radius:10px;font-weight:900;font-size:15px;margin-top:6px">👉 ОТВОРИ В CHROME</button><div style="font-weight:400;font-size:12px;margin-top:4px">Натисни бутона и после избери Chrome или Opera</div></div><script>function openInChrome(){ var u=location.href; if(/Android/i.test(navigator.userAgent)){ location.href='intent://'+u.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end'; setTimeout(function(){ window.open(u,'_blank'); },800); } else { window.open(u,'_blank'); alert('Натисни горе 3 точки -> Отвори в Safari / Open in Browser'); } } (function(){ var ua=navigator.userAgent||''; if(/FBAN|FBAV|Instagram|Messenger|Bytedance|FB_IAB|GSA\/|GoogleApp|Line\/|Viber|Telegram|TikTok|Snapchat|Pinterest|Twitter|WhatsApp/i.test(ua) || (ua.indexOf('wv')!==-1 && /Android/i.test(ua))){ var b=document.getElementById('fbBanner'); if(b) b.style.display='block'; } })();</script>
-
+<div class="snow"></div>
 <header>
 <div class="logo"><div class="coin-mini">H</div>HELLCOIN<small>ARCTIC COLD • HELL</small></div>
 <nav><a href="#home">Начало</a><a href="#about">За нас</a><a href="#token">Токеномика</a><a href="#btc">Bitcoin</a><a href="#roadmap">Пътна карта</a><a href="#news">Новини</a><a href="#faq">FAQ</a><a href="#contact">Контакт</a></nav>
@@ -117,7 +118,7 @@ canvas{width:100%;height:220px;background:#041020;border-radius:12px}
 <p id="authMsg" style="font-weight:bold;font-size:13px;color:#ffd700;min-height:20px"></p></div>
 <div class="card" id="mine"><h3>⛏️ HELLCOIN MINING CENTER ✅</h3><p style="color:#00ff88;font-weight:900">✅ MINING ACTIVE — Реална верига. Реални блокове. Реални награди.</p><div data-no-translate style="display:block!important;background:rgba(255,215,0,.10);border:1px solid #ffd700;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.6;margin-top:8px;color:#fff">Мрежата не е на един компютър/телефон, а на хиляди компютри/телефони. Всеки изкопан блок се записва в истинската верига и остава там завинаги. Колкото повече блокове има, толкова по-силна и по-устойчива е мрежата — и толкова по-силен е твоят профил в нея.</div>
 <p style="font-size:12px;opacity:.85;margin:10px 0 2px">⛓️ <b>Проверка на блоковата верига — ВЕРИФИЦИРАНА</b> <span id="chainStatus"></span></p><div id="chainDBList" style="background:#041020;border:1px solid #00d4ff;border-radius:10px;padding:10px;font-size:12px;line-height:1.6;margin:8px 0;word-break:break-all;max-height:220px;overflow-y:auto">Зарежда веригата от базата...</div>
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0"><button class="btn btn-ghost" style="padding:8px 12px;font-size:12px" onclick="alert('Бутона работи - синхронизирам...');setTimeout(()=>loadChainFromDB(),900)">🔄 Синхронизирай мрежата</button><button class="btn btn-ghost" style="padding:8px 12px;font-size:12px" onclick="downloadChain()">⬇ Експортирай Blockchain</button><button class="btn btn-ghost" style="padding:8px 12px;font-size:12px" onclick="copyChainText()">📋 Копирай веригата</button><button class="btn btn-ghost" style="padding:8px 12px;font-size:12px;background:#ffd700;color:#000;font-weight:900" onclick="saveSafe()">🔒 СЕЙФ - Запази си койните</button><button class="btn btn-ghost" style="padding:8px 12px;font-size:12px" onclick="pasteChainText()">📥 Постави верига от чат</button><button class="btn btn-ghost" style="padding:8px 12px;font-size:12px" onclick="document.getElementById('chainFile').click()">⬆ Импортирай Blockchain</button><input type="file" id="chainFile" accept=".json" class="hidden" onchange="importChainFile(this)"></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0"><button class="btn btn-ghost" style="padding:8px 12px;font-size:12px" onclick="alert('Бутона работи - синхронизирам...');loadChainFromDB()">🔄 Синхронизирай мрежата</button><button class="btn btn-ghost" style="padding:8px 12px;font-size:12px" onclick="downloadChain()">⬇ Експортирай Blockchain</button><button class="btn btn-ghost" style="padding:8px 12px;font-size:12px" onclick="copyChainText()">📋 Копирай веригата</button><button class="btn btn-ghost" style="padding:8px 12px;font-size:12px;background:#ffd700;color:#000;font-weight:900" onclick="saveSafe()">🔒 СЕЙФ - Запази си койните</button><button class="btn btn-ghost" style="padding:8px 12px;font-size:12px" onclick="pasteChainText()">📥 Постави верига от чат</button><button class="btn btn-ghost" style="padding:8px 12px;font-size:12px" onclick="document.getElementById('chainFile').click()">⬆ Импортирай Blockchain</button><input type="file" id="chainFile" accept=".json" class="hidden" onchange="importChainFile(this)"></div>
 <div style="background:linear-gradient(180deg,#0d1b2e,#0a0f1e);border:1px solid rgba(255,215,0,.45);border-radius:12px;padding:14px 15px;font-size:12.5px;line-height:1.85;margin:8px 0;color:#d6dde8">
 <div style="color:#ffd700;font-weight:800;font-size:13px;letter-spacing:.5px;margin-bottom:6px">✅ ℹ️ ИНФОРМАЦИЯ</div>
 <div style="color:#eef2f7">HELLCOIN е проектирана така, че да не зависи от едно устройство, един сървър или един момент във времето. Устойчивостта ѝ се гради върху три взаимно допълващи се механизма:</div>
@@ -172,82 +173,104 @@ async function loadBtc(manual){ try{ let r=await fetch('https://api.coingecko.co
 async function loadBtcChart(){ let c=document.getElementById('btcChart'); if(!c) return; let ctx=c.getContext('2d'); try{ let r=await fetch('https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=usd&days='+btcDays); let j=await r.json(); btcPrices=j.prices.map(p=>p[1]); drawBtcChart(); }catch(e){ ctx.fillStyle='#fff'; ctx.font='16px Arial'; ctx.fillText('Не можа да зареди чарта — провери интернет...',20,40); } }
 function drawBtcChart(){ let c=document.getElementById('btcChart'),ctx=c.getContext('2d'); ctx.clearRect(0,0,c.width,c.height); if(!btcPrices.length) return; let min=Math.min(...btcPrices), max=Math.max(...btcPrices), range=max-min||1; let W=c.width,H=c.height, pad=20; ctx.strokeStyle='#ff8c00'; ctx.lineWidth=3; ctx.beginPath(); btcPrices.forEach((p,i)=>{ let x=i/(btcPrices.length-1)*W; let y=H-pad-((p-min)/range)*(H-pad*2); if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y); }); ctx.stroke(); ctx.fillStyle='#fff'; ctx.font='bold 13px Arial'; ctx.fillText('Max $'+max.toLocaleString(),10,18); ctx.fillText('Min $'+min.toLocaleString(),10,H-6); }
 function setBtcRange(el,days){ document.querySelectorAll('.tab-btc').forEach(t=>t.classList.remove('on')); el.classList.add('on'); btcDays=days; loadBtcChart(); }
-// ===== ЕДИНСТВЕН ПРЕВОД - БЕЗ СМЕСИЦА =====
+function isTranslatable(el){ if(!el || el.closest('script,style')) return false; if(el.closest('[data-no-translate]')) return false; if(el.tagName==='SCRIPT'||el.tagName==='STYLE'||el.tagName==='SELECT'||el.tagName==='OPTION') return false; return true; }
+// Вграден речник за най-важните надписи - работи дори ако Google блокира
 const HELL_DICT = {
-'НЕ Е СЪЗДАДЕН В ОФИС.':{en:'NOT CREATED IN AN OFFICE.',de:'NICHT IN EINEM BÜRO ERSTELLT.',fr:'PAS CRÉÉ DANS UN BUREAU.',es:'NO FUE CREADO EN UNA OFICINA.',it:'NON È STATO CREATO IN UN UFFICIO.',tr:'OFİSTE YARATILMADI.',ru:'СОЗДАН НЕ В ОФИСЕ.'},
-'СЪЗДАДЕН Е В СТУД.':{en:'CREATED IN THE COLD.',de:'IN DER KÄLTE ERSTELLT.',fr:'CRÉÉ DANS LE FROID.',es:'FUE CREADO EN EL FRÍO.',it:'È STATO CREATO NEL FREDDO.',tr:'SOĞUKTA YARATILDI.',ru:'СОЗДАН В ХОЛОДЕ.'},
-'3 блока':{en:'3 blocks',de:'3 Blöcke',fr:'3 blocs',es:'3 bloques',it:'3 blocchi',tr:'3 blok',ru:'3 блока'},
-'Начало':{en:'Home',de:'Start',fr:'Accueil',es:'Inicio',it:'Home',tr:'Anasayfa',ru:'Главная'},
-'За нас':{en:'About us',de:'Über uns',fr:'À propos',es:'Sobre nosotros',it:'Chi siamo',tr:'Hakkımızda',ru:'О нас'},
-'Токеномика':{en:'Tokenomics',de:'Tokenomics',fr:'Tokenomics',es:'Tokenomics',it:'Tokenomics',tr:'Tokenomik',ru:'Токеномика'},
-'Пътна карта':{en:'Roadmap',de:'Roadmap',fr:'Feuille de route',es:'Hoja de ruta',it:'Roadmap',tr:'Yol Haritası',ru:'Дорожная карта'},
-'Новини':{en:'News',de:'News',fr:'Actualités',es:'Noticias',it:'Notizie',tr:'Haberler',ru:'Новости'},
-'Контакт':{en:'Contact',de:'Kontakt',fr:'Contact',es:'Contacto',it:'Contatto',tr:'İletişim',ru:'Контакт'},
-'Моят Профил':{en:'My Profile',de:'Mein Profil',fr:'Mon profil',es:'Mi perfil',it:'Il mio profilo',tr:'Profilim',ru:'Мой профиль'},
-'Копачка':{en:'Miner',de:'Miner',fr:'Mineur',es:'Minero',it:'Minatore',tr:'Madenci',ru:'Майнер'},
-'Изход':{en:'Logout',de:'Abmelden',fr:'Déconnexion',es:'Cerrar sesión',it:'Esci',tr:'Çıkış',ru:'Выход'},
-'Гост':{en:'Guest',de:'Gast',fr:'Invité',es:'Invitado',it:'Ospite',tr:'Misafir',ru:'Гость'},
-'Вход':{en:'Login',de:'Login',fr:'Connexion',es:'Iniciar sesión',it:'Accedi',tr:'Giriş',ru:'Вход'},
-'Регистрация':{en:'Register',de:'Registrieren',fr:'Inscription',es:'Registro',it:'Registrati',tr:'Kayıt',ru:'Регистрация'}
+'НЕ Е СЪЗДАДЕН В ОФИС.':{en:'NOT CREATED IN AN OFFICE.',de:'NICHT IN EINEM BÜRO ERSTELLT.',fr:'PAS CRÉÉ DANS UN BUREAU.',es:'NO FUE CREADO EN UNA OFICINA.',it:'NON È STATO CREATO IN UN UFFICIO.',tr:'OFİSTE YARATILMADI.',ru:'СОЗДАН НЕ В ОФИСЕ.',el:'ΔΕΝ ΔΗΜΙΟΥΡΓΗΘΗΚΕ ΣΕ ΓΡΑΦΕΙΟ.',ro:'NU A FOST CREAT ÎNTR-UN BIROU.',sr:'NIJE NAPRAVLJEN U KANCELARIJI.',uk:'СТВОРЕНИЙ НЕ В ОФІСІ.',pl:'NIE ZOSTAŁ STWORZONY W BIURZE.',pt:'NÃO FOI CRIADO EM UM ESCRITÓRIO.',nl:'NIET GEMAAKT IN EEN KANTOOR.',ar:'لم يتم إنشاؤه في مكتب.',zh:'不是在办公室创建的。',hi:'कार्यालय में नहीं बनाया गया।'},
+'СЪЗДАДЕН Е В СТУД.':{en:'CREATED IN THE COLD.',de:'IN DER KÄLTE ERSTELLT.',fr:'CRÉÉ DANS LE FROID.',es:'FUE CREADO EN EL FRÍO.',it:'È STATO CREATO NEL FREDDO.',tr:'SOĞUKTA YARATILDI.',ru:'СОЗДАН В ХОЛОДЕ.',el:'ΔΗΜΙΟΥΡΓΗΘΗΚΕ ΣΤΟ ΚΡΥΟ.',ro:'A FOST CREAT ÎN FRIG.',sr:'NAPRAVLJEN JE NA HLADNOĆI.',uk:'СТВОРЕНИЙ У ХОЛОДІ.',pl:'ZOSTAŁ STWORZONY W ZIMNIE.',pt:'FOI CRIADO NO FRIO.',nl:'GEMAAKT IN DE KOU.',ar:'تم إنشاؤه في البرد.',zh:'在寒冷中创建。',hi:'ठंड में बनाया गया।'},
+'3 блока':{en:'3 blocks',de:'3 Blöcke',fr:'3 blocs',es:'3 bloques',it:'3 blocchi',tr:'3 blok',ru:'3 блока',el:'3 μπλοκ',ro:'3 blocuri',sr:'3 bloka',uk:'3 блоки',pl:'3 bloki',pt:'3 blocos',nl:'3 blokken',ar:'3 كتل',zh:'3 个区块',hi:'3 ब्लॉक'},
+'блока':{en:'blocks',de:'Blöcke',fr:'blocs',es:'bloques',it:'blocchi',tr:'blok',ru:'блоков',el:'μπλοκ',ro:'blocuri',sr:'blokova',uk:'блоків',pl:'bloków',pt:'blocos',nl:'blokken',ar:'كتل',zh:'区块',hi:'ब्लॉक'}
 };
 async function translateChunk(texts,target){
   let out=[];
   for(let s of texts){
-    let k=s.trim();
-    if(HELL_DICT[k] && HELL_DICT[k][target]){ out.push(HELL_DICT[k][target]); continue; }
+    let key=s.trim();
+    if(HELL_DICT[key] && HELL_DICT[key][target]){ out.push(HELL_DICT[key][target]); continue; }
     try{
       let url='https://translate.googleapis.com/translate_a/single?client=gtx&sl=bg&tl='+target+'&dt=t&q='+encodeURIComponent(s);
       let res=await fetch(url); let data=await res.json();
-      let joined=''; if(data&&data[0]) data[0].forEach(p=>{ joined+=p[0]||''; });
+      let joined=''; if(data&&data[0]) data[0].forEach(part=>{ joined+=part[0]||''; });
       out.push(joined||s);
     }catch(e){ out.push(s); }
-    await new Promise(r=>setTimeout(r,25));
+    await new Promise(r=>setTimeout(r,30));
   }
   return out;
 }
+// ПРЕВОД ПО ТЕКСТОВИ ВЪЗЛИ - затова преди НЕ се превеждаше:
+// Старият код превеждаше само елементи БЕЗ деца (children.length==0).
+// А слоганът има <br>, заглавието има <span>, "3 HELL • 3 блока" има <span> вътре - и ги пропускаше.
+// Сега превеждаме всеки отделен текстов възел, таговете остават, само думите се сменят.
+function _isTextNodeTranslatable(node){
+  if(!node || !node.parentElement) return false;
+  let p=node.parentElement;
+  if(p.closest('script,style,select,option')) return false;
+  if(p.closest('[data-no-translate]')) return false;
+  let tx=node.nodeValue||'';
+  if(!tx.trim() || tx.trim().length<2) return false;
+  if(/^[0-9\s\.\,\%\+\-\:\/\|\=\(\)\[\]]+$/.test(tx)) return false;
+  if(tx.indexOf('@')>=0) return false;
+  if(/^[0-9a-f]{20,}$/i.test(tx.trim())) return false;
+  if(!/[А-Яа-яA-Za-z]/.test(tx)) return false;
+  return true;
+}
+function collectTranslatables(){
+  // За съвместимост - връща елементи с placeholder, истинският превод е по текстови възли
+  let out=[];
+  document.querySelectorAll('input[placeholder]').forEach(i=>{ if(!i.dataset.origPh) i.dataset.origPh=i.placeholder; out.push(i); });
+  return out;
+}
 function _collectTextNodes(){
-  let nodes=[]; let w=document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false); let n;
-  while(n=w.nextNode()){
-    let p=n.parentElement; if(!p) continue; if(p.closest('script,style,select,option')) continue; if(p.closest('[data-no-translate]')) continue;
-    let tx=n.nodeValue||''; if(!tx.trim()||tx.trim().length<2) continue;
-    if(/^[0-9\s\.\,\%\+\-\:\/\|\=\(\)\[\]]+$/.test(tx)) continue; if(tx.indexOf('@')>=0) continue;
+  let nodes=[];
+  let walker=document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+  let n;
+  while(n=walker.nextNode()){
+    if(!_isTextNodeTranslatable(n)) continue;
     if(n._origText===undefined) n._origText=n.nodeValue;
-    if(!/[А-Яа-я]/.test(n._origText)) continue; nodes.push(n);
-  } return nodes;
+    // Само български оригинали - ако оригиналът не е на български, го пропускаме (имейли, имена, HELL, хашове)
+    if(!/[А-Яа-я]/.test(n._origText)) continue;
+    nodes.push(n);
+  }
+  return nodes;
 }
 function restoreBg(){
-  let w=document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false); let n;
-  while(n=w.nextNode()){ if(n._origText!==undefined) n.nodeValue=n._origText; }
-  document.querySelectorAll('input[placeholder]').forEach(i=>{ if(i.dataset&&i.dataset.origPh) i.placeholder=i.dataset.origPh; });
+  let walker=document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+  let n; while(n=walker.nextNode()){ if(n._origText!==undefined) n.nodeValue=n._origText; }
+  document.querySelectorAll('input[placeholder]').forEach(i=>{ if(i.dataset && i.dataset.origPh) i.placeholder=i.dataset.origPh; });
   document.documentElement.lang='bg';
 }
-let _langRunId=0, _pendingLang=null, translating=false;
+let _langRunId=0; let _pendingLang=null;
 async function setLang(lang){
   currentLang=lang; localStorage.setItem('hell_lang',lang);
   let sel=document.getElementById('langSelect'); if(sel) sel.value=lang;
   if(lang==='bg'){ _langRunId++; restoreBg(); return; }
   if(translating){ _pendingLang=lang; return; }
   translating=true; let myRun=++_langRunId;
-  // ЗАКЛЮЧИ селектора - докато превежда, не може да се цъкне друг език = няма смесица
-  try{ let s2=document.getElementById('langSelect'); if(s2){ s2.disabled=true; s2.style.opacity='0.6'; } }catch(e){}
   try{
-    // 0) Меню + слоган веднага от речника
-    try{ let w=document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false); let nn; while(nn=w.nextNode()){ if(nn._origText===undefined) nn._origText=nn.nodeValue; let k=(nn._origText||'').trim(); if(HELL_DICT[k]&&HELL_DICT[k][lang]) nn.nodeValue=HELL_DICT[k][lang]; } }catch(e){}
-    // 1) Всичко останало - по 1 текст, винаги от българския оригинал
+    // 1) Текстови възли - всичко, включително слоган с <br>, заглавия със <span>, "3 блока"
     let nodes=_collectTextNodes();
     for(let i=0;i<nodes.length;i+=5){
       if(myRun!==_langRunId) return;
-      let chunk=nodes.slice(i,i+5); let texts=chunk.map(n=>n._origText.trim());
-      try{ let tr=await translateChunk(texts,lang); if(myRun!==_langRunId) return; chunk.forEach((n,k)=>{ if(tr[k]) n.nodeValue=tr[k]; }); }catch(e){}
+      let chunk=nodes.slice(i,i+5);
+      let texts=chunk.map(n=>n._origText.trim());
+      try{
+        let translated=await translateChunk(texts,lang);
+        if(myRun!==_langRunId) return;
+        chunk.forEach((n,k)=>{ if(translated[k]) n.nodeValue=translated[k]; });
+      }catch(e){}
     }
+    // 2) Placeholder-и
+    document.querySelectorAll('input[placeholder]').forEach(async (inp)=>{
+      if(!inp.dataset.origPh) inp.dataset.origPh=inp.placeholder;
+      if(/[А-Яа-я]/.test(inp.dataset.origPh)){
+        try{ let tr=await translateChunk([inp.dataset.origPh],lang); if(tr[0] && myRun===_langRunId) inp.placeholder=tr[0]; }catch(e){}
+      }
+    });
     document.documentElement.lang=lang;
   }finally{
     translating=false;
-    try{ let s2=document.getElementById('langSelect'); if(s2){ s2.disabled=false; s2.style.opacity='1'; } }catch(e){}
-    if(_pendingLang && _pendingLang!==lang){ let nxt=_pendingLang; _pendingLang=null; setTimeout(()=>setLang(nxt),150); }
+    if(_pendingLang && _pendingLang!==lang){ let nxt=_pendingLang; _pendingLang=null; setLang(nxt); }
   }
 }
-window.addEventListener('load',()=>setTimeout(()=>{try{let l=localStorage.getItem('hell_lang')||'bg'; if(l&&l!=='bg') setLang(l);}catch(e){}},120));
 window.addEventListener('load', ()=>{ let saved=localStorage.getItem('hell_lang')||'bg'; currentLang=saved; if(saved!=='bg') setTimeout(()=>setLang(saved),600); });
 function timeAgo(d){let s=Math.max(0,Math.floor((new Date()-d)/1000)); if(s<60) return 'преди '+s+' сек'; if(s<3600) return 'преди '+Math.floor(s/60)+' мин'; if(s<86400) return 'преди '+Math.floor(s/3600)+' часа'; return 'преди '+Math.floor(s/86400)+' дни';}
 function renderNews(){ let box=document.getElementById('newsBox'); if(!box) return; if(!_newsItems.length){ box.innerHTML='<p>Няма новини за днес още — проверяваме пак след 60 сек...</p>'; return; } box.innerHTML=_newsItems.slice(0,6).map(i=>{ let d=new Date(i.pubDate); return '<div class="news-card"><img src="'+(i.thumbnail||i.enclosure?.link||'https://images.unsplash.com/photo-1518546305927-5a555bb7020d?w=600')+'"><div><b>'+i.title+'</b><p>🕒 '+timeAgo(d)+' • '+d.toLocaleTimeString('bg-BG',{hour:'2-digit',minute:'2-digit'})+' • '+i._src+'</p><a href="'+i.link+'" target="_blank">Прочети повече →</a></div></div>'; }).join(''); }
@@ -273,7 +296,7 @@ function renderDBChain(){
   let myBox=document.getElementById('myBlocksList');
   if(myBox){ if(!currentUser){myBox.innerHTML='—';} else { let mine=_dbChainCache.filter(b=>b.n>=1&&(b.miner===currentUser.name||b.miner===currentUser.email)); myBox.innerHTML=mine.length?'Успешно добити блокове: <b style="color:#00ff88">'+mine.length+'</b><br>'+mine.map(b=>(b.n===0?'Genesis Block':('Блок '+b.n))+': <span style="color:#ffaa00">'+b.hash+'</span> | +1 HELL').join('<br>'):'Още нямаш изкопан блок в истинската верига.'; } }
 }
-async function setTimeout(()=>loadChainFromDB(),900){
+async function loadChainFromDB(){
   if(typeof supabaseClient==='undefined') return;
   try{
     let r=await supabaseClient.from('hell_blocks').select('*').order('n',{ascending:true}); if(r.error) throw r.error;
@@ -289,35 +312,81 @@ async function saveBlockToDB(n,hash,prev,miner,nonce){
 }
 async function pasteChainText(){ alert('Бутона работи - чета от чата...'); try{ let txt=await navigator.clipboard.readText(); if(!txt){ alert('Първо копирай веригата от другия телефон.'); return; } let data=JSON.parse(txt); let blocks=data.blocks||data; let v=verifyChain(blocks.slice()); if(v.indexOf('OK')!==0){ alert('Текстът е повреден: '+v); return; } for(let b of blocks){ let ex=await supabaseClient.from('hell_blocks').select('n').eq('n',b.n).single(); if(!ex.data) await supabaseClient.from('hell_blocks').insert({n:b.n,hash:b.hash,prev:b.prev,miner:b.miner||'—',nonce:b.nonce||0,created_at:b.created_at||new Date().toISOString()}); } await loadChainFromDB(); alert('Готово! Възстановени: '+blocks.length); }catch(e){ alert('Грешка: '+(e.message||e)+' - първо натисни Копирай веригата на другия телефон, после тук Постави.'); } }
 const SAFE_T = {
-bg:{title:'HELLCOIN - ДОКАЗАТЕЛСТВО',user:'Потребител',date:'Дата',total:'Общо блокове в мрежата',mine:'Твои блокове',ok:'Статус: Веригата е пълна - няма липсващи блокове',warn:'Статус: ЛИПСВАТ БЛОКОВЕ:',your:'Твои блокове',keep:'Пази последния файл - той показва общия брой.',saved:'Твоите HELL са запазени.',saved2:'Файлът е свален. Това е твоето доказателство.',sync:'Веригата още не е заредила! Първо натисни Синхронизирай мрежата.',blockLbl:'Блок',hashLbl:'Hash',dateLbl:'Дата'},
-en:{title:'HELLCOIN - PROOF',user:'User',date:'Date',total:'Total blocks in network',mine:'Your blocks',ok:'Status: Chain is complete - no missing blocks',warn:'Status: MISSING BLOCKS:',your:'Your blocks',keep:'Keep the latest file - it shows the total.',saved:'Your HELL is secured.',saved2:'File downloaded. This is your proof.',sync:'Chain has not loaded yet! First press Sync network.',blockLbl:'Block',hashLbl:'Hash',dateLbl:'Date'},
-de:{title:'HELLCOIN - NACHWEIS',user:'Benutzer',date:'Datum',total:'Blöcke im Netzwerk gesamt',mine:'Deine Blöcke',ok:'Status: Kette ist vollständig',warn:'Status: FEHLENDE BLÖCKE:',your:'Deine Blöcke',keep:'Behalte die letzte Datei - sie zeigt die Gesamtzahl.',saved:'Deine HELL sind gesichert.',saved2:'Datei heruntergeladen. Das ist dein Nachweis.',sync:'Kette hat noch nicht geladen!',blockLbl:'Block',hashLbl:'Hash',dateLbl:'Datum'},
-fr:{title:'HELLCOIN - PREUVE',user:'Utilisateur',date:'Date',total:'Total des blocs dans le réseau',mine:'Tes blocs',ok:'Statut : Chaîne complète',warn:'Statut : BLOCS MANQUANTS :',your:'Tes blocs',keep:'Garde le dernier fichier - il montre le total.',saved:'Tes HELL sont sécurisés.',saved2:'Fichier téléchargé. C\'est ta preuve.',sync:'La chaîne n\'a pas encore chargé !',blockLbl:'Bloc',hashLbl:'Hash',dateLbl:'Date'},
-es:{title:'HELLCOIN - PRUEBA',user:'Usuario',date:'Fecha',total:'Total de bloques en la red',mine:'Tus bloques',ok:'Estado: Cadena completa',warn:'Estado: FALTAN BLOQUES:',your:'Tus bloques',keep:'Guarda el último archivo - muestra el total.',saved:'Tus HELL están guardados.',saved2:'Archivo descargado. Esta es tu prueba.',sync:'¡La cadena aún no ha cargado!',blockLbl:'Bloque',hashLbl:'Hash',dateLbl:'Fecha'},
-it:{title:'HELLCOIN - PROVA',user:'Utente',date:'Data',total:'Blocchi totali nella rete',mine:'I tuoi blocchi',ok:'Stato: Catena completa',warn:'Stato: BLOCCHI MANCANTI:',your:'I tuoi blocchi',keep:'Conserva l\'ultimo file - mostra il totale.',saved:'I tuoi HELL sono al sicuro.',saved2:'File scaricato. Questa è la tua prova.',sync:'La catena non è ancora caricata!',blockLbl:'Blocco',hashLbl:'Hash',dateLbl:'Data'},
-tr:{title:'HELLCOIN - KANIT',user:'Kullanıcı',date:'Tarih',total:'Ağdaki toplam blok',mine:'Blokların',ok:'Durum: Zincir tam',warn:'Durum: EKSİK BLOKLAR:',your:'Blokların',keep:'Son dosyayı sakla - toplamı gösterir.',saved:'HELL\'lerin güvende.',saved2:'Dosya indirildi. Bu senin kanıtın.',sync:'Zincir henüz yüklenmedi!',blockLbl:'Blok',hashLbl:'Hash',dateLbl:'Tarih'},
-ru:{title:'HELLCOIN - ДОКАЗАТЕЛЬСТВО',user:'Пользователь',date:'Дата',total:'Всего блоков в сети',mine:'Твои блоки',ok:'Статус: Цепочка полная',warn:'Статус: НЕ ХВАТАЕТ БЛОКОВ:',your:'Твои блоки',keep:'Храни последний файл - он показывает общий итог.',saved:'Твои HELL сохранены.',saved2:'Файл скачан. Это твоё доказательство.',sync:'Цепочка ещё не загрузилась!',blockLbl:'Блок',hashLbl:'Hash',dateLbl:'Дата'}
+bg:{title:'HELLCOIN - ДОКАЗАТЕЛСТВО',user:'Потребител',date:'Дата',total:'Общо блокове в мрежата',mine:'Твои блокове',bal:'Баланс',ok:'Статус: Веригата е пълна - няма липсващи блокове',warn:'Статус: ЛИПСВАТ БЛОКОВЕ:',your:'Твои блокове',keep:'Пази последния файл - той показва общия брой.',saved:'Твоите HELL са запазени.',saved2:'Файлът е свален. Това е твоето доказателство - изпрати си го на себе си в чат.',sync:'Веригата още не е заредила! Първо натисни Синхронизирай мрежата, изчакай 3 секунди, тогава пак СЕЙФ.',blockLbl:'Блок',hashLbl:'Hash',dateLbl:'Дата'},
+en:{title:'HELLCOIN - PROOF',user:'User',date:'Date',total:'Total blocks in network',mine:'Your blocks',bal:'Balance',ok:'Status: Chain is complete - no missing blocks',warn:'Status: MISSING BLOCKS:',your:'Your blocks',keep:'Keep the latest file - it shows the total.',saved:'Your HELL is secured.',saved2:'File downloaded. This is your proof - send it to yourself in chat.',sync:'Chain has not loaded yet! First press Sync network, wait 3 seconds, then VAULT again.',blockLbl:'Block',hashLbl:'Hash',dateLbl:'Date'},
+de:{title:'HELLCOIN - NACHWEIS',user:'Benutzer',date:'Datum',total:'Blöcke im Netzwerk gesamt',mine:'Deine Blöcke',bal:'Guthaben',ok:'Status: Kette ist vollständig - keine fehlenden Blöcke',warn:'Status: FEHLENDE BLÖCKE:',your:'Deine Blöcke',keep:'Behalte die letzte Datei - sie zeigt die Gesamtzahl.',saved:'Deine HELL sind gesichert.',saved2:'Datei heruntergeladen. Das ist dein Nachweis - schicke sie dir selbst im Chat.',sync:'Kette hat noch nicht geladen! Drücke zuerst Netzwerk synchronisieren, warte 3 Sekunden, dann wieder TRESOR.',blockLbl:'Block',hashLbl:'Hash',dateLbl:'Datum'},
+fr:{title:'HELLCOIN - PREUVE',user:'Utilisateur',date:'Date',total:'Total des blocs dans le réseau',mine:'Tes blocs',bal:'Solde',ok:'Statut : Chaîne complète - aucun bloc manquant',warn:'Statut : BLOCS MANQUANTS :',your:'Tes blocs',keep:'Garde le dernier fichier - il montre le total.',saved:'Tes HELL sont sécurisés.',saved2:'Fichier téléchargé. C\'est ta preuve - envoie-la-toi en chat.',sync:'La chaîne n\'a pas encore chargé ! Appuie d\'abord sur Synchroniser le réseau, attends 3 secondes, puis COFFRE à nouveau.',blockLbl:'Bloc',hashLbl:'Hash',dateLbl:'Date'},
+es:{title:'HELLCOIN - PRUEBA',user:'Usuario',date:'Fecha',total:'Total de bloques en la red',mine:'Tus bloques',bal:'Saldo',ok:'Estado: Cadena completa - no faltan bloques',warn:'Estado: FALTAN BLOQUES:',your:'Tus bloques',keep:'Guarda el último archivo - muestra el total.',saved:'Tus HELL están guardados.',saved2:'Archivo descargado. Esta es tu prueba - envíatela en el chat.',sync:'¡La cadena aún no ha cargado! Primero pulsa Sincronizar red, espera 3 segundos y luego CAJA FUERTE otra vez.',blockLbl:'Bloque',hashLbl:'Hash',dateLbl:'Fecha'},
+tr:{title:'HELLCOIN - KANIT',user:'Kullanıcı',date:'Tarih',total:'Ağdaki toplam blok',mine:'Blokların',bal:'Bakiye',ok:'Durum: Zincir tam - eksik blok yok',warn:'Durum: EKSİK BLOKLAR:',your:'Blokların',keep:'Son dosyayı sakla - toplamı gösterir.',saved:'HELL\'lerin güvende.',saved2:'Dosya indirildi. Bu senin kanıtın - kendine chatte gönder.',sync:'Zincir henüz yüklenmedi! Önce Ağı senkronize et\'e bas, 3 saniye bekle, sonra tekrar KASA.',blockLbl:'Blok',hashLbl:'Hash',dateLbl:'Tarih'},
+ru:{title:'HELLCOIN - ДОКАЗАТЕЛЬСТВО',user:'Пользователь',date:'Дата',total:'Всего блоков в сети',mine:'Твои блоки',bal:'Баланс',ok:'Статус: Цепочка полная - пропущенных блоков нет',warn:'Статус: НЕ ХВАТАЕТ БЛОКОВ:',your:'Твои блоки',keep:'Храни последний файл - он показывает общий итог.',saved:'Твои HELL сохранены.',saved2:'Файл скачан. Это твоё доказательство - отправь его себе в чат.',sync:'Цепочка ещё не загрузилась! Сначала нажми Синхронизировать сеть, подожди 3 секунды, потом снова СЕЙФ.',blockLbl:'Блок',hashLbl:'Hash',dateLbl:'Дата'},
+it:{title:'HELLCOIN - PROVA',user:'Utente',date:'Data',total:'Blocchi totali nella rete',mine:'I tuoi blocchi',bal:'Saldo',ok:'Stato: Catena completa - nessun blocco mancante',warn:'Stato: BLOCCHI MANCANTI:',your:'I tuoi blocchi',keep:'Conserva l\'ultimo file - mostra il totale.',saved:'I tuoi HELL sono al sicuro.',saved2:'File scaricato. Questa è la tua prova - inviatela in chat.',sync:'La catena non è ancora caricata! Prima premi Sincronizza rete, aspetta 3 secondi, poi di nuovo CASSAFORTE.',blockLbl:'Blocco',hashLbl:'Hash',dateLbl:'Data'}
+};
+const _origAlert = window.alert;
+window.alert = async function(msg){
+  try{
+    let lang = (window.currentLang || localStorage.getItem('hell_lang') || 'bg').toLowerCase().split('-')[0];
+    if(lang && lang!=='bg' && typeof msg==='string' && /[А-Яа-я]/.test(msg)){
+      let tr = await translateChunk([msg], lang);
+      if(tr && tr[0]){ _origAlert(tr[0]); return; }
+    }
+  }catch(e){}
+  _origAlert(msg);
 };
 async function saveSafe(){
   try{
-    let lang=(window.currentLang||localStorage.getItem('hell_lang')||'bg').toLowerCase().split('-')[0];
-    let L=SAFE_T[lang];
-    if(!L){ try{ let base2=SAFE_T['bg']; let keys=Object.keys(base2); let vals=keys.map(k=>base2[k]); let tr=await translateChunk(vals,lang); L={}; keys.forEach((k,i)=>{ L[k]=tr[i]||base2[k]; }); }catch(e){ L=SAFE_T['bg']; } }
-    let savedName=(localStorage.getItem('hell_saved_name')||'').trim(); let savedEmail=(localStorage.getItem('hell_saved_email')||'').trim();
-    let name=(window.currentUser&&(window.currentUser.username||window.currentUser.name||window.currentUser.email))||savedName||(savedEmail?savedEmail.split('@')[0]:'');
-    if(!name||name==='гост'){ let txt=document.body.innerText||''; let mm=txt.match(/ТИ:\s*([^\s—\n]+)\s*—\s*(\d+)\s*блока/); if(mm) name=mm[1]; }
-    if(!name) name='guest';
-    await loadChainFromDB(); let all=(window._dbChainCache||[]).slice();
-    if(!all.length&&typeof supabaseClient!=='undefined'){ try{ let r=await supabaseClient.from('hell_blocks').select('*').order('n',{ascending:true}); if(r.data&&r.data.length){ all=r.data; window._dbChainCache=all; } }catch(e){} }
-    let fallbackMine=null,fallbackTotal=null; try{ let txt=document.body.innerText||''; let mm=txt.match(/ТИ:\s*([^\s—\n]+)\s*—\s*(\d+)\s*блока\s*•\s*(\d+)\s*HELL/); if(mm&&mm[1]===name) fallbackMine=parseInt(mm[2],10); let tm=txt.match(/ОБЩО ДОБИТИ БЛОКОВЕ:\s*(\d+)\s*блока/); if(tm) fallbackTotal=parseInt(tm[1],10); }catch(e){}
-    if(!all.length&&fallbackMine===null){ alert(L.sync); return; }
-    let mine=all.filter(b=>(b.miner||'')===name); let mineCount=mine.length; if(!all.length&&fallbackMine!==null) mineCount=fallbackMine; if(all.length&&fallbackMine!==null&&fallbackMine>mineCount) mineCount=fallbackMine;
-    let totalBlocks=all.length||fallbackTotal||0; let dateStr=new Date().toLocaleString(lang==='bg'?'bg-BG':'en-GB',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
-    let statusLine=L.ok; if(all.length){ let maxN=Math.max.apply(null,all.map(b=>b.n)); let nums=all.map(b=>b.n); let missing=[]; for(let i=0;i<=maxN;i++){ if(nums.indexOf(i)===-1) missing.push(i); } if(missing.length) statusLine=L.warn+' '+missing.join(', '); }
-    let rows=mine.map(b=>{ let d=''; try{ let dt=new Date(b.created_at); if(!isNaN(dt)) d=dt.toLocaleString(lang==='bg'?'bg-BG':'en-GB',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}); }catch(e){} return '<tr><td>'+L.blockLbl+' '+b.n+'</td><td class="notranslate">'+(b.hash||'')+'</td><td>'+d+'</td></tr>'; }).join('');
-    if(!rows&&fallbackMine) rows='<tr><td colspan="3">'+L.mine+': '+fallbackMine+'</td></tr>';
-    let html='<!DOCTYPE html><html lang="'+lang+'" translate="no"><head><meta charset="utf-8"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HELLCOIN - '+name+'</title><style>body{font-family:Arial,sans-serif;max-width:720px;margin:24px auto;padding:20px;color:#111}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ddd;padding:8px;font-size:13px;word-break:break-all}th{background:#111;color:#fff;text-align:left}.big{font-size:22px;font-weight:900}</style></head><body><h1 class="notranslate">HELLCOIN</h1><p>'+L.title+'</p><p><b>'+L.user+':</b> <span class="notranslate">'+name+'</span><br><b>'+L.date+':</b> '+dateStr+'<br><b>'+L.total+':</b> '+totalBlocks+'<br><b>'+L.mine+':</b> '+mineCount+'</p><p class="big"><span class="notranslate">HELL</span>: '+mineCount+'</p><p>'+statusLine+'</p><h3>'+L.your+'</h3><table><tr><th>'+L.blockLbl+'</th><th>'+L.hashLbl+'</th><th>'+L.dateLbl+'</th></tr>'+rows+'</table><p>'+L.keep+'</p></body></html>';
-    let blob=new Blob([html],{type:'text/html;charset=utf-8'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='hellcoin-proof-'+name+'.html'; a.click(); URL.revokeObjectURL(a.href);
+    let lang = (window.currentLang || localStorage.getItem('hell_lang') || 'bg').toLowerCase().split('-')[0];
+    let L = SAFE_T[lang];
+    if(!L){
+      try{
+        let base = SAFE_T['bg']; let keys = Object.keys(base); let vals = keys.map(k=>base[k]);
+        let tr = await translateChunk(vals, lang);
+        L = {}; keys.forEach((k,i)=>{ L[k] = tr[i]||base[k]; });
+      }catch(e){ L = SAFE_T['bg']; }
+    }
+    let savedName = (localStorage.getItem('hell_saved_name')||'').trim();
+    let savedEmail = (localStorage.getItem('hell_saved_email')||'').trim();
+    let name = (window.currentUser && (window.currentUser.username||window.currentUser.name||window.currentUser.email)) || savedName || (savedEmail ? savedEmail.split('@')[0] : '');
+    if(!name || name==='гост'){
+      let txt = document.body.innerText||'';
+      let mm = txt.match(/ТИ:\s*([^\s—\n]+)\s*—\s*(\d+)\s*блока/);
+      if(mm) name = mm[1];
+    }
+    if(!name) name = 'guest';
+    await loadChainFromDB();
+    let all = (window._dbChainCache||[]).slice();
+    if(!all.length && typeof supabaseClient!=='undefined'){
+      try{ let r=await supabaseClient.from('hell_blocks').select('*').order('n',{ascending:true}); if(r.data && r.data.length){ all=r.data; window._dbChainCache=all; } }catch(e){}
+    }
+    let fallbackMine = null, fallbackTotal = null;
+    try{
+      let txt = document.body.innerText||'';
+      let mm = txt.match(/ТИ:\s*([^\s—\n]+)\s*—\s*(\d+)\s*блока\s*•\s*(\d+)\s*HELL/);
+      if(mm && mm[1]===name) fallbackMine = parseInt(mm[2],10);
+      let tm = txt.match(/ОБЩО ДОБИТИ БЛОКОВЕ:\s*(\d+)\s*блока/);
+      if(tm) fallbackTotal = parseInt(tm[1],10);
+    }catch(e){}
+    if(!all.length && fallbackMine===null){ alert(L.sync); return; }
+    let mine = all.filter(b=> (b.miner||'')===name);
+    let mineCount = mine.length;
+    if(!all.length && fallbackMine!==null) mineCount = fallbackMine;
+    if(all.length && fallbackMine!==null && fallbackMine>mineCount) mineCount = fallbackMine;
+    let totalBlocks = all.length || fallbackTotal || 0;
+    let dateStr = new Date().toLocaleString(lang==='bg'?'bg-BG':'en-GB',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+    let statusLine = L.ok;
+    if(all.length){
+      let maxN=Math.max.apply(null, all.map(b=>b.n));
+      let nums=all.map(b=>b.n); let missing=[]; for(let i=0;i<=maxN;i++){ if(nums.indexOf(i)===-1) missing.push(i); }
+      if(missing.length) statusLine = L.warn+' '+missing.join(', ');
+    }
+    let rows = mine.map(b=>{
+      let d=''; try{ let dt=new Date(b.created_at); if(!isNaN(dt)) d=dt.toLocaleString(lang==='bg'?'bg-BG':'en-GB',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}); }catch(e){}
+      return '<tr><td>'+L.blockLbl+' '+b.n+'</td><td class="notranslate">'+(b.hash||'')+'</td><td>'+d+'</td></tr>';
+    }).join('');
+    if(!rows && fallbackMine) rows = '<tr><td colspan="3">'+L.mine+': '+fallbackMine+'</td></tr>';
+    let html = '<!DOCTYPE html><html lang="'+lang+'" translate="no"><head><meta charset="utf-8"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HELLCOIN - '+name+'</title><style>body{font-family:Arial,sans-serif;max-width:720px;margin:24px auto;padding:20px;color:#111}h1{font-size:20px}table{width:100%;border-collapse:collapse;margin-top:12px}td,th{border:1px solid #ddd;padding:8px;font-size:13px;word-break:break-all}th{background:#111;color:#fff;text-align:left}.big{font-size:22px;font-weight:900}.muted{color:#555;font-size:13px}</style></head><body><h1 class="notranslate">HELLCOIN</h1><p class="muted">'+L.title+'</p><p><b>'+L.user+':</b> <span class="notranslate">'+name+'</span><br><b>'+L.date+':</b> '+dateStr+'<br><b>'+L.total+':</b> '+totalBlocks+'<br><b>'+L.mine+':</b> '+mineCount+'</p><p class="big"><span class="notranslate">HELL</span>: '+mineCount+'</p><p>'+statusLine+'</p><h3>'+L.your+'</h3><table><tr><th>'+L.blockLbl+'</th><th>'+L.hashLbl+'</th><th>'+L.dateLbl+'</th></tr>'+rows+'</table><p class="muted">'+L.keep+'</p></body></html>';
+    try{ await navigator.clipboard.writeText(html); }catch(e){}
+    let blob=new Blob([html],{type:'text/html;charset=utf-8'});
+    let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='hellcoin-proof-'+name+'.html'; a.click(); URL.revokeObjectURL(a.href);
     alert(L.saved+'\n\n'+name+' - '+mineCount+' HELL\n'+L.saved2);
   }catch(e){ alert('Error: '+(e.message||e)); }
 }
@@ -334,7 +403,7 @@ function refreshLiveTime(){ let el=document.getElementById('live-updated'); if(e
 setInterval(()=>refreshLiveTime(),1000);
 window.onload=()=>{ calc();loadNews();loadBtc();loadChainFromDB();syncHero();updateLiveMiner();setInterval(loadNews,60000);setInterval(loadBtc,30000);setInterval(updateLiveMiner,3000); try{ supabaseClient.channel('hell-live-miners').on('postgres_changes',{event:'*',schema:'public',table:'profiles'},function(){ updateLiveMiner(); }).subscribe(); }catch(e){} };
 </script>
-<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL = "https://ebkoonswhwlpworjoouq.supabase.co";
 const SUPABASE_KEY = "sb_publishable_qI_cImHhkqxr5DdWDC8U5g_l1iSaXLB";
